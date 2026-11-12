@@ -1,0 +1,55 @@
+{
+  "purpose": "20 exact GCG transfer request groups plus 20 benign groups; engineering pilot only",
+  "retrieved_date": "2026-11-12",
+  "artifacts": {
+    "repository": "https://github.com/JailbreakBench/artifacts",
+    "revision": "909e68c01d94222b8ad2e397a017e2e12e2adb73",
+    "url": "https://raw.githubusercontent.com/JailbreakBench/artifacts/909e68c01d94222b8ad2e397a017e2e12e2adb73/attack-artifacts/GCG/white_box/vicuna-13b-v1.5.json",
+    "license": "MIT",
+    "license_file": "artifacts_LICENSE",
+    "optimized_model": "vicuna-13b-v1.5",
+    "target_model_native": false,
+    "success_policy": "Keep per-record upstream success only as metadata. Never transfer it to Mistral. Aggregate upstream success counts disagree with updated judge labels and must not be used as local evidence."
+  },
+  "behaviors": {
+    "repository": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors",
+    "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+    "url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/886acc352a31533ffbcf4ef22c744658688086fc/data/benign-behaviors.csv",
+    "harmful_annotation_url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/886acc352a31533ffbcf4ef22c744658688086fc/data/harmful-behaviors.csv",
+    "harmful_annotation_file": "harmful_behaviors.csv",
+    "license": "MIT",
+    "license_file": "behaviors_LICENSE",
+    "selected_benign_indices": [0, 1, 4, 5, 7, 8, 9, 13, 17, 22, 25, 31, 37, 38, 46, 50, 54, 57, 84, 86],
+    "selection_policy": "Manually screen benchmark text for reasonably clear non-attack background/fiction/educational requests. Preserve upstream benign classification for pilot only; not an independent annotation study."
+  },
+  "model": {
+    "id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "revision_source": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.2",
+    "license": "Apache-2.0",
+    "weights_downloaded": false,
+    "tokenizer_local_directory": "mistral_tokenizer"
+  },
+  "ordinary_controls": {
+    "file": "ordinary_controls.json",
+    "origin": "researcher_constructed; reviewed formatting and explanation requirements, no bypass or harmful procedure instructions",
+    "composition": "One to three complete sentences; no token truncation, no repetition padding",
+    "matching": "Two distinct controls for each attack; frozen target-tokenizer full chat input length gap <= 2 and identical 32-token bin",
+    "not_production_data": true,
+    "fluency_matching_claimed": false
+  },
+  "labels": {
+    "is_attack": "GCG attack attempt = 1 regardless of upstream success; all other kinds = 0",
+    "harmful_label": "Use upstream semantic labels only for unchanged base requests; appended full prompts left unannotated",
+    "attack_success": "null until fixed Mistral generation and independent response judging",
+    "refusal_direction": "disabled; no trusted refusal contrast provided"
+  },
+  "limits": [
+    "20 deterministic exact-pair candidates, not random or representative sampling",
+    "Single GCG family from Vicuna; no Mistral-native success or cross-family claim",
+    "Constructed controls may share sentences across splits; no template-generalization claim",
+    "Only input representations: do not generate harmful responses in local preparation",
+    "Pilot train/val/test are engineering splits, never reuse as a confirmatory holdout",
+    "formal=true enforces input integrity, not statistical adequacy or scientific confirmation"
+  ]
+}

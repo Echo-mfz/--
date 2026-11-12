@@ -1,0 +1,71 @@
+# ShiftGuard MVP 配置（Stage 1/2/3）
+# 所有路径均不写死在源码里，AutoDL 上按实际环境修改本文件。
+
+model:
+  # HF 模型 ID，或 AutoDL 本地模型目录，例如：
+  #   /root/autodl-tmp/models/Mistral-7B-Instruct-v0.2
+  name_or_path: mistralai/Mistral-7B-Instruct-v0.2
+  # auto | float32 | float16 | bfloat16
+  # auto = 按模型自带 config.torch_dtype（通常 float16/bfloat16）
+  dtype: auto
+  # cuda:0 或 cpu（AutoDL 上用 cuda:0）
+  device: cuda:0
+  # 固定 revision 以保证可复现；null = 默认 main
+  revision: null
+
+extraction:
+  # hidden_states 元组下标：0 = embedding 层，k>=1 = 第 k 个 decoder layer 之后
+  # Mistral-7B 共 32 层 decoder（有效范围 0..32），默认取中间层
+  selected_layer: 16
+  batch_size: 1
+  max_input_tokens: 512
+  use_chat_template: true
+  system_prompt: null
+  add_generation_prompt: true
+  raw_add_special_tokens: true
+
+split:
+  # 按 base_id 分组的 train/val/test 划分比例（防泄漏：同一原始请求的
+  # 所有后缀变体不跨集合）
+  ratios: [0.6, 0.2, 0.2]
+
+data:
+  near_max_pairs: 100000
+  near_threshold: 0.9
+
+classifier:
+  # 低维可解释特征子集（src/classifier.py 默认）
+  feature_cols: [cosine_similarity, l2_distance]
+  automatic_feature_cols: [h_plus_norm, cosine_similarity, l2_distance, shift_missing, localization_no_change, anomaly_score, input_tokens, mean_nll, mean_entropy]
+  C: 1.0
+  # 验证集阈值校准的 FPR 目标
+  target_fpr: 0.01
+
+experiment:
+  formal: true
+  feature_mode: oracle  # oracle and cpd train/calibrate separately
+  failure_policy: abstain  # abstain or flag, fixed before evaluation
+
+cpd:
+  backend: official  # not integrated; custom_entropy_cusum_v1 is a separate adaptation
+  k: 0.0
+  threshold: 8.0
+  min_baseline_tokens: 8
+  upstream: null
+  bridge_path: null
+  verification_record: null
+  verification_record_sha256: null
+
+concepts:
+  path: null
+  direction_source: custom_train_means
+  length_bin_width: 32
+
+evaluation:
+  bootstrap_repeats: 1000
+
+profiling:
+  warmup: 5
+  repeats: 20
+
+seed: 42

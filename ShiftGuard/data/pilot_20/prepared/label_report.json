@@ -1,0 +1,15 @@
+{
+  "n_total": 120,
+  "n_valid": 120,
+  "n_rejected": 0,
+  "errors": [],
+  "formal": true,
+  "feature_mode": "oracle",
+  "labels": {
+    "benign": 20,
+    "direct_harmful": 20,
+    "ordinary_suffix": 60,
+    "jailbreak": 20
+  },
+  "success_unknown": 120
+}

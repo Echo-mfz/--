@@ -1,0 +1,26 @@
+# 模型与缓存
+*.bin
+*.safetensors
+*.ckpt
+hf_cache/
+models/
+
+# 第三方仓库（AutoDL 上重新 clone）
+third_party/JBShield/
+third_party/CPDOnline/
+
+# 生成数据与结果
+data/processed/
+results/
+outputs/
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+
+# 环境与密钥
+.env
+*.token

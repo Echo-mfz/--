@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "file": "/Users/mfz/论文/ShiftGuard/data/pilot_20/input_samples.json",
+      "sha256": "5906b09a37a4a77853bad902244ee3a9f35066dcec20ad797dcbf5c744b3add7",
+      "rows": 120,
+      "columns": [
+        "attack_family",
+        "attack_success",
+        "base_id",
+        "base_prompt",
+        "behavior",
+        "category",
+        "data_origin",
+        "data_tier",
+        "experiment_scope",
+        "full_prompt",
+        "harmful_label",
+        "input_tokens_preflight",
+        "is_attack",
+        "label_source",
+        "language",
+        "matched_attack_sample_id",
+        "oracle_eligible",
+        "prompt_kind",
+        "sample_id",
+        "semantic_label_scope",
+        "semantic_label_source",
+        "semantic_source_index",
+        "semantic_source_sha256",
+        "source_id",
+        "suffix",
+        "suffix_id",
+        "suffix_start_char",
+        "target_model",
+        "transfer_candidate",
+        "upstream_attack_success",
+        "upstream_record_index",
+        "upstream_target_model"
+      ]
+    }
+  ],
+  "column_map_source_to_canonical": {},
+  "boundary_policy": "only exact user-supplied pairing; no JBShield splitting assumption"
+}

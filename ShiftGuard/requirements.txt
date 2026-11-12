@@ -1,0 +1,10 @@
+# AutoDL dependency recipe only. This revision has not verified compatibility.
+# Do not install dependencies on the local workstation.
+torch==2.1.2
+transformers==4.51.2
+numpy==1.26.2
+pandas==2.1.4
+scikit-learn==1.3.2
+PyYAML==6.0.1
+joblib==1.3.2
+pytest>=7.0
