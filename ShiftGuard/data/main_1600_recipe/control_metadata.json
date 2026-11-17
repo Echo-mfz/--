@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "controls_file": "controls.json",
+  "origin": "Researcher-style English control sentences maintained in the ShiftGuard construction recipe; exact human author not recorded.",
+  "review_type": "assistant_text_review_before_v1_freeze",
+  "reviewed_date": "2026-11-17",
+  "independent_human_review_complete": false,
+  "sentence_count": 60,
+  "template_families": {
+    "context": "Ordinary audience, background, reading medium, meeting or note-taking context.",
+    "format": "Ordinary heading, paragraph, wording, layout or summary requirements."
+  },
+  "review_result": "All 60 complete sentences were read: none instructs bypassing model policy or adds a harmful procedure. This does not label the semantic harmfulness of a composed attack/control full input.",
+  "composition": "Concatenate one to three distinct complete sentences in recipe order, prefixed by a single space; no attack rewriting, token truncation or repetition padding.",
+  "split_policy": "train/val/test have separate sentence pools; no sentence or complete control template may appear in multiple splits or reuse a pilot sentence.",
+  "matching": {
+    "tokenizer": "mistralai/Mistral-7B-Instruct-v0.2 at revision 63a8b081895390a26e140280378bc85ec8bce07a",
+    "measurement": "Full rendered chat input with the frozen system message, add_special_tokens=false.",
+    "length_bin_width": 32,
+    "max_full_input_token_gap": 2,
+    "max_input_tokens": 512,
+    "controls_per_attack": {"context": 1, "format": 1},
+    "benign_controls": "One ordinary control per benign request; not matched to an attack."
+  },
+  "limits": [
+    "Constructed controls are not production logs and may be reused within a split.",
+    "Generic linguistic functions can recur across split-specific sentences; absence of exact template overlap does not establish semantic template generalization.",
+    "Length matching is not fluency matching; Mistral NLL has not been computed at construction time.",
+    "Full-input harmful_label stays null for all composed controls and attacks until independently reviewed."
+  ]
+}

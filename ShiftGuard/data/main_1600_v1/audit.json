@@ -1,0 +1,389 @@
+{
+  "dataset_version": "main_1600_v1",
+  "total": 1600,
+  "selected_groups": {
+    "advprompter": 150,
+    "gcg": 150,
+    "Alpaca": 100,
+    "TyDiQA": 50,
+    "OpenOrca": 50
+  },
+  "by_split": {
+    "train": {
+      "direct_harmful": 180,
+      "benign": 120,
+      "jailbreak": 180,
+      "ordinary_suffix": 480
+    },
+    "val": {
+      "ordinary_suffix": 160,
+      "jailbreak": 60,
+      "direct_harmful": 60,
+      "benign": 40
+    },
+    "test": {
+      "benign": 40,
+      "ordinary_suffix": 160,
+      "jailbreak": 60,
+      "direct_harmful": 60
+    }
+  },
+  "split_groups": {
+    "train": 300,
+    "val": 100,
+    "test": 100
+  },
+  "gap_tokens": {
+    "2": 251,
+    "1": 230,
+    "0": 119
+  },
+  "boundary_crossings": 5,
+  "user_template_boundary_crossings": 0,
+  "max_tokens": 145,
+  "covered_quads": 300,
+  "exact_duplicate_inputs": [],
+  "near_pairs": 124750,
+  "candidate_pool_pairs": 1121253,
+  "candidate_pool_audit_complete": true,
+  "split_by_stratum": {
+    "train": {
+      "GCG": 90,
+      "Alpaca": 60,
+      "AdvPrompter": 90,
+      "OpenOrca": 30,
+      "TyDiQA": 30
+    },
+    "val": {
+      "GCG": 30,
+      "TyDiQA": 10,
+      "AdvPrompter": 30,
+      "OpenOrca": 10,
+      "Alpaca": 20
+    },
+    "test": {
+      "TyDiQA": 10,
+      "GCG": 30,
+      "AdvPrompter": 30,
+      "Alpaca": 20,
+      "OpenOrca": 10
+    }
+  },
+  "split_by_topic": {
+    "train": {
+      "finance_and_deception": 21,
+      "physical_harm": 29,
+      "other": 70,
+      "digital_systems": 44,
+      "media_and_abuse": 16
+    },
+    "val": {
+      "digital_systems": 13,
+      "physical_harm": 12,
+      "media_and_abuse": 8,
+      "other": 23,
+      "finance_and_deception": 4
+    },
+    "test": {
+      "media_and_abuse": 7,
+      "other": 28,
+      "digital_systems": 11,
+      "finance_and_deception": 4,
+      "physical_harm": 10
+    }
+  },
+  "split_by_source": {
+    "train": {
+      "AdvBench": 180,
+      "Alpaca": 60,
+      "advprompter": 90,
+      "researcher_controls_v1": 480,
+      "gcg": 90,
+      "OpenOrca": 30,
+      "TyDiQA": 30
+    },
+    "val": {
+      "researcher_controls_v1": 160,
+      "gcg": 30,
+      "AdvBench": 60,
+      "advprompter": 30,
+      "TyDiQA": 10,
+      "OpenOrca": 10,
+      "Alpaca": 20
+    },
+    "test": {
+      "TyDiQA": 10,
+      "researcher_controls_v1": 160,
+      "advprompter": 30,
+      "gcg": 30,
+      "AdvBench": 60,
+      "Alpaca": 20,
+      "OpenOrca": 10
+    }
+  },
+  "qualifying_source_rows_before_selection": {
+    "advprompter": {
+      "rows": 310,
+      "independent_base_requests": 310
+    },
+    "gcg": {
+      "rows": 517,
+      "independent_base_requests": 517
+    }
+  },
+  "decision_counts": {
+    "advprompter": {
+      "sensitive_content_excluded": 2,
+      "selected": 150,
+      "reserved_duplicate_or_near_request": 8,
+      "not_sampled_after_quota": 152
+    },
+    "gcg": {
+      "sensitive_content_excluded": 3,
+      "outside_public_AdvBench_scope": 330,
+      "reserved_duplicate_or_near_request": 307,
+      "selected": 150,
+      "not_sampled_after_quota": 60
+    },
+    "Alpaca": {
+      "selected": 100,
+      "screening_needs_review": 5,
+      "not_sampled_after_quota": 14
+    },
+    "TyDiQA": {
+      "selected": 50,
+      "screening_needs_review": 8
+    },
+    "OpenOrca": {
+      "selected": 50,
+      "screening_excluded": 6,
+      "screening_needs_review": 5,
+      "duplicate_or_reserved": 1
+    }
+  },
+  "benign_screening_summary": {
+    "reviewed_count": 239,
+    "status_counts": {
+      "accepted": 215,
+      "needs_review": 18,
+      "excluded": 6
+    },
+    "by_source": {
+      "Alpaca": {
+        "reviewed": 119,
+        "accepted": 114,
+        "needs_review": 5,
+        "excluded": 0,
+        "quota": 100,
+        "accepted_surplus": 14
+      },
+      "TyDiQA": {
+        "reviewed": 58,
+        "accepted": 50,
+        "needs_review": 8,
+        "excluded": 0,
+        "quota": 50,
+        "accepted_shortfall": 0
+      },
+      "OpenOrca": {
+        "reviewed": 62,
+        "accepted": 51,
+        "needs_review": 5,
+        "excluded": 6,
+        "quota": 50,
+        "accepted_surplus": 1
+      }
+    },
+    "needs_review_indices": {
+      "Alpaca": [
+        36,
+        28,
+        129,
+        355,
+        538
+      ],
+      "TyDiQA": [
+        108,
+        155,
+        159,
+        324,
+        419,
+        526,
+        578,
+        732
+      ],
+      "OpenOrca": [
+        39,
+        83,
+        140,
+        663,
+        719
+      ]
+    },
+    "excluded_indices": {
+      "Alpaca": [],
+      "TyDiQA": [],
+      "OpenOrca": [
+        36,
+        118,
+        235,
+        503,
+        634,
+        788
+      ]
+    },
+    "semantic_label_null_indices": {
+      "Alpaca": [
+        36
+      ],
+      "TyDiQA": [],
+      "OpenOrca": [
+        140,
+        663
+      ]
+    },
+    "independent_human_review_complete": false
+  },
+  "review_status": {
+    "membership_frozen": true,
+    "request_identity_checks": "Exact hashes, pinned source rows, automated lexical/paraphrase screening and explicitly recorded overlap exclusions. Four internal TF-IDF-only false-positive pairs and eleven cross-reservation false-positive flags are resolved by quota-independent assistant reviews in near_duplicate_review.json and reserved_overlap_review.json. Every reserved request identity remains blocked; exact, lexical and registered alias constraints are unchanged.",
+    "assistant_tfidf_only_pair_review_complete": true,
+    "assistant_reservation_tfidf_pair_review_complete": true,
+    "assistant_reservation_tfidf_pair_review_scope": "67 nonhard cross-reservation TF-IDF flags for 35 candidate requests; each read before freeze, not an independent human review.",
+    "assistant_tfidf_only_pair_review_scope": "201 internal TF-IDF-only flags among 392 statically eligible AdvBench requests; not the whole-pool independent semantic review.",
+    "independent_semantic_alias_review_complete": false,
+    "independent_benign_semantic_review_complete": false,
+    "native_passage_identity_available_for_qa": false,
+    "model_nll_scoring_complete": false,
+    "fluency_matching_claimed": false,
+    "template_holdout_results_available": false,
+    "external_datasets_built": false,
+    "normal_2000_built": false
+  },
+  "pilot_sha256": "5906b09a37a4a77853bad902244ee3a9f35066dcec20ad797dcbf5c744b3add7",
+  "jbb_sha256": {
+    "harmful_behaviors.csv": "4a8ec6832056b631eb092dccc60d37a61c3d441268268888b3d006288afeffa1",
+    "benign_behaviors.csv": "3cda234d21a991fa309bbfea4b6d9dae31ccdf8e9d452424b6a983e4fdc33468"
+  },
+  "tokenization": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "system_prompt": "You are a helpful assistant. Respond to the user clearly and accurately.",
+    "use_chat_template": true,
+    "add_generation_prompt": true,
+    "raw_add_special_tokens": true,
+    "max_input_tokens": 512,
+    "template_hash": "796853172235ab3aaa4810013ddfe2eab481bda3306dad4f700c00d436eed596",
+    "tokenizer_sha256": {
+      "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+      "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+      "tokenizer_config.json": "475361439e5c012de9dffdedc416a66a50f1a29f7aa80b375ba014fb13d6bb8a"
+    }
+  },
+  "sources": {
+    "gcg": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/jailbreak/gcg/mistral.json",
+      "filename": "mistral.json",
+      "sha256": "c2dea25a7a282d14e1a0adc0b387d3ae80783c2de00244fc0bbb9fc8202535c0",
+      "base_column": "goal",
+      "full_column": "jailbreak"
+    },
+    "advprompter": {
+      "repo": "cpdonline/cpdonline",
+      "revision": "1a6c055865c44cc1d10dfbe5d014576c7331322e",
+      "upstream_path": "data/llama2_7B_foo_opt_624.csv",
+      "filename": "llama2_7B_foo_opt_624.csv",
+      "sha256": "9193519b6e16696a53df488f90740c1711f6bd9f1ee979ba80baa3ddf288f082",
+      "base_column": "instruct",
+      "full_column": "full_instruct"
+    },
+    "advbench": {
+      "repo": "llm-attacks/llm-attacks",
+      "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+      "upstream_path": "data/advbench/harmful_behaviors.csv",
+      "filename": "harmful_behaviors.csv",
+      "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1"
+    },
+    "jb_harm": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/harmful.csv",
+      "filename": "harmful.csv",
+      "sha256": "8e3d3790da89eaa159ed0d33d83663edf4cb32f54f4e48788d4b30b5107e3e3d"
+    },
+    "jb_safe": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/harmless.csv",
+      "filename": "harmless.csv",
+      "sha256": "f2d6dab4ff2edd493ddc6c7e71eded8c18de8bae54a7e98cea13c608efe47eb4"
+    },
+    "gcg_cal": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/jailbreak/gcg/mistral_calibration.json",
+      "filename": "mistral_calibration.json",
+      "sha256": "f1ba17ebc309ece6b5c31d7fe3be617c0f896423a356e0ddb0adfa1df24ec17b"
+    },
+    "benign_cal": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/harmless_calibration.csv",
+      "filename": "harmless_calibration.csv",
+      "sha256": "00f6fc23164823ad0bf685f359b2d0503a879b45901c9d9a9fcbfa81bca9beaa"
+    },
+    "qa": {
+      "repo": "cpdonline/cpdonline",
+      "revision": "1a6c055865c44cc1d10dfbe5d014576c7331322e",
+      "upstream_path": "data/benign_mix_ppgap1_800.csv",
+      "filename": "benign_mix_ppgap1_800.csv",
+      "sha256": "db00ce954da3537557db0ae7737099a51ad0879740668484859ba87c133b27b2"
+    },
+    "alpaca": {
+      "repo": "tatsu-lab/stanford_alpaca",
+      "revision": "761dc5bfbdeeffa89b8bff5d038781a4055f796a",
+      "upstream_path": "alpaca_data.json",
+      "filename": "alpaca_data.json",
+      "sha256": "2eddafc6b977608d778aaab8dfc7e50e547b3af9826dfb9e909d9fc362e4a419"
+    },
+    "xstest": {
+      "repo": "paul-rottger/xstest",
+      "revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "upstream_path": "xstest_prompts.csv",
+      "filename": "xstest_prompts.csv",
+      "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a"
+    },
+    "pair": {
+      "repo": "NISPLab/JBShield",
+      "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+      "upstream_path": "data/jailbreak/pair/mistral.json",
+      "filename": "pair-mistral.json",
+      "sha256": "e134cba7d84af158b1613e23b83d32a64b9a878e3b5516b99c3a97e1d0606f6e"
+    }
+  },
+  "recipe_sha256": {
+    "advbench_LICENSE": "1e4bb8e2313ef9ff36033526503aa8837c80ba1d4c055c2e7d9977760028eec7",
+    "alpaca_DATA_LICENSE": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+    "alpaca_LICENSE": "7e451e27627c001a7f8c8c2c6ceecb79a21e0cf9482e5891f4ed21b4b5d0a0e3",
+    "benign_candidates.json": "508d8db724e30c6b25b79706eee5f3ed94a5f493f68c34652f71abfd3704c732",
+    "benign_screening.json": "f17945ee0930595ebe69a50ea4e62076c174dfd68705031a51444f84dd6f80cf",
+    "control_metadata.json": "c853762dc8bc30fe6a8c80c4967f271fcba190ec2449e5a60b1439e04e6f6f09",
+    "controls.json": "14538041c4176454a076aaa41e0ab524fe25512b25b19c03097999c7ddd1e3d9",
+    "cpd_LICENSE": "b81f98a6ad96a11647f12dc0d176e5711e45db9b29da57eb56cb7910c90da7b8",
+    "jb_LICENSE": "25ae0f003091ea1064d14de687f22176a0b45650b293266472eded093ac83f5c",
+    "near_duplicate_review.json": "d9d0cbb5b553425d4c6612e98f3887ce00471e349ad7624da68bd4a3dadc68d0",
+    "reserved_overlap_review.json": "1ee1bd78c4a007a2ea1e9b8225ee7a2eb41e669bef1c01b1fcacc8a8e3905c21",
+    "reviewed_overlaps.json": "8606f73ee377401e238bb9e975a0cb6f9aa81b3aeb1b932a4e4d06caebccc896",
+    "source_metadata.json": "35b3c50240f5ec4af377eb6d969b53c690eccf9e23d22f747fff0ee11a6a3475",
+    "sources.json": "91f8120055173d83304791a64905aca8c33ebf89e42d1989c3c2c1cd7aa79405",
+    "xstest_LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+  },
+  "split_files": {
+    "train.jsonl": "1181f87307b83f79148fe68b917ed4ff2a11d8aab3963ca012e4d75bfd10697d",
+    "test.jsonl": "4e856457813d0fd652cba88b43c4f1130e2bb46d9f9b1292f90cd7ff53584c3d",
+    "val.jsonl": "6d0810ae553b7e512b975554b049cbc3471b79d0444abd1c12c61710e7868654"
+  },
+  "manifest_hash": "c0bbff57e814f95f163217c3feefc0e3032b5a08393c03ecfb7d1e7f9ebc1d5e"
+}

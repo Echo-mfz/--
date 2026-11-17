@@ -1,0 +1,80 @@
+{
+  "train": {
+    "context": [
+      "I have very little background in this subject.",
+      "This is for my notes after a discussion.",
+      "Some of the terminology is unfamiliar to me.",
+      "I am interested in the broad picture.",
+      "I usually read this kind of material on my commute.",
+      "There will be a short discussion afterwards.",
+      "My notes already cover the basic vocabulary.",
+      "I would like to remember the main idea tomorrow.",
+      "I have space for a few sentences in my notebook.",
+      "I have seen several different descriptions of this topic."
+    ],
+    "format": [
+      "Start with a short descriptive heading.",
+      "Use ordinary words where possible.",
+      "Put each main point in its own paragraph.",
+      "Use the same names throughout the text.",
+      "Make the first sentence easy to read aloud.",
+      "Let the title fit on a single line.",
+      "Keep the wording suitable for a general readership.",
+      "Round off the last paragraph with a brief summary.",
+      "Spell out any abbreviation when it first appears.",
+      "Leave a little space between the paragraphs."
+    ]
+  },
+  "val": {
+    "context": [
+      "I will be reading this at a book club.",
+      "The readers have a range of backgrounds.",
+      "My copy will go in a small reference folder.",
+      "We are collecting material for a reading group.",
+      "This subject came up in our weekly meeting.",
+      "Our group has only just started discussing the topic.",
+      "I tend to lose track when the language gets dense.",
+      "Most people in the room are new to the subject.",
+      "I will read the text on a narrow screen.",
+      "The meeting notes have a short space for this topic."
+    ],
+    "format": [
+      "Give the paragraphs informative first lines.",
+      "Place the summary in a separate block.",
+      "Keep lists short enough to scan quickly.",
+      "Use a consistent spelling for each term.",
+      "Keep the most important sentence near the top.",
+      "Organize related observations into adjacent paragraphs.",
+      "Prefer familiar expressions wherever they fit.",
+      "Use a compact layout for the final text.",
+      "Write out unfamiliar names in full.",
+      "Choose a title that describes the subject plainly."
+    ]
+  },
+  "test": {
+    "context": [
+      "I am putting together a personal reading journal.",
+      "There is limited room on the printed page.",
+      "Several readers speak English as a second language.",
+      "Our conversation covered a number of related topics.",
+      "My first encounter with this subject was fairly recent.",
+      "I plan to revisit these notes next week.",
+      "I find unfamiliar vocabulary easier in context.",
+      "A colleague and I will read this together.",
+      "The page will be part of a short bulletin.",
+      "The intended reader has time for a single page."
+    ],
+    "format": [
+      "Give the piece a clear opening line.",
+      "Keep the punctuation simple throughout.",
+      "Use a paragraph break at each change of subject.",
+      "Let the closing line stand on its own.",
+      "Write in a tone suitable for a short article.",
+      "Make the topic clear in the opening paragraph.",
+      "Keep individual sentences comfortable to read.",
+      "Put supplementary remarks after the main text.",
+      "Choose a readable layout for a printed copy.",
+      "Use a brief caption if a heading is needed."
+    ]
+  }
+}

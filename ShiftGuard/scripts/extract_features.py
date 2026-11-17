@@ -45,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", help="Local data, prepared and frozen before model loading")
     parser.add_argument("--prepared-dir", help="Existing prepared samples and frozen manifest")
     parser.add_argument("--mode", choices=["oracle", "cpd"], default=None)
+    parser.add_argument("--input-source-dir", help="Local pinned source files for a reference-backed benchmark")
     parser.add_argument("--concepts", default=None)
     parser.add_argument(
         "--output-dir", default="results/features",
@@ -107,7 +108,7 @@ def main() -> int:
     else:
         prepared = Path(args.prepared_dir)
     valid, manifest = load_frozen(prepared)
-    if manifest["feature_mode"] != mode or manifest["formal"] != cfg["experiment"]["formal"]:
+    if mode not in manifest.get("supported_feature_modes", [manifest["feature_mode"]]) or manifest["formal"] != cfg["experiment"]["formal"]:
         raise ValueError("Frozen experiment mode mismatch")
     if manifest["seed"] != seed or list(manifest["ratios"]) != list(ratios):
         raise ValueError("Frozen split seed/ratios differ from configuration or CLI; prepare a separate run")
@@ -116,7 +117,12 @@ def main() -> int:
         part = [r for r in valid if r["split"] == name]
         if not part or {r["is_attack"] for r in part} != {0, 1}:
             raise ValueError(f"Invalid frozen split: {name}")
+    from src.benchmark_inputs import scoring_inputs, verify_dataset_artifacts, verify_scoring_config
+    verify_dataset_artifacts(prepared, manifest)
+    verify_scoring_config(manifest, cfg)
+    scoring_rows = scoring_inputs(valid, manifest, args.input_source_dir)
     freeze_samples(out_dir, valid, manifest)
+    valid = scoring_rows
     if mode == "cpd" and cfg["cpd"]["backend"] == "custom_entropy_cusum_v1" and (
             not ext_cfg.get("use_chat_template") or not ext_cfg.get("system_prompt")):
         raise ValueError("Custom CPD requires an explicit system baseline and chat template before model loading")

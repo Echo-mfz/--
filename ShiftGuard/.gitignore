@@ -11,6 +11,8 @@ third_party/CPDOnline/
 
 # 生成数据与结果
 data/processed/
+# 固定上游原始数据仅在本地保留；按 sources.json 复现，勿重复公开分发
+data/main_1600_sources/
 results/
 outputs/
 runs/

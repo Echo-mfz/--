@@ -1,0 +1,20 @@
+{
+  "n_total": 1600,
+  "n_valid": 1600,
+  "n_rejected": 0,
+  "errors": [],
+  "labels": {
+    "direct_harmful": 300,
+    "jailbreak": 300,
+    "ordinary_suffix": 800,
+    "benign": 200
+  },
+  "success_unknown": 1600,
+  "harmful_labels": {
+    "1": 300,
+    "None": 1100,
+    "0": 200
+  },
+  "semantic_label_policy": "Benchmark harmful bases; initially reviewed benign bases; all composed full inputs unannotated",
+  "independent_human_review_complete": false
+}

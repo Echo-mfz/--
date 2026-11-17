@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import hashlib
+import json
 import pandas as pd
 
 from src.provenance import digest, read_json, text_hash, verify_manifest
@@ -24,20 +25,50 @@ def extraction_config(cfg):
 def freeze_samples(directory, samples, manifest):
     verify_manifest(manifest)
     directory = Path(directory)
-    save_json_report(samples, directory / "samples.json")
+    members = {m["sample_id"]: m for m in manifest["members"]}
+    if len(samples) != len(members) or {row["sample_id"] for row in samples} != set(members):
+        raise ValueError("Samples to freeze must match every manifest member exactly once")
+    for row in samples:
+        if row.get("split", members[row["sample_id"]]["split"]) != members[row["sample_id"]]["split"]:
+            raise ValueError("Refusing to freeze a sample in a different split")
+        if row.get("input_ref") and ("full_prompt" in row or "suffix" in row):
+            raise ValueError("Referenced inputs must be frozen before source resolution")
+    if manifest.get("sample_storage") == "split_jsonl_v1":
+        membership = {sid: member["split"] for sid, member in members.items()}
+        for split in ("train", "val", "test"):
+            with (directory / f"{split}.jsonl").open("w", encoding="utf-8") as stream:
+                for row in samples:
+                    if membership[row["sample_id"]] == split:
+                        stream.write(json.dumps({**row, "split": split}, ensure_ascii=False, allow_nan=False) + "\n")
+    else:
+        save_json_report(samples, directory / "samples.json")
     save_json_report(manifest, directory / "split_manifest.json")
 
 
 def load_frozen(directory):
     directory = Path(directory)
     manifest = verify_manifest(read_json(directory / "split_manifest.json"))
-    samples = read_json(directory / "samples.json")
+    if manifest.get("sample_storage") == "split_jsonl_v1":
+        samples = []
+        for split in ("train", "val", "test"):
+            with (directory / f"{split}.jsonl").open(encoding="utf-8") as stream:
+                for line in stream:
+                    row = json.loads(line)
+                    if row.get("split") != split:
+                        raise ValueError("Sample moved across split files")
+                    samples.append(row)
+    else:
+        samples = read_json(directory / "samples.json")
     members = {m["sample_id"]: m for m in manifest["members"]}
     if len(samples) != len(members) or {s["sample_id"] for s in samples} != set(members):
         raise ValueError("Frozen sample membership mismatch")
     for sample in samples:
         member = members[sample["sample_id"]]
-        if text_hash(sample["full_prompt"]) != member["input_hash"] or sample["base_id"] != member["base_id"] or sample["is_attack"] != member["is_attack"]:
+        if manifest.get("sample_storage") == "split_jsonl_v1" and sample["split"] != member["split"]:
+            raise ValueError("Stored split disagrees with frozen membership")
+        observed_hash = (sample["input_hash"] if sample.get("input_ref") and manifest.get("sample_storage") == "split_jsonl_v1"
+                         else text_hash(sample["full_prompt"]))
+        if observed_hash != member["input_hash"] or sample["base_id"] != member["base_id"] or sample["is_attack"] != member["is_attack"]:
             raise ValueError("Frozen input, group or label changed")
         if "record_hashes" in manifest and digest({k: v for k, v in sample.items() if k != "split"}) != manifest["record_hashes"][sample["sample_id"]]:
             raise ValueError("Frozen research metadata changed")

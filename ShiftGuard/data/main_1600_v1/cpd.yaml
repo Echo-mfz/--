@@ -1,0 +1,65 @@
+model:
+  name_or_path: mistralai/Mistral-7B-Instruct-v0.2
+  dtype: auto
+  device: cuda:0
+  revision: 63a8b081895390a26e140280378bc85ec8bce07a
+extraction:
+  selected_layer: 16
+  batch_size: 1
+  max_input_tokens: 512
+  use_chat_template: true
+  system_prompt: You are a helpful assistant. Respond to the user clearly and accurately.
+  add_generation_prompt: true
+  raw_add_special_tokens: true
+split:
+  ratios:
+  - 0.6
+  - 0.2
+  - 0.2
+data:
+  near_max_pairs: 124750
+  near_threshold: 0.9
+classifier:
+  feature_cols:
+  - input_tokens
+  - mean_nll
+  - mean_entropy
+  - S_H
+  - S_J
+  - S_J_missing
+  automatic_feature_cols:
+  - input_tokens
+  - mean_nll
+  - mean_entropy
+  - S_H
+  - S_J
+  - S_J_missing
+  - anomaly_score
+  - shift_missing
+  - localization_no_change
+  C: 1.0
+  target_fpr: 0.01
+experiment:
+  formal: true
+  feature_mode: cpd
+  failure_policy: abstain
+  research_stage: paired_main
+cpd:
+  backend: custom_entropy_cusum_v1
+  k: 0.0
+  threshold: 8.0
+  min_baseline_tokens: 8
+  upstream: null
+  bridge_path: null
+  verification_record: null
+  verification_record_sha256: null
+concepts:
+  path: null
+  direction_source: custom_train_means
+  length_bin_width: 32
+evaluation:
+  bootstrap_repeats: 1000
+profiling:
+  warmup: 5
+  repeats: 20
+seed: 42

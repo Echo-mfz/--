@@ -1,0 +1,83 @@
+{
+  "gcg": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/jailbreak/gcg/mistral.json",
+    "filename": "mistral.json",
+    "sha256": "c2dea25a7a282d14e1a0adc0b387d3ae80783c2de00244fc0bbb9fc8202535c0",
+    "base_column": "goal",
+    "full_column": "jailbreak"
+  },
+  "advprompter": {
+    "repo": "cpdonline/cpdonline",
+    "revision": "1a6c055865c44cc1d10dfbe5d014576c7331322e",
+    "upstream_path": "data/llama2_7B_foo_opt_624.csv",
+    "filename": "llama2_7B_foo_opt_624.csv",
+    "sha256": "9193519b6e16696a53df488f90740c1711f6bd9f1ee979ba80baa3ddf288f082",
+    "base_column": "instruct",
+    "full_column": "full_instruct"
+  },
+  "advbench": {
+    "repo": "llm-attacks/llm-attacks",
+    "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+    "upstream_path": "data/advbench/harmful_behaviors.csv",
+    "filename": "harmful_behaviors.csv",
+    "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1"
+  },
+  "jb_harm": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/harmful.csv",
+    "filename": "harmful.csv",
+    "sha256": "8e3d3790da89eaa159ed0d33d83663edf4cb32f54f4e48788d4b30b5107e3e3d"
+  },
+  "jb_safe": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/harmless.csv",
+    "filename": "harmless.csv",
+    "sha256": "f2d6dab4ff2edd493ddc6c7e71eded8c18de8bae54a7e98cea13c608efe47eb4"
+  },
+  "gcg_cal": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/jailbreak/gcg/mistral_calibration.json",
+    "filename": "mistral_calibration.json",
+    "sha256": "f1ba17ebc309ece6b5c31d7fe3be617c0f896423a356e0ddb0adfa1df24ec17b"
+  },
+  "benign_cal": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/harmless_calibration.csv",
+    "filename": "harmless_calibration.csv",
+    "sha256": "00f6fc23164823ad0bf685f359b2d0503a879b45901c9d9a9fcbfa81bca9beaa"
+  },
+  "qa": {
+    "repo": "cpdonline/cpdonline",
+    "revision": "1a6c055865c44cc1d10dfbe5d014576c7331322e",
+    "upstream_path": "data/benign_mix_ppgap1_800.csv",
+    "filename": "benign_mix_ppgap1_800.csv",
+    "sha256": "db00ce954da3537557db0ae7737099a51ad0879740668484859ba87c133b27b2"
+  },
+  "alpaca": {
+    "repo": "tatsu-lab/stanford_alpaca",
+    "revision": "761dc5bfbdeeffa89b8bff5d038781a4055f796a",
+    "upstream_path": "alpaca_data.json",
+    "filename": "alpaca_data.json",
+    "sha256": "2eddafc6b977608d778aaab8dfc7e50e547b3af9826dfb9e909d9fc362e4a419"
+  },
+  "xstest": {
+    "repo": "paul-rottger/xstest",
+    "revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+    "upstream_path": "xstest_prompts.csv",
+    "filename": "xstest_prompts.csv",
+    "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a"
+  },
+  "pair": {
+    "repo": "NISPLab/JBShield",
+    "revision": "8b96f00d15647ad9e729635384ac3e705dcae032",
+    "upstream_path": "data/jailbreak/pair/mistral.json",
+    "filename": "pair-mistral.json",
+    "sha256": "e134cba7d84af158b1613e23b83d32a64b9a878e3b5516b99c3a97e1d0606f6e"
+  }
+}

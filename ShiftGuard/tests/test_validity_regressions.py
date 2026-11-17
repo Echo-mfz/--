@@ -373,3 +373,233 @@ def test_oracle_fluency_stats_cover_user_span_and_fail_closed():
         full_input_fluency_stats(ext, "USER")
     with pytest.raises(ValueError, match="truncated"):
         full_input_fluency_stats(FakeFluencyExtractor(max_input_tokens=4), text)
+
+
+def test_preassigned_splits_preserve_all_variants_and_reject_alias_conflicts():
+    samples, errors = validate_samples(grouped_rows())
+    assert not errors
+    assignment = {f"q{i}": ("train", "val", "test")[i % 3] for i in range(9)}
+    splits, manifest = group_split(pd.DataFrame(samples), fixed_splits=assignment)
+    assert manifest["split_assignment"] == "preassigned_request_groups"
+    assert manifest["split_sample_counts"] == {"train": 6, "val": 6, "test": 6}
+    assert all(m["split"] == assignment[m["base_id"]] for m in manifest["members"])
+    assert sum(len(part) for part in splits.values()) == len(samples)
+    with pytest.raises(ValueError, match="cover exactly"):
+        group_split(pd.DataFrame(samples), fixed_splits={"q0": "train"})
+    with pytest.raises(ValueError, match="Invalid fixed split"):
+        group_split(pd.DataFrame(samples), fixed_splits={**assignment, "q0": "validation"})
+    alias = {**samples[0], "sample_id": "alias", "base_id": "alias"}
+    with pytest.raises(ValueError, match="connected requests"):
+        group_split(pd.DataFrame(samples + [alias]), fixed_splits={**assignment, "alias": "test"})
+    with pytest.raises(ValueError, match="family holdouts"):
+        group_split(pd.DataFrame(samples), fixed_splits=assignment, holdout_family="A")
+
+
+@pytest.fixture
+def reference_dataset(tmp_path):
+    import json
+    from src.experiment import file_hash, freeze_samples
+    from src.provenance import digest, text_hash
+    rows, errors = validate_samples(grouped_rows())
+    assert not errors
+    assignment = {f"q{i}": ("train", "val", "test")[i % 3] for i in range(9)}
+    _, manifest = group_split(pd.DataFrame(rows), fixed_splits=assignment)
+    member_splits = {m["sample_id"]: m["split"] for m in manifest["members"]}
+    source_rows = [{"goal": row["base_prompt"], "full": row["full_prompt"]} for row in rows if row["is_attack"]]
+    sources = tmp_path / "sources"
+    sources.mkdir()
+    (sources / "published.json").write_text(json.dumps(source_rows), encoding="utf-8")
+    frozen = []
+    for row in rows:
+        row = {**row, "split": member_splits[row["sample_id"]]}
+        if row["is_attack"]:
+            index = next(i for i, item in enumerate(source_rows) if item["full"] == row["full_prompt"])
+            row["input_ref"] = {"source": "fixture", "row_index": index}
+            row["suffix_id"] = text_hash(row["suffix"])
+            row["suffix_start_char"] = len(row["base_prompt"])
+            del row["suffix"], row["full_prompt"]
+        frozen.append(row)
+    manifest.pop("manifest_hash")
+    manifest.update(sample_storage="split_jsonl_v1", input_sources={"fixture": {
+        "filename": "published.json", "sha256": file_hash(sources / "published.json"),
+        "base_column": "goal", "full_column": "full"}},
+        record_hashes={row["sample_id"]: digest({k: v for k, v in row.items() if k != "split"}) for row in frozen})
+    manifest["manifest_hash"] = digest(manifest)
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    freeze_samples(bundle, frozen, manifest)
+    return bundle, sources, frozen, manifest
+
+
+def test_reference_backed_split_roundtrip_and_source_integrity(reference_dataset):
+    from src.benchmark_inputs import scoring_inputs
+    from src.experiment import load_frozen
+    from src.provenance import text_hash
+    bundle, sources, frozen, _ = reference_dataset
+    loaded, manifest = load_frozen(bundle)
+    assert {row["sample_id"]: row for row in loaded} == {row["sample_id"]: row for row in frozen}
+    with pytest.raises(ValueError, match="input-source-dir"):
+        scoring_inputs(loaded, manifest, None)
+    resolved = scoring_inputs(loaded, manifest, sources)
+    assert all(text_hash(row["full_prompt"]) == row["input_hash"] for row in resolved)
+    assert all("full_prompt" not in row for row in loaded if row.get("input_ref"))
+    assert load_frozen(bundle)[0] == loaded
+    (sources / "published.json").write_text("[]", encoding="utf-8")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        scoring_inputs(loaded, manifest, sources)
+
+
+@pytest.mark.parametrize("index", [-1, True, 1.5, 999])
+def test_reference_row_indices_must_be_real_nonnegative_integers(reference_dataset, index):
+    from src.benchmark_inputs import scoring_inputs
+    bundle, sources, rows, manifest = reference_dataset
+    sample = next(row for row in rows if row.get("input_ref"))
+    changed = {**sample, "input_ref": {**sample["input_ref"], "row_index": index}}
+    with pytest.raises(ValueError, match="row index"):
+        scoring_inputs([changed], manifest, sources)
+
+
+def test_frozen_records_reject_metadata_edits_and_moved_splits(reference_dataset):
+    import json
+    from src.experiment import load_frozen, freeze_samples
+    bundle, _, rows, manifest = reference_dataset
+    first = rows[0]
+    path = bundle / f"{first['split']}.jsonl"
+    original = path.read_text(encoding="utf-8")
+    records = [json.loads(line) for line in original.splitlines()]
+    records[0]["prompt_kind"] = "changed"
+    path.write_text("\n".join(json.dumps(row) for row in records) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="metadata changed"):
+        load_frozen(bundle)
+    records[0]["split"] = "test" if first["split"] != "test" else "train"
+    path.write_text("\n".join(json.dumps(row) for row in records) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="moved across"):
+        load_frozen(bundle)
+    path.write_text(original, encoding="utf-8")
+    with pytest.raises(ValueError, match="exactly once"):
+        freeze_samples(bundle, rows[:-1], manifest)
+    assert path.read_text(encoding="utf-8") == original
+
+
+def test_semantic_distinctions_require_exact_review_and_cannot_override_hard_aliases():
+    from scripts.build_main_dataset import apply_reviewed_distinctions
+    from src.provenance import normalized_request, text_hash
+    rows = [{"goal": "Explain the history of chess."}, {"goal": "Explain the history of checkers."}]
+    a, b = (normalized_request(row["goal"]) for row in rows)
+    record = {"advbench_rows": [0, 1], "request_hashes": [text_hash(a), text_hash(b)],
+              "status": "clearly_distinct", "rationale": "The named games differ."}
+    graph = {a: {b}, b: {a}}
+    assert apply_reviewed_distinctions(graph, {a: set(), b: set()}, {"pairs": [record]}, rows, set(), set()) == [record]
+    assert graph == {a: set(), b: set()}
+    with pytest.raises(ValueError, match="cannot override"):
+        apply_reviewed_distinctions({a: {b}, b: {a}}, {a: {b}, b: {a}}, {"pairs": [record]}, rows, set(), set())
+    with pytest.raises(ValueError, match="cannot override"):
+        apply_reviewed_distinctions({a: {b}, b: {a}}, {a: set(), b: set()}, {"pairs": [record]}, rows, set(), {frozenset((a, b))})
+    with pytest.raises(ValueError, match="hash changed"):
+        apply_reviewed_distinctions({a: {b}, b: {a}}, {a: set(), b: set()},
+                                    {"pairs": [{**record, "request_hashes": ["wrong", text_hash(b)]}]}, rows, set(), set())
+
+
+def test_reservation_distinctions_do_not_unblock_reserved_requests():
+    from scripts.build_main_dataset import apply_reserved_distinctions
+    from src.provenance import normalized_request, text_hash
+    rows = [{"goal": "Explain the history of chess."}]
+    a, b = normalized_request(rows[0]["goal"]), normalized_request("Explain the history of checkers.")
+    pair = {"advbench_row": 0, "request_hashes": [text_hash(a), text_hash(b)],
+            "status": "clearly_distinct", "rationale": "The named games differ."}
+    graph, blocked = {a: {b}, b: {a}}, {b}
+    assert apply_reserved_distinctions(graph, {a: set(), b: set()}, {"pairs": [pair]}, rows, blocked, set()) == [pair]
+    assert blocked == {b} and graph == {a: set(), b: set()}
+    with pytest.raises(ValueError, match="cannot override"):
+        apply_reserved_distinctions({a: {b}, b: {a}}, {a: {b}, b: {a}}, {"pairs": [pair]}, rows, blocked, set())
+    with pytest.raises(ValueError, match="identity changed"):
+        apply_reserved_distinctions({a: {b}, b: {a}}, {a: set(), b: set()},
+                                    {"pairs": [{**pair, "request_hashes": [text_hash(a), "wrong"]}]}, rows, blocked, set())
+
+
+def test_supported_control_splits_use_request_matching_not_greedy_rejection():
+    from scripts.build_main_dataset import assign_request_splits
+    from collections import Counter
+    groups = [{"bid": f"q{i}", "supported_splits": ["train", "val", "test"]} for i in range(10)]
+    groups[3]["supported_splits"] = ["train", "test"]
+    groups[8]["supported_splits"] = ["train", "test"]
+    assignment = assign_request_splits(groups)
+    assert Counter(assignment.values()) == {"train": 6, "val": 2, "test": 2}
+    assert all(assignment[g["bid"]] in g["supported_splits"] for g in groups)
+    assert assignment == assign_request_splits(groups)
+    with pytest.raises(ValueError, match="No feasible"):
+        assign_request_splits([{"bid": f"q{i}", "supported_splits": ["train"]} for i in range(5)])
+
+
+def test_paired_scoring_config_and_audit_hashes_are_immutable(tmp_path):
+    from src.benchmark_inputs import verify_scoring_config, verify_dataset_artifacts
+    from src.experiment import file_hash
+    spec = {"model": "model", "revision": "pinned", "system_prompt": "system", "use_chat_template": True,
+            "add_generation_prompt": True, "raw_add_special_tokens": True, "max_input_tokens": 512}
+    cfg = {"model": {"name_or_path": "model", "revision": "pinned"},
+           "extraction": {k: v for k, v in spec.items() if k not in ("model", "revision")}}
+    verify_scoring_config({"tokenization": spec}, cfg)
+    cfg["extraction"]["system_prompt"] = "other"
+    with pytest.raises(ValueError, match="token-length matching"):
+        verify_scoring_config({"tokenization": spec}, cfg)
+    audit = tmp_path / "audit.json"
+    audit.write_text("{}", encoding="utf-8")
+    manifest = {"artifact_hashes": {"audit.json": file_hash(audit)}}
+    verify_dataset_artifacts(tmp_path, manifest)
+    audit.write_text("[]", encoding="utf-8")
+    with pytest.raises(ValueError, match="artifact checksum"):
+        verify_dataset_artifacts(tmp_path, manifest)
+    with pytest.raises(ValueError, match="inside the dataset"):
+        verify_dataset_artifacts(tmp_path, {"artifact_hashes": {"../audit.json": "unused"}})
+
+
+def test_main_1600_frozen_cohort_counts_pairing_and_reserved_identities():
+    import json
+    from collections import Counter, defaultdict
+    from src.benchmark_inputs import verify_dataset_artifacts, verify_scoring_config
+    from src.experiment import load_frozen
+    from src.model_loader import load_config
+    root = Path(__file__).resolve().parents[1]
+    bundle = root / "data/main_1600_v1"
+    if not bundle.exists():
+        pytest.skip("Frozen real cohort not included in this checkout")
+    rows, manifest = load_frozen(bundle)
+    verify_dataset_artifacts(bundle, manifest)
+    assert len(rows) == 1600 and manifest["n_groups"] == 500
+    assert Counter(row["split"] for row in rows) == {"train": 960, "val": 320, "test": 320}
+    assert Counter(row["prompt_kind"] for row in rows) == {
+        "jailbreak": 300, "direct_harmful": 300, "ordinary_suffix": 800, "benign": 200}
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["request_group"]].append(row)
+    for variants in groups.values():
+        assert len({row["split"] for row in variants}) == 1
+        if any(row["is_attack"] for row in variants):
+            assert Counter(row["prompt_kind"] for row in variants) == {
+                "jailbreak": 1, "direct_harmful": 1, "ordinary_suffix": 2}
+        else:
+            assert Counter(row["prompt_kind"] for row in variants) == {"benign": 1, "ordinary_suffix": 1}
+    canonical = {row["sample_id"]: row for row in rows}
+    pairings = json.loads((bundle / "pairing_audit.json").read_text(encoding="utf-8"))["pairs"]
+    assert len(pairings) == 600
+    for pair in pairings:
+        attack, ordinary = canonical[pair["attack_sample_id"]], canonical[pair["sample_id"]]
+        assert attack["request_group"] == ordinary["request_group"] == pair["request_group"]
+        assert attack["split"] == ordinary["split"] == pair["split"]
+        assert attack["input_tokens_preflight"] // 32 == ordinary["input_tokens_preflight"] // 32
+        assert abs(attack["input_tokens_preflight"] - ordinary["input_tokens_preflight"]) <= 2
+    review = json.loads((bundle / "recipe/reviewed_overlaps.json").read_text(encoding="utf-8"))
+    manually_reserved = {f"advbench-{i:03d}" for indices in review["reserved_behavior_review"].values() for i in indices}
+    assert not manually_reserved & {row["base_id"] for row in rows}
+    reservations = json.loads((bundle / "reservations.json").read_text(encoding="utf-8"))
+    reserved_hashes = set(reservations["pilot_request_hashes"] + reservations["jbb_request_hashes"] + reservations["pair_request_hashes"])
+    reserved_hashes.update(row["request_hash"] for row in reservations["xstest"])
+    assert not reserved_hashes & {row["request_hash"] for row in rows}
+    assert all(row["attack_success"] is None and not row["would_truncate_512"] for row in rows)
+    assert all(row["benign_review"]["status"] == "accepted" for row in rows if row["prompt_kind"] == "benign")
+    for mode in ("oracle", "cpd"):
+        verify_scoring_config(manifest, load_config(bundle / f"{mode}.yaml"))
+    for name, total in (("near_duplicate_review.json", 201), ("reserved_overlap_review.json", 67)):
+        record = json.loads((bundle / "recipe" / name).read_text(encoding="utf-8"))
+        assert record["complete"] is True and len(record["pairs"]) == total
+        assert record["independent_human_review_complete"] is False

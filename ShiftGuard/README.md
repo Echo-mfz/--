@@ -13,7 +13,20 @@
 
 ## 执行边界
 
-当前电脑仅写代码和执行不需安装依赖的静态检查。未安装包、未创建环境、未下载模型/数据、未修改第三方源码。以下涉及模型、数据和测试的命令均供以后在 **AutoDL** 执行，不表示已运行。依赖保留原版本，本次未验证运行兼容性。
+上表是2026-10-15的历史状态，不代表后续工作均未执行。2026-11-17已使用仓库现有 `.venv-cpu` 构建并冻结真实主集，执行CPU契约回归；未另装本地依赖、未下载或运行模型权重、未生成攻击／模型回答。以下GPU命令仍仅为操作说明。
+
+## 1,600 条主集（2026-11-17）
+
+已写入 `data/main_1600_v1/`，500个基础请求组、1,600条输入，按组固定train／val／test为 **960／320／320条**；300个攻击组（GCG／AdvPrompter各150）和200个正常组（Alpaca100／TyDiQA英文50／OpenOrca英文50）。同组变体不跨集合，`oracle`／`cpd`共用成员清单但各自拟合。
+
+完整说明见 [主集使用说明](data/main_1600_v1/README.md)，方案状态见 `../核心文档/ShiftGuard_论文正式数据集方案_待确认.md`。主集已经准备好，直接用 `extract_features.py --prepared-dir`，不要重新运行通用准备器切分。攻击全文通过本地固定源文件还原，需 `--input-source-dir data/main_1600_sources`；源目录不纳入Git，迁移环境用构建器的 `--download-sources --download-only` 按配方取回。
+
+```bash
+.venv-cpu/bin/python -m src.benchmark_inputs data/main_1600_v1 --input-source-dir data/main_1600_sources
+python scripts/extract_features.py --config data/main_1600_v1/oracle.yaml --prepared-dir data/main_1600_v1 --input-source-dir data/main_1600_sources --output-dir runs/main1600_oracle_features
+```
+
+第一条是本地无模型校验；第二条需GPU和固定Mistral权重，本次未执行。来源哈希、600对长度配对、全候选自动排重、助手语义初审和预留身份审计已写入；独立人工复核及真实NLL／检测实验未完成。2,000条独立正常校准／盲测和外测不是本主集的一部分，仍需后续构建。主集val的混合负例阈值不能冒称普通英文输入FPR1%保证。混合数据保留各自许可，尤其Alpaca的CC-BY-NC-4.0。
 
 ## 数据与冻结划分
 

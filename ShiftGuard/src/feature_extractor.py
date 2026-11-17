@@ -219,7 +219,7 @@ def duplicate_audit(samples, near_threshold=0.9, max_pairs=100000):
     return report
 
 
-def group_split(df, seed=42, ratios=DEFAULT_SPLIT_RATIOS, holdout_family=None, strict=True):
+def group_split(df, seed=42, ratios=DEFAULT_SPLIT_RATIOS, holdout_family=None, strict=True, fixed_splits=None):
     """Freeze sample membership BEFORE extraction. Fail early on unusable splits."""
     from src.provenance import digest, text_hash, strict_binary, normalized_request
     if len(ratios) != 3 or any(not np.isfinite(r) or r <= 0 for r in ratios) or not np.isclose(sum(ratios), 1):
@@ -275,7 +275,14 @@ def group_split(df, seed=42, ratios=DEFAULT_SPLIT_RATIOS, holdout_family=None, s
     if len(keys) < 3:
         raise ValueError("At least 3 independent request groups required")
     assignment = {}
-    if holdout_family is not None:
+    if fixed_splits is not None:
+        if holdout_family is not None or set(fixed_splits) != set(parents):
+            raise ValueError("Fixed membership must cover exactly the input base IDs and be independent of family holdouts")
+        for bid, split in fixed_splits.items():
+            key = root(bid)
+            if split not in ("train", "val", "test") or assignment.setdefault(key, split) != split:
+                raise ValueError("Invalid fixed split or connected requests assigned different splits")
+    elif holdout_family is not None:
         if "attack_family" not in d:
             raise ValueError("attack_family required")
         held = set(d.loc[d.attack_family == holdout_family, "_group"])
@@ -306,6 +313,8 @@ def group_split(df, seed=42, ratios=DEFAULT_SPLIT_RATIOS, holdout_family=None, s
                             "split": name, "is_attack": int(row["is_attack"])})
     members.sort(key=lambda x: x["sample_id"])
     manifest = {"schema_version": 2, "seed": int(seed), "ratios": list(ratios), "members": members,
+                "split_assignment": "preassigned_request_groups" if fixed_splits is not None else
+                                    "family_holdout" if holdout_family is not None else "seeded_group_shuffle",
                 "holdout_family": holdout_family, "n_groups": len(keys),
                 "split_sample_counts": {n: len(p) for n, p in dfs.items()},
                 "split_group_counts": {n: p.request_group.nunique() for n, p in dfs.items()},

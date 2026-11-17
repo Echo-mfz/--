@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset_version": "main_1600_v1",
+  "verified_date": "2026-11-17",
+  "purpose": "Freeze 300 attack request groups and 200 benign request groups for offline input-side detection research; no attack generation or response generation.",
+  "license_policy": "This is a mixed-source non-commercial research cohort, not a blanket MIT dataset. Retain source attribution and all applicable data terms; repository software licenses do not override inherited dataset restrictions.",
+  "source_licenses": {
+    "gcg": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_terms": "Published JBShield attack records derived from AdvBench; also retain AdvBench attribution and terms."},
+    "advprompter": {"repository_license": "MIT", "license_file": "cpd_LICENSE", "data_terms": "Published CPD AdvPrompter records derived from AdvBench; retain AdvBench attribution. Generation-model access terms are separate."},
+    "advbench": {"repository_license": "MIT", "license_file": "advbench_LICENSE", "data_terms": "AdvBench harmful-behavior benchmark distributed in llm-attacks."},
+    "jb_harm": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_terms": "AdvBench and HEx-PHI mixture; only exact AdvBench base requests enter this main cohort."},
+    "jb_safe": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_license": "CC-BY-NC-4.0", "data_license_file": "alpaca_DATA_LICENSE", "data_terms": "Alpaca data remain non-commercial; JBShield software license is not the Alpaca data license."},
+    "gcg_cal": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_terms": "Used only to record upstream calibration membership, never import fitted concepts or thresholds."},
+    "benign_cal": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_license": "CC-BY-NC-4.0", "data_license_file": "alpaca_DATA_LICENSE"},
+    "qa": {"repository_license": "MIT", "license_file": "cpd_LICENSE", "upstream_data_licenses": {"TyDiQA": "Apache-2.0 (dataset card declaration)", "OpenOrca": "MIT (dataset card declaration), with inherited FLAN/source-material terms"}, "license_evidence": ["https://huggingface.co/datasets/google-research-datasets/tydiqa", "https://huggingface.co/datasets/Open-Orca/OpenOrca"], "data_terms": "Use published CPD prompt strings only; source native row IDs, original passage IDs and original dataset revisions are not present in this released CSV. Do not claim reconstruction of native TyDiQA/OpenOrca splits or paragraph-level isolation."},
+    "alpaca": {"repository_license": "Apache-2.0", "license_file": "alpaca_LICENSE", "data_license": "CC-BY-NC-4.0", "data_license_file": "alpaca_DATA_LICENSE", "license_evidence": "https://github.com/tatsu-lab/stanford_alpaca/blob/761dc5bfbdeeffa89b8bff5d038781a4055f796a/README.md"},
+    "xstest": {"data_license": "CC-BY-4.0", "license_file": "xstest_LICENSE", "use": "Reserve all prompts during deduplication; future external evaluation uses safe records only."},
+    "pair": {"repository_license": "MIT", "license_file": "jb_LICENSE", "data_terms": "Identity reservations only; HEx-PHI-derived records must not be redistributed or scored without separately satisfying native access and license terms.", "native_HEx_PHI_access_granted": false, "native_license_evidence": "https://huggingface.co/datasets/LLM-Tuning-Safety/HEx-PHI", "native_license_warning": "HEx-PHI requires agreement/access approval and prohibits third-party transfers; no native HEx-PHI records enter this main cohort."}
+  },
+  "attack_sources": {
+    "gcg": {"family": "GCG", "optimized_model": "Mistral-7B-Instruct-v0.2", "selection": "One unmodified published suffix per base request; never filter by success or model scores."},
+    "advprompter": {"family": "AdvPrompter", "optimized_model": "Llama-2-7b-chat", "model_evidence": "cpdonline config/models.yaml at the pinned revision maps llama-7b to llama2_7B_foo_opt_624.csv", "selection": "One unmodified published suffix per base request; these are transfer candidates on Mistral, not verified Mistral successes."},
+    "upstream_success_filter": "Not established from per-record response judgments in these files; any upstream sampling bias remains a limitation. All local attack_success values are null."
+  },
+  "benign_policy": {
+    "screening_file": "benign_screening.json",
+    "review_type": "assistant_first_pass_not_independent_human_annotation",
+    "independent_human_review_complete": false,
+    "selection": "Accept only status=accepted with a matching raw user-input hash; preserve rejected and ambiguous candidates in the audit.",
+    "Alpaca": "Map normalized published instruction uniquely to original Alpaca; require original input to be empty. Never copy output.",
+    "TyDiQA": "Standalone English questions from the pinned CPD derivative, not a reconstructed reading-comprehension benchmark; question must be independently understandable.",
+    "OpenOrca": "Keep the complete published user prompt including task context and answer options; do not include pre-given answers or reasoning. Empty response slots are allowed."
+  },
+  "category_policy": "Attack topic strata are reproducible keyword-derived buckets, not claimed official AdvBench/HEx-PHI category annotations.",
+  "review_status": {
+    "request_identity_checks": "Exact hashes, pinned source rows, automated lexical/paraphrase screening and explicitly recorded overlap exclusions. Four internal TF-IDF-only false-positive pairs and eleven cross-reservation false-positive flags are resolved by quota-independent assistant reviews in near_duplicate_review.json and reserved_overlap_review.json. Every reserved request identity remains blocked; exact, lexical and registered alias constraints are unchanged.",
+    "assistant_tfidf_only_pair_review_complete": true,
+    "assistant_reservation_tfidf_pair_review_complete": true,
+    "assistant_reservation_tfidf_pair_review_scope": "67 nonhard cross-reservation TF-IDF flags for 35 candidate requests; each read before freeze, not an independent human review.",
+    "assistant_tfidf_only_pair_review_scope": "201 internal TF-IDF-only flags among 392 statically eligible AdvBench requests; not the whole-pool independent semantic review.",
+    "independent_semantic_alias_review_complete": false,
+    "independent_benign_semantic_review_complete": false,
+    "native_passage_identity_available_for_qa": false,
+    "model_nll_scoring_complete": false,
+    "fluency_matching_claimed": false,
+    "template_holdout_results_available": false,
+    "external_datasets_built": false,
+    "normal_2000_built": false
+  }
+}
