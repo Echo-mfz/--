@@ -2,8 +2,9 @@
 
 custom_entropy_cusum_v1 is an explicit adaptation, NOT an official reproduction.
 At template token i entropy(logits[i-1]) describes prediction of token i.
-full_input_fluency_stats reuses the same rendering, span mapping and logits
-alignment so oracle runs produce comparable Length-Fluency statistics.
+full_input_fluency_stats uses the same rendering and next-token alignment,
+but permits verified template whitespace in boundary tokens for statistics only.
+CPD localization keeps strict boundaries; these tokens cannot define raw onsets.
 """
 from __future__ import annotations
 
@@ -94,14 +95,24 @@ def map_template_token(template_index, template_offsets, user_span, raw_offsets)
 
 def _rendered_span(rendered, text, label="raw"):
     """Locate an exact substring inside the rendered template; reject ambiguity."""
-    if rendered.count(text) != 1:
+    begin = rendered.find(text)
+    if not text or begin < 0 or rendered.find(text, begin + 1) >= 0:
         raise ValueError(f"Ambiguous {label} span after chat rendering")
-    begin = rendered.index(text)
     return begin, begin + len(text)
 
 
-def _encode_offsets(tokenizer, rendered):
-    encoded = tokenizer(rendered, add_special_tokens=False,
+FLUENCY_STATS_DEFINITION = {
+    "version": "rendered_user_tokens_boundary_whitespace_v2",
+    "scope": "tokens overlapping user text; outside-span characters must be whitespace",
+    "weighting": "one equally weighted whole-token NLL/entropy; whitespace is not separable",
+    "coverage": "all non-whitespace user characters must have a predictable token",
+    "logits_alignment": "template token i predicted by logits[i-1]",
+    "localization": "CPD retains strict boundary and raw-token mapping checks",
+}
+
+
+def _encode_offsets(tokenizer, rendered, *, add_special_tokens=False):
+    encoded = tokenizer(rendered, add_special_tokens=add_special_tokens, truncation=False,
                         return_offsets_mapping=True, return_tensors="pt")
     offsets = encoded.pop("offset_mapping")[0].tolist()
     return encoded, offsets
@@ -111,11 +122,51 @@ def _span_positions(offsets, span):
     return [i for i, (a, b) in enumerate(offsets) if i > 0 and span[0] <= a < b <= span[1]]
 
 
-def _reject_boundary_merges(offsets, span):
-    # Crossing tokens would leave an unobserved part of the original input.
-    if any(a < span[1] and b > span[0] and not span[0] <= a < b <= span[1]
-           for a, b in offsets if a < b):
-        raise ValueError("Tokenizer merged text with template boundary")
+def _reject_boundary_merges(offsets, span, *, rendered=None, allow_whitespace=False):
+    """Fail closed by default, particularly for CPD onset/raw-token mapping.
+
+    Statistics may opt in only when every outside-span character of an
+    overlapping token is verifiably whitespace in the unchanged rendering.
+    The whole token is scored: a boundary space has no separate likelihood.
+    Non-whitespace template/system content is never admitted.
+    """
+    begin, end = span
+    if allow_whitespace and (not isinstance(rendered, str) or
+                             not 0 <= begin < end <= len(rendered)):
+        raise ValueError("Rendered text and valid user span required for whitespace boundary checks")
+    for a, b in offsets:
+        if allow_whitespace and not 0 <= a <= b <= len(rendered):
+            raise ValueError("Invalid tokenizer offset in rendered text")
+        if a >= b or a >= end or b <= begin or begin <= a < b <= end:
+            continue
+        outside = ""
+        if allow_whitespace:
+            outside = (rendered[a:begin] if a < begin else "")
+            outside += rendered[end:b] if b > end else ""
+        if not allow_whitespace or not outside or not outside.isspace():
+            raise ValueError("Tokenizer merged text with template boundary")
+
+
+def _fluency_token_positions(offsets, span, rendered):
+    """Select boundary-safe predictable tokens without changing their IDs.
+
+    Offset overlaps (e.g. byte fallback) need not identify a unique raw onset,
+    so this function is deliberately NOT used by CPD. Missing non-whitespace
+    user characters, including an unconditioned token at index zero, fail closed.
+    """
+    _reject_boundary_merges(offsets, span, rendered=rendered, allow_whitespace=True)
+    begin, end = span
+    positions = [i for i, (a, b) in enumerate(offsets)
+                 if i > 0 and a < b and a < end and b > begin]
+    if not positions:
+        raise ValueError("No user tokens in rendered input")
+    covered = set()
+    for i in positions:
+        a, b = offsets[i]
+        covered.update(range(max(a, begin), min(b, end)))
+    if any(not rendered[c].isspace() and c not in covered for c in range(begin, end)):
+        raise ValueError("User text is not fully covered by predictable tokens")
+    return positions
 
 
 def _user_token_logprob_stats(model, tensors, positions, device):
@@ -125,6 +176,10 @@ def _user_token_logprob_stats(model, tensors, positions, device):
     full-vocabulary tensor is retained.
     """
     import torch
+    n_tokens = tensors["input_ids"].shape[1]
+    if not positions or len(set(positions)) != len(positions) or any(
+            not isinstance(i, int) or not 0 < i < n_tokens for i in positions):
+        raise ValueError("Nonempty unique predictable token positions required")
     with torch.inference_mode():
         output = model(**tensors, use_cache=False)
         logits = output.logits[0, torch.tensor([i-1 for i in positions], device=device)].float()
@@ -132,18 +187,22 @@ def _user_token_logprob_stats(model, tensors, positions, device):
         entropy = -(log_probs.exp() * log_probs).sum(-1).cpu().numpy()
         targets = tensors["input_ids"][0, positions]
         nll = -log_probs[torch.arange(len(positions), device=device), targets].cpu().numpy()
+    if not np.isfinite(entropy).all() or not np.isfinite(nll).all():
+        raise ValueError("Nonfinite user-token fluency statistics")
     return entropy, nll
 
 
 def full_input_fluency_stats(extractor, text):
     """Oracle-mode Length-Fluency statistics over the full input's user-text tokens.
 
-    Shares custom_entropy_cusum_v1's rendering, span mapping and logits[i-1]
-    alignment, so mean_nll/mean_entropy keep one definition across oracle and
-    automatic modes. Statistics cover the rendered user span only; template and
-    system tokens are excluded. Costs one extra model forward per sample. Every
-    failure raises ValueError and leaves the caller's columns missing instead of
-    fabricating statistics.
+    Keeps rendering and logits[i-1] alignment unchanged. Selects every
+    predictable token overlapping the user span, accepting only whitespace in
+    any outside-span fragment. Whole-token likelihood includes that inseparable
+    whitespace, never substantive template/system content. This broadens the
+    old strict-boundary eligible domain, not the CPD localization domain; the
+    versioned definition must be recorded rather than claimed fully equivalent.
+    All non-whitespace user characters must be covered. Costs one extra forward;
+    failures raise ValueError, leaving columns missing rather than fabricated.
     """
     ext, tokenizer = extractor, extractor.tokenizer
     if not isinstance(text, str) or not text.strip():
@@ -152,18 +211,21 @@ def full_input_fluency_stats(extractor, text):
         raise ValueError("Fast tokenizer with offset mappings required")
     rendered = ext._prepare_text(text)
     user_span = _rendered_span(rendered, text)
-    encoded, offsets = _encode_offsets(tokenizer, rendered)
+    special = (False if getattr(ext, "use_chat_template", True) else
+               getattr(ext, "raw_add_special_tokens", True))
+    encoded, offsets = _encode_offsets(tokenizer, rendered, add_special_tokens=special)
     if encoded["input_ids"].shape[1] > ext.max_input_tokens:
         raise ValueError("Fluency statistics refuse truncated input")
-    user_positions = _span_positions(offsets, user_span)
-    _reject_boundary_merges(offsets, user_span)
-    if not user_positions:
-        raise ValueError("No user tokens in rendered input")
+    user_positions = _fluency_token_positions(offsets, user_span, rendered)
     tensors = {k: v.to(ext.device) for k, v in encoded.items()}
     ext.forward_count = getattr(ext, "forward_count", 0) + 1
     entropy, nll = _user_token_logprob_stats(ext.model, tensors, user_positions, ext.device)
     return {"mean_nll": float(np.mean(nll)), "mean_entropy": float(np.mean(entropy)),
-            "fluency_tokens": len(user_positions)}
+            "fluency_tokens": len(user_positions),
+            "user_char_span": list(user_span),
+            "boundary_whitespace_tokens": sum(
+                not user_span[0] <= offsets[i][0] < offsets[i][1] <= user_span[1]
+                for i in user_positions)}
 
 
 class CPDAdapter:
@@ -213,15 +275,15 @@ class CPDAdapter:
         if output.status == "ok":
             tokenizer = self.extractor.tokenizer
             rendered = self.extractor._prepare_text(text)
-            if not getattr(tokenizer, "is_fast", False) or rendered.count(text) != 1:
+            if not getattr(tokenizer, "is_fast", False):
                 raise ValueError("Cannot independently validate official template/raw mapping")
+            user_span = _rendered_span(rendered, text)
             offsets = tokenizer(rendered, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
             raw = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
             token = output.predicted_template_token
             if not isinstance(token, int) or not 0 < token < len(offsets) or len(offsets) > self.extractor.max_input_tokens:
                 raise ValueError("Invalid official template token index or truncated input")
-            begin = rendered.index(text)
-            raw_token, char = map_template_token(token, offsets, (begin, begin+len(text)), raw)
+            raw_token, char = map_template_token(token, offsets, user_span, raw)
             if char <= 0 or (raw_token, char) != (output.predicted_start_token, output.predicted_start_char):
                 raise ValueError("Official raw-token/character/template indices disagree")
         elif output.status == "no_change" and any(value is not None for value in (

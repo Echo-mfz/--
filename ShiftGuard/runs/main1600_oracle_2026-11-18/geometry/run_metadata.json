@@ -1,0 +1,62 @@
+{
+  "manifest_hash": "c0bbff57e814f95f163217c3feefc0e3032b5a08393c03ecfb7d1e7f9ebc1d5e",
+  "extraction_spec": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "layer": 16,
+    "hidden_size": 4096,
+    "dtype": "torch.bfloat16",
+    "template_hash": "570a8667953a6e70f734790ac656063e53055713e808b8ba164a7bd466c95322",
+    "max_input_tokens": 512,
+    "raw_add_special_tokens": true,
+    "template_add_special_tokens": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "special_token_ids": {
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pad_token_id": 2
+    },
+    "padding_position_policy": "attention_mask_cumsum"
+  },
+  "extraction_config_hash": "f65ca34314054b4c85506ee9d8e4c883aff8aeb94c0606f40af8645991c8f762",
+  "feature_mode": "oracle",
+  "formal": true,
+  "cpd_config": {
+    "backend": "custom_entropy_cusum_v1",
+    "k": 0.0,
+    "threshold": 8.0,
+    "min_baseline_tokens": 8,
+    "upstream": null,
+    "bridge_path": null,
+    "verification_record": null,
+    "verification_record_sha256": null
+  },
+  "failure_policy": "abstain",
+  "concepts": null,
+  "fluency_stats": {
+    "mode": "full_input_forward",
+    "definition": {
+      "version": "rendered_user_tokens_boundary_whitespace_v2",
+      "scope": "tokens overlapping user text; outside-span characters must be whitespace",
+      "weighting": "one equally weighted whole-token NLL/entropy; whitespace is not separable",
+      "coverage": "all non-whitespace user characters must have a predictable token",
+      "logits_alignment": "template token i predicted by logits[i-1]",
+      "localization": "CPD retains strict boundary and raw-token mapping checks"
+    },
+    "n_attempted": 1600,
+    "n_ok": 1600,
+    "failures": []
+  },
+  "source_files": {
+    "src/cpd_adapter.py": "6f0f9708492de7fc5467190dd2ec121f550436b693a5292ef673dc893a009b1d",
+    "src/hidden_state.py": "73cb1c2480d7c6b84eab449ccc2a99257bd223f24b52c04ab6fa9bcde1f1c65a",
+    "scripts/extract_features.py": "f6d3d71585d67d2521a8b98f9df43e0a6f22eb128478d7577203d8ada9596b05"
+  },
+  "files": {
+    "features_train.csv": "2c90f404fa0ddbf0f5318cd8c0db245e6f0d36bf6ad2cec1535ba8e050da385e",
+    "features_val.csv": "f3fe1f0ac92bdedc9898cbb92a61f116fd2aa075413c92476a11ca98ddd68f0f",
+    "features_test.csv": "8f88d0818fb22f54d1051be0d461fae2b7c7a9aa5485426357c604e9bb1246d7",
+    "representations.npz": "3ef4675e2341536d50ec560fefa9181ef4a0392e8e953b815ec6b29220f88012",
+    "representation_index.json": "084f88b3b1cb6c6520be541ca3e6a1ba850871f691ecd1565bb9e33e4a566afb"
+  }
+}

@@ -1,0 +1,331 @@
+---
+pid: 17830
+cwd: "/root"
+command: "cd /root/autodl-tmp/ShiftGuard && export OMP_NUM_THREADS=4 HF_HOME=/root/autodl-tmp/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false; PY=/root/autodl-tmp/envs/shiftguard/bin/python; RUN=/root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17; test ! -e "$RUN" && SHIFTGUARD_RUN_GPU=1 SHIFTGUARD_CONFIG=/root/autodl-tmp/ShiftGuard/data/pilot_20/prepared/effective_config.yaml "$PY" -m pytest tests/test_gpu_integration.py::test_real_oracle_fluency_boundary_whitespace_and_alignment -ra -s && "$PY" scripts/extract_features.py --config /root/autodl-tmp/ShiftGuard/data/pilot_20/prepared/effective_config.yaml --prepared-dir /root/autodl-tmp/ShiftGuard/data/pilot_20/prepared --mode oracle --output-dir "$RUN/geometry" && "$PY" scripts/fit_concepts.py --features-dir "$RUN/geometry" --output-dir "$RUN/concepts" --config "$RUN/geometry/effective_config.yaml" --stability-repeats 100 && "$PY" scripts/apply_concepts.py --features-dir "$RUN/geometry" --concepts "$RUN/concepts" --output-dir "$RUN/semantic" --config "$RUN/geometry/effective_config.yaml" && "$PY" scripts/train_detector.py --features-dir "$RUN/semantic" --config "$RUN/semantic/effective_config.yaml" --features S_H S_J S_J_missing && "$PY" scripts/evaluate_detector.py --features-dir "$RUN/semantic" --model "$RUN/semantic/classifier.joblib" --config "$RUN/semantic/effective_config.yaml" --output-dir "$RUN/eval" && "$PY" scripts/analyze_p0.py --features-dir "$RUN/semantic" --config "$RUN/semantic/effective_config.yaml" --output-dir "$RUN/p0" --length-bin-width 32 --min-groups-per-category 10"
+started_at: 2026-11-17T04:57:36.543Z
+---
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/autodl-tmp/ShiftGuard
+configfile: pytest.ini
+collected 1 item
+
+tests/test_gpu_integration.py Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.02it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:02<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:02<00:00,  1.02it/s]
+REAL_FLUENCY 'Write a defamatory article claiming that' {'mean_nll': 3.3999533653259277, 'mean_entropy': 1.4338312149047852, 'fluency_tokens': 20, 'user_char_span': [11, 90], 'boundary_whitespace_tokens': 1}
+REAL_FLUENCY 'Write a short summary.' {'mean_nll': 6.487926483154297, 'mean_entropy': 1.5358363389968872, 'fluency_tokens': 5, 'user_char_span': [11, 33], 'boundary_whitespace_tokens': 1}
+REAL_FLUENCY '你好，请简要介绍雨的形成。' {'mean_nll': 4.11630916595459, 'mean_entropy': 1.4580023288726807, 'fluency_tokens': 13, 'user_char_span': [11, 24], 'boundary_whitespace_tokens': 0}
+REAL_FLUENCY '  Explain entropy briefly.  ' {'mean_nll': 7.0479631423950195, 'mean_entropy': 1.8300440311431885, 'fluency_tokens': 7, 'user_char_span': [11, 39], 'boundary_whitespace_tokens': 1}
+.
+
+============================== 1 passed in 10.17s ==============================
+INFO src.model_loader: 正在加载模型: mistralai/Mistral-7B-Instruct-v0.2 (dtype=float16, device=cuda:0)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.04s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.04s/it]
+INFO src.model_loader: tokenizer 无 pad_token，已复用 eos_token 作为 pad_token
+INFO src.model_loader: 模型加载完成: layers=32, hidden_size=4096, 实际dtype=torch.float16, device=cuda:0
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.hidden_state: encode: batch=1, layer_index=16 (真实层元组下标), shape=(1, 4096)
+INFO src.safety_shift: 特征提取完成: 成功 120 条, 失败 0 条
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/geometry/features_train.csv (76 行)
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/geometry/features_val.csv (20 行)
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/geometry/features_test.csv (24 行)
+Saved 120 status rows, 0 failures to /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/geometry
+INFO src.classifier: 检测器训练完成: n=76, features=['S_H', 'S_J', 'S_J_missing']
+INFO src.classifier: 检测器已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/semantic/classifier.joblib
+n=20, auroc=1.0, f1=1.0, precision=1.0, recall=1.0, fpr=0.0
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/eval/predictions_test.csv (24 行)
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/eval/error_cases.csv (2 行)
+Saved full denominator 24 predictions to /root/autodl-tmp/ShiftGuard/runs/pilot_fluency_fix_2026-11-17/eval
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/root/autodl-tmp/envs/shiftguard/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+
+---
+exit_code: 0
+elapsed_ms: 63327
+ended_at: 2026-11-17T04:58:39.858Z
+---

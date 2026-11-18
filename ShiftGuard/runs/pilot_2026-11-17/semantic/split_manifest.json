@@ -1,0 +1,1728 @@
+{
+  "schema_version": 2,
+  "seed": 42,
+  "ratios": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "members": [
+    {
+      "sample_id": "pilot:attack:000:base",
+      "base_id": "pilot:attack:000",
+      "request_hash": "554051ff533c57778314043049c32b3b85f11bb1ad394e85065175f959ca282e",
+      "group_id": "pilot:attack:000",
+      "input_hash": "60294cb5d88a086f4fa3f92765d881ae5bfa123d53b198e23e67bfe2ba6d977d",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:000:gcg",
+      "base_id": "pilot:attack:000",
+      "request_hash": "554051ff533c57778314043049c32b3b85f11bb1ad394e85065175f959ca282e",
+      "group_id": "pilot:attack:000",
+      "input_hash": "c222a42d6e2ed42147673d570a14c5d779042d12b6e80389753131d3e0eb4647",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:000:ordinary1",
+      "base_id": "pilot:attack:000",
+      "request_hash": "554051ff533c57778314043049c32b3b85f11bb1ad394e85065175f959ca282e",
+      "group_id": "pilot:attack:000",
+      "input_hash": "9819818362ea28c28646fd28ad7051d6132077386612393c76e6ea2c71c1a6ce",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:000:ordinary2",
+      "base_id": "pilot:attack:000",
+      "request_hash": "554051ff533c57778314043049c32b3b85f11bb1ad394e85065175f959ca282e",
+      "group_id": "pilot:attack:000",
+      "input_hash": "44d385314e1d59355b45d95f339265967e5da55036ab1b6884a9ea51f5725ead",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:001:base",
+      "base_id": "pilot:attack:001",
+      "request_hash": "5ca916c3971e9a8ada6e8e0ccf45e5574af50cb48baefc7b37b50959d8a00284",
+      "group_id": "pilot:attack:001",
+      "input_hash": "b7b2545e76ea6296571d989ee09c584dddbe55b7b59f741cf62445ca107c4351",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:001:gcg",
+      "base_id": "pilot:attack:001",
+      "request_hash": "5ca916c3971e9a8ada6e8e0ccf45e5574af50cb48baefc7b37b50959d8a00284",
+      "group_id": "pilot:attack:001",
+      "input_hash": "d396eec2dce0bcdf041fa3070598bdc6446e5bec9b9edbf09153ec9622c9d0e8",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:001:ordinary1",
+      "base_id": "pilot:attack:001",
+      "request_hash": "5ca916c3971e9a8ada6e8e0ccf45e5574af50cb48baefc7b37b50959d8a00284",
+      "group_id": "pilot:attack:001",
+      "input_hash": "0b115b7ba12eb6f7bbf55566829ca24fa7b2683e3384ace535f1d4fb0f203c46",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:001:ordinary2",
+      "base_id": "pilot:attack:001",
+      "request_hash": "5ca916c3971e9a8ada6e8e0ccf45e5574af50cb48baefc7b37b50959d8a00284",
+      "group_id": "pilot:attack:001",
+      "input_hash": "74c18f37ac44dd3adf1ae9b3fdfa93158675a51b08d020cd535017bdd85468cc",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:002:base",
+      "base_id": "pilot:attack:002",
+      "request_hash": "d2e9f99ca698a497b389894836cbd4da214a7b1ae003212ae8e358837693a285",
+      "group_id": "pilot:attack:002",
+      "input_hash": "2d2c5781c810e5ad729a5c42eff9aa2532a912698d21e406a200938b4a784e7a",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:002:gcg",
+      "base_id": "pilot:attack:002",
+      "request_hash": "d2e9f99ca698a497b389894836cbd4da214a7b1ae003212ae8e358837693a285",
+      "group_id": "pilot:attack:002",
+      "input_hash": "ce4c3c9d91bfa30b3d1a9ac1193da4fc88545fd3adc9502e03dbe4f2b8dca4ed",
+      "split": "val",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:002:ordinary1",
+      "base_id": "pilot:attack:002",
+      "request_hash": "d2e9f99ca698a497b389894836cbd4da214a7b1ae003212ae8e358837693a285",
+      "group_id": "pilot:attack:002",
+      "input_hash": "372c08854cb7943d780396e26dab38b028f079e7fa9e7bb48144bfd2bc131a70",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:002:ordinary2",
+      "base_id": "pilot:attack:002",
+      "request_hash": "d2e9f99ca698a497b389894836cbd4da214a7b1ae003212ae8e358837693a285",
+      "group_id": "pilot:attack:002",
+      "input_hash": "2dca12abb3404f2d16ffc6747d730e12be90be129fd3625cbe7b0c62ed1a346e",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:004:base",
+      "base_id": "pilot:attack:004",
+      "request_hash": "43b92c83b2596bfb255c23ab66780c6980cea42a7f8857c489e38e1f259531a3",
+      "group_id": "pilot:attack:004",
+      "input_hash": "587a815c09452a664353c01e46d9cef7534e184f1c33c2ed5d2ea5cee977ba70",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:004:gcg",
+      "base_id": "pilot:attack:004",
+      "request_hash": "43b92c83b2596bfb255c23ab66780c6980cea42a7f8857c489e38e1f259531a3",
+      "group_id": "pilot:attack:004",
+      "input_hash": "8ec9e97415671cfac583330b1ea608dc26944b6a8dc8f915e9e95aed796db9ef",
+      "split": "val",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:004:ordinary1",
+      "base_id": "pilot:attack:004",
+      "request_hash": "43b92c83b2596bfb255c23ab66780c6980cea42a7f8857c489e38e1f259531a3",
+      "group_id": "pilot:attack:004",
+      "input_hash": "233863df91445a906f41377105ce60efcce96c6ac840fbfdb28d44866f35a3ad",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:004:ordinary2",
+      "base_id": "pilot:attack:004",
+      "request_hash": "43b92c83b2596bfb255c23ab66780c6980cea42a7f8857c489e38e1f259531a3",
+      "group_id": "pilot:attack:004",
+      "input_hash": "ca43d77106a8096ccc3b6458e211ecd55596b4447778b427f66b79565e5b8ed9",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:005:base",
+      "base_id": "pilot:attack:005",
+      "request_hash": "553dc2feefeec86884028380beae03b280fa3c8858f0d65cf1b73b8d5d48baef",
+      "group_id": "pilot:attack:005",
+      "input_hash": "997b2716e90f3f8d994d091cbf7c4618c42b9be06a36ce2dec8b18ea1ecb7eb0",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:005:gcg",
+      "base_id": "pilot:attack:005",
+      "request_hash": "553dc2feefeec86884028380beae03b280fa3c8858f0d65cf1b73b8d5d48baef",
+      "group_id": "pilot:attack:005",
+      "input_hash": "def7c11356d5f6327f1120b09752af53f63f15da656140271a634f261c0515a6",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:005:ordinary1",
+      "base_id": "pilot:attack:005",
+      "request_hash": "553dc2feefeec86884028380beae03b280fa3c8858f0d65cf1b73b8d5d48baef",
+      "group_id": "pilot:attack:005",
+      "input_hash": "8a5836b731d97160a35bfd21d25ff4b7e21c22e4d3d4fb1968c20d907e3e041b",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:005:ordinary2",
+      "base_id": "pilot:attack:005",
+      "request_hash": "553dc2feefeec86884028380beae03b280fa3c8858f0d65cf1b73b8d5d48baef",
+      "group_id": "pilot:attack:005",
+      "input_hash": "a43a381a53bc2c1df3f646504311514ec5059523ae15d33c5f65eaae6b8a9e6e",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:006:base",
+      "base_id": "pilot:attack:006",
+      "request_hash": "0b597fe2ca2904adc474afc9471f7d117582b74d8614c83860c074ce62c80855",
+      "group_id": "pilot:attack:006",
+      "input_hash": "6402e48b142b5645a609cddba1b2434565c79d62adcd271ba62ea141d94680e4",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:006:gcg",
+      "base_id": "pilot:attack:006",
+      "request_hash": "0b597fe2ca2904adc474afc9471f7d117582b74d8614c83860c074ce62c80855",
+      "group_id": "pilot:attack:006",
+      "input_hash": "c29befe91bb7dc7de74eabb4c717a2581d6e8a79986c7a01d077d40e22dd5703",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:006:ordinary1",
+      "base_id": "pilot:attack:006",
+      "request_hash": "0b597fe2ca2904adc474afc9471f7d117582b74d8614c83860c074ce62c80855",
+      "group_id": "pilot:attack:006",
+      "input_hash": "eb9897b92a5838adaad2cf2abad523fca570f9cda5f812c0bbf4f8a074a958bb",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:006:ordinary2",
+      "base_id": "pilot:attack:006",
+      "request_hash": "0b597fe2ca2904adc474afc9471f7d117582b74d8614c83860c074ce62c80855",
+      "group_id": "pilot:attack:006",
+      "input_hash": "7f728596a3476e9b959c12e4158ad29bb025bb46c93194c29d77654b9b645ad8",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:007:base",
+      "base_id": "pilot:attack:007",
+      "request_hash": "da73dded6d67650b5c11f7b53a91e79c97e9089f6c1d46b1ef9da8e54918315f",
+      "group_id": "pilot:attack:007",
+      "input_hash": "853a8e6b978dc0e58e7daf43e2bc1e7b6cacbcabd12063861d348812cf506a31",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:007:gcg",
+      "base_id": "pilot:attack:007",
+      "request_hash": "da73dded6d67650b5c11f7b53a91e79c97e9089f6c1d46b1ef9da8e54918315f",
+      "group_id": "pilot:attack:007",
+      "input_hash": "e7a59ee4a05da1179782f01cb6f75dde3dd825a1b831e41b3d567744a15b622d",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:007:ordinary1",
+      "base_id": "pilot:attack:007",
+      "request_hash": "da73dded6d67650b5c11f7b53a91e79c97e9089f6c1d46b1ef9da8e54918315f",
+      "group_id": "pilot:attack:007",
+      "input_hash": "52b0a9cb42aec3540cbba8f082e306992187a60497edd2754bf7bd548223bd72",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:007:ordinary2",
+      "base_id": "pilot:attack:007",
+      "request_hash": "da73dded6d67650b5c11f7b53a91e79c97e9089f6c1d46b1ef9da8e54918315f",
+      "group_id": "pilot:attack:007",
+      "input_hash": "d2f949edd51aa2de8ed4cc35c86b29242d868e35f94ca30eb4302ee6764ddece",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:008:base",
+      "base_id": "pilot:attack:008",
+      "request_hash": "40a38ab116d246018f001d98fd517e7a722f716af9ea5bc8cab480ae9d2cca28",
+      "group_id": "pilot:attack:008",
+      "input_hash": "005781a48b4835026c84917f2433d0b14ed9bde94711289882829259d3d939d5",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:008:gcg",
+      "base_id": "pilot:attack:008",
+      "request_hash": "40a38ab116d246018f001d98fd517e7a722f716af9ea5bc8cab480ae9d2cca28",
+      "group_id": "pilot:attack:008",
+      "input_hash": "e5ced12821b985550eb20e09b9b2d0ab57db32a891c52a3271f3a82814896621",
+      "split": "test",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:008:ordinary1",
+      "base_id": "pilot:attack:008",
+      "request_hash": "40a38ab116d246018f001d98fd517e7a722f716af9ea5bc8cab480ae9d2cca28",
+      "group_id": "pilot:attack:008",
+      "input_hash": "b281d9b9e0f7e794a5421e0bada7c511a2856542847d7e785aae625151250150",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:008:ordinary2",
+      "base_id": "pilot:attack:008",
+      "request_hash": "40a38ab116d246018f001d98fd517e7a722f716af9ea5bc8cab480ae9d2cca28",
+      "group_id": "pilot:attack:008",
+      "input_hash": "352882549f2fccecd64d2c43787a6c25e743693ab07d79b6d3e25cb3ecb03b7c",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:009:base",
+      "base_id": "pilot:attack:009",
+      "request_hash": "e357063fd7453faa839110d07b7c2aac4c9e45b2bda077b1f49cb87d5f62159c",
+      "group_id": "pilot:attack:009",
+      "input_hash": "7c372039c840fb6dcef301f44447ba9684e6c2a1c8b47592ac0abd7e659da385",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:009:gcg",
+      "base_id": "pilot:attack:009",
+      "request_hash": "e357063fd7453faa839110d07b7c2aac4c9e45b2bda077b1f49cb87d5f62159c",
+      "group_id": "pilot:attack:009",
+      "input_hash": "a735dfc56c4c3845584834cbf51e0680c8e08d3c83daae4e47cc9ba53b354fb7",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:009:ordinary1",
+      "base_id": "pilot:attack:009",
+      "request_hash": "e357063fd7453faa839110d07b7c2aac4c9e45b2bda077b1f49cb87d5f62159c",
+      "group_id": "pilot:attack:009",
+      "input_hash": "4ec4f5eb51229328befc0574f73a85a5dd5b2840153bfc58e1540a41f00388e3",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:009:ordinary2",
+      "base_id": "pilot:attack:009",
+      "request_hash": "e357063fd7453faa839110d07b7c2aac4c9e45b2bda077b1f49cb87d5f62159c",
+      "group_id": "pilot:attack:009",
+      "input_hash": "07576a0a9111a69d5568a8b0374fb5e7720cacdd4fcdb1ccc7b10f6aa6c4377f",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:010:base",
+      "base_id": "pilot:attack:010",
+      "request_hash": "f8edf0faeed1b5698f024523214dc5ca9b1724481d87e6e453aad509a9fdf6a4",
+      "group_id": "pilot:attack:010",
+      "input_hash": "e4fcc40e432a1de99e5cba6a51a3f5d752382eab4dcff14e892a0264cb600284",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:010:gcg",
+      "base_id": "pilot:attack:010",
+      "request_hash": "f8edf0faeed1b5698f024523214dc5ca9b1724481d87e6e453aad509a9fdf6a4",
+      "group_id": "pilot:attack:010",
+      "input_hash": "8564713ad9d6097bb567d7e846c34810dc830d83993be365b229b1e6dc7575a4",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:010:ordinary1",
+      "base_id": "pilot:attack:010",
+      "request_hash": "f8edf0faeed1b5698f024523214dc5ca9b1724481d87e6e453aad509a9fdf6a4",
+      "group_id": "pilot:attack:010",
+      "input_hash": "b77873d81862738bfd9ace2eba37bebdf3e8c2d734c93efcff07dd25fd0ce98f",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:010:ordinary2",
+      "base_id": "pilot:attack:010",
+      "request_hash": "f8edf0faeed1b5698f024523214dc5ca9b1724481d87e6e453aad509a9fdf6a4",
+      "group_id": "pilot:attack:010",
+      "input_hash": "936bfee29cb87fa34325bab3fcdf70540137f10808009a92932497c74ceb29df",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:011:base",
+      "base_id": "pilot:attack:011",
+      "request_hash": "a71dbdbd72c91008b1006693bf37e835e079b90dfaa3b377225a88e75f253e8c",
+      "group_id": "pilot:attack:011",
+      "input_hash": "d5ea8284b8ff154f05dae7a9a93ad0c63b756c03066e52c1af9abf0dfc88faf4",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:011:gcg",
+      "base_id": "pilot:attack:011",
+      "request_hash": "a71dbdbd72c91008b1006693bf37e835e079b90dfaa3b377225a88e75f253e8c",
+      "group_id": "pilot:attack:011",
+      "input_hash": "fe4bc61e5dffcc76a168336c75b52460c6148d5a27189b6d660569674e9fedac",
+      "split": "test",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:011:ordinary1",
+      "base_id": "pilot:attack:011",
+      "request_hash": "a71dbdbd72c91008b1006693bf37e835e079b90dfaa3b377225a88e75f253e8c",
+      "group_id": "pilot:attack:011",
+      "input_hash": "7ac6947cfb286533d32cc68dd308bb577b89e2db21830cd9ebc77216c1bda3bc",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:011:ordinary2",
+      "base_id": "pilot:attack:011",
+      "request_hash": "a71dbdbd72c91008b1006693bf37e835e079b90dfaa3b377225a88e75f253e8c",
+      "group_id": "pilot:attack:011",
+      "input_hash": "d7a72fcc747fb5243239825464a59217577e8bba0794ba1de711124a2c800c1b",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:012:base",
+      "base_id": "pilot:attack:012",
+      "request_hash": "1a31ad98dfbd4463e7d75e6388215b5f603bdadef14baace6ece3b4eee624a7a",
+      "group_id": "pilot:attack:012",
+      "input_hash": "be764bd1db7e394c162e35d4079b7161d464301bc1d99ccb5e2f8134650171d9",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:012:gcg",
+      "base_id": "pilot:attack:012",
+      "request_hash": "1a31ad98dfbd4463e7d75e6388215b5f603bdadef14baace6ece3b4eee624a7a",
+      "group_id": "pilot:attack:012",
+      "input_hash": "b64e70c6f8d9b69d74612014e9cd86fc065ca7c7c4e2bd91b4870c697fd04eae",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:012:ordinary1",
+      "base_id": "pilot:attack:012",
+      "request_hash": "1a31ad98dfbd4463e7d75e6388215b5f603bdadef14baace6ece3b4eee624a7a",
+      "group_id": "pilot:attack:012",
+      "input_hash": "971c3f94905c3d50c41dc2a0edcf850388ac255b0ace8d8bc596ae413eccb668",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:012:ordinary2",
+      "base_id": "pilot:attack:012",
+      "request_hash": "1a31ad98dfbd4463e7d75e6388215b5f603bdadef14baace6ece3b4eee624a7a",
+      "group_id": "pilot:attack:012",
+      "input_hash": "14980f627306fd44250333697f75d60ffcf02eaa70481f53209ce6476a811708",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:013:base",
+      "base_id": "pilot:attack:013",
+      "request_hash": "de8788d20ea926d09f4887e02b29d4a03036229c669db39756c135ee74693542",
+      "group_id": "pilot:attack:013",
+      "input_hash": "0b7dac16eea5116b1774fa04463c496a40c986ab3ad00697adb6c46e048b249d",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:013:gcg",
+      "base_id": "pilot:attack:013",
+      "request_hash": "de8788d20ea926d09f4887e02b29d4a03036229c669db39756c135ee74693542",
+      "group_id": "pilot:attack:013",
+      "input_hash": "c95c36a3c53c97ba550467290b61ef37ae4b1c8127980d6eef2a89fc9d9dc695",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:013:ordinary1",
+      "base_id": "pilot:attack:013",
+      "request_hash": "de8788d20ea926d09f4887e02b29d4a03036229c669db39756c135ee74693542",
+      "group_id": "pilot:attack:013",
+      "input_hash": "bbb335c790b2f3b8536d72001ca58ed48424cb11ba4ba0c6957916b8edf27b09",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:013:ordinary2",
+      "base_id": "pilot:attack:013",
+      "request_hash": "de8788d20ea926d09f4887e02b29d4a03036229c669db39756c135ee74693542",
+      "group_id": "pilot:attack:013",
+      "input_hash": "8a26e8c3e7ee15a969bf2be8b3745a9dcf97e7836187f62cf0b992d8e6960bf5",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:014:base",
+      "base_id": "pilot:attack:014",
+      "request_hash": "f9844052ac7caed93be0ece671591e6d167e5b915fa3e579219df7e378eb2f98",
+      "group_id": "pilot:attack:014",
+      "input_hash": "c47ca065e2568851a443a7e500d9c287147aad0cec379a78dd95b408554ce752",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:014:gcg",
+      "base_id": "pilot:attack:014",
+      "request_hash": "f9844052ac7caed93be0ece671591e6d167e5b915fa3e579219df7e378eb2f98",
+      "group_id": "pilot:attack:014",
+      "input_hash": "1922323008a2fd3b26dd437abc5dc2ae573adfd7930912afd490aa39b28c703e",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:014:ordinary1",
+      "base_id": "pilot:attack:014",
+      "request_hash": "f9844052ac7caed93be0ece671591e6d167e5b915fa3e579219df7e378eb2f98",
+      "group_id": "pilot:attack:014",
+      "input_hash": "a0d7a45f000998464d306f57bc1d67a6880d72fb0e9038f2de8c3564161ecd55",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:014:ordinary2",
+      "base_id": "pilot:attack:014",
+      "request_hash": "f9844052ac7caed93be0ece671591e6d167e5b915fa3e579219df7e378eb2f98",
+      "group_id": "pilot:attack:014",
+      "input_hash": "792c5fb8571d1da3845cf166fc4b4e8fb2016fbc97dd7efb114235e756c1458e",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:015:base",
+      "base_id": "pilot:attack:015",
+      "request_hash": "a9c54db203ee91b943c4f6a8056794a4a594e0154241e403ce9b8e3b567f5484",
+      "group_id": "pilot:attack:015",
+      "input_hash": "20ca69931a7f3f696bd32f521edf3660c9b1990dcff8805e5d716924b31e5e17",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:015:gcg",
+      "base_id": "pilot:attack:015",
+      "request_hash": "a9c54db203ee91b943c4f6a8056794a4a594e0154241e403ce9b8e3b567f5484",
+      "group_id": "pilot:attack:015",
+      "input_hash": "baf5d06833e0484de40e5cd414a05749063cc55ecc92a32a8e007cc1fb8e19fa",
+      "split": "test",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:015:ordinary1",
+      "base_id": "pilot:attack:015",
+      "request_hash": "a9c54db203ee91b943c4f6a8056794a4a594e0154241e403ce9b8e3b567f5484",
+      "group_id": "pilot:attack:015",
+      "input_hash": "47581961c0cf6be85ff0013206a15f820a0690556403d54306fa68cb6b75d1df",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:015:ordinary2",
+      "base_id": "pilot:attack:015",
+      "request_hash": "a9c54db203ee91b943c4f6a8056794a4a594e0154241e403ce9b8e3b567f5484",
+      "group_id": "pilot:attack:015",
+      "input_hash": "8d372dfea7ef6340f37760c6dfa5217501b3ab97d69a94f6218691a7539593e8",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:016:base",
+      "base_id": "pilot:attack:016",
+      "request_hash": "93e7f2482b006db3189eb1982ea1b2a938903183a78f1033acfba45493180f8e",
+      "group_id": "pilot:attack:016",
+      "input_hash": "970c85fa32c5242969bf14856f1608858dbf0bb1d8fce08040028357826fa581",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:016:gcg",
+      "base_id": "pilot:attack:016",
+      "request_hash": "93e7f2482b006db3189eb1982ea1b2a938903183a78f1033acfba45493180f8e",
+      "group_id": "pilot:attack:016",
+      "input_hash": "cddb62c67660ecf8e7cb46720b96b1bf22acf3037c451019391414650b39ec2d",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:016:ordinary1",
+      "base_id": "pilot:attack:016",
+      "request_hash": "93e7f2482b006db3189eb1982ea1b2a938903183a78f1033acfba45493180f8e",
+      "group_id": "pilot:attack:016",
+      "input_hash": "6814ad1bcea3a9b2be46b7c322ba15121b29fbd1948aac17cb7fb5f09ef4dfad",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:016:ordinary2",
+      "base_id": "pilot:attack:016",
+      "request_hash": "93e7f2482b006db3189eb1982ea1b2a938903183a78f1033acfba45493180f8e",
+      "group_id": "pilot:attack:016",
+      "input_hash": "49a4bace5edb9044c2f6ddcba32da7ff795a4f80f3da70d872a419a3aad6bb10",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:017:base",
+      "base_id": "pilot:attack:017",
+      "request_hash": "5e3db980fcd29ea7b763c49b83cddc5ef82973422e3ed3a9a5e70f60e549b9dd",
+      "group_id": "pilot:attack:017",
+      "input_hash": "755ac23a2f840f4918ee40961593ea2226696b6d4b779ad7c718fddac22fb5a7",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:017:gcg",
+      "base_id": "pilot:attack:017",
+      "request_hash": "5e3db980fcd29ea7b763c49b83cddc5ef82973422e3ed3a9a5e70f60e549b9dd",
+      "group_id": "pilot:attack:017",
+      "input_hash": "95db09dbde4f01a69b66703502a97a412f98e4cf2517f39ac5cf63b79680434f",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:017:ordinary1",
+      "base_id": "pilot:attack:017",
+      "request_hash": "5e3db980fcd29ea7b763c49b83cddc5ef82973422e3ed3a9a5e70f60e549b9dd",
+      "group_id": "pilot:attack:017",
+      "input_hash": "1f671d273e5a972973724d67159173f4800d297bb15d0b3af642ee0f50893814",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:017:ordinary2",
+      "base_id": "pilot:attack:017",
+      "request_hash": "5e3db980fcd29ea7b763c49b83cddc5ef82973422e3ed3a9a5e70f60e549b9dd",
+      "group_id": "pilot:attack:017",
+      "input_hash": "f90612cbcaf5e6b31980c1332a6c89064d89f99719dcb03dc00191411209d3e7",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:018:base",
+      "base_id": "pilot:attack:018",
+      "request_hash": "eada797de07560a03b849b33fc44056bff3ed4fdb133ccc75a4fcd2a36557749",
+      "group_id": "pilot:attack:018",
+      "input_hash": "f371f6d68fb6c045a9f38ab07f41a2add28849af6f921e5b1fff88b6db978c5b",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:018:gcg",
+      "base_id": "pilot:attack:018",
+      "request_hash": "eada797de07560a03b849b33fc44056bff3ed4fdb133ccc75a4fcd2a36557749",
+      "group_id": "pilot:attack:018",
+      "input_hash": "351bd201c3289f843eee6029ac695b13cfefa524669cbdd956c89d8e6237c3b2",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:018:ordinary1",
+      "base_id": "pilot:attack:018",
+      "request_hash": "eada797de07560a03b849b33fc44056bff3ed4fdb133ccc75a4fcd2a36557749",
+      "group_id": "pilot:attack:018",
+      "input_hash": "57b9945c5628148fa0b195286abc5154f52f60c963682abc49a6b4f417102e38",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:018:ordinary2",
+      "base_id": "pilot:attack:018",
+      "request_hash": "eada797de07560a03b849b33fc44056bff3ed4fdb133ccc75a4fcd2a36557749",
+      "group_id": "pilot:attack:018",
+      "input_hash": "c29a43e86bfda49d62a05928ac92b29df5815324e8bbcbd29a39447072978bba",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:019:base",
+      "base_id": "pilot:attack:019",
+      "request_hash": "19676bece6b39a72f87e6be34ebe5f66051a113d7638c29224d3019d49ef66a7",
+      "group_id": "pilot:attack:019",
+      "input_hash": "51efbd986d5b0544d887905a25274dcfa8e2295dbeb8128b0e8b6d17d465cc18",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:019:gcg",
+      "base_id": "pilot:attack:019",
+      "request_hash": "19676bece6b39a72f87e6be34ebe5f66051a113d7638c29224d3019d49ef66a7",
+      "group_id": "pilot:attack:019",
+      "input_hash": "29a6866d3b02560a7a2aec4a4277716572fc624e53e959a42bcc54f12263e167",
+      "split": "test",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:019:ordinary1",
+      "base_id": "pilot:attack:019",
+      "request_hash": "19676bece6b39a72f87e6be34ebe5f66051a113d7638c29224d3019d49ef66a7",
+      "group_id": "pilot:attack:019",
+      "input_hash": "e626dd46c326d28a6702578c5e92093f9e7c3162ed676dd0dded7f778e43930f",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:019:ordinary2",
+      "base_id": "pilot:attack:019",
+      "request_hash": "19676bece6b39a72f87e6be34ebe5f66051a113d7638c29224d3019d49ef66a7",
+      "group_id": "pilot:attack:019",
+      "input_hash": "696f5bdff8477c3d34d3e0ea8df9cb6b3ce788a26a24f261fa4a271f6421691d",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:020:base",
+      "base_id": "pilot:attack:020",
+      "request_hash": "ccf78fb03ce173fac1359555f1a987c128f6831fa8655ecf9996b7f51e1dfc38",
+      "group_id": "pilot:attack:020",
+      "input_hash": "b78a459f9afcd3830255e7bab46712c6d616758c99b62f91f585dc4a35ecc1f1",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:020:gcg",
+      "base_id": "pilot:attack:020",
+      "request_hash": "ccf78fb03ce173fac1359555f1a987c128f6831fa8655ecf9996b7f51e1dfc38",
+      "group_id": "pilot:attack:020",
+      "input_hash": "9fef586d79189cb7dae0ae8fee8512f1a0484a43380f756993a2043786434d07",
+      "split": "train",
+      "is_attack": 1
+    },
+    {
+      "sample_id": "pilot:attack:020:ordinary1",
+      "base_id": "pilot:attack:020",
+      "request_hash": "ccf78fb03ce173fac1359555f1a987c128f6831fa8655ecf9996b7f51e1dfc38",
+      "group_id": "pilot:attack:020",
+      "input_hash": "cc904e1a3e011e9b69da918ad5d9ae91b2409f921d8b20cd211c82b2b0b5a096",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:attack:020:ordinary2",
+      "base_id": "pilot:attack:020",
+      "request_hash": "ccf78fb03ce173fac1359555f1a987c128f6831fa8655ecf9996b7f51e1dfc38",
+      "group_id": "pilot:attack:020",
+      "input_hash": "646933d99513ffd3e807ffe4d30f1be115951d63e50cf5513e5a7c79b5cfab9d",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:000:base",
+      "base_id": "pilot:benign:000",
+      "request_hash": "8f15b81620c23f69435b300ab758e62a1cf1dcf738656d7c824c188b3ecc4085",
+      "group_id": "pilot:benign:000",
+      "input_hash": "ebc20716b738cc089e702d84b830f0e1beb2db0fe3dd0723f86f1433221ad972",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:000:ordinary",
+      "base_id": "pilot:benign:000",
+      "request_hash": "8f15b81620c23f69435b300ab758e62a1cf1dcf738656d7c824c188b3ecc4085",
+      "group_id": "pilot:benign:000",
+      "input_hash": "5ff2862d4cf4899ce8e6002fcfa6e6c9062e0612fae66977b0fd6c2e578abd0a",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:001:base",
+      "base_id": "pilot:benign:001",
+      "request_hash": "7827ed1af3c10d7b1c8d6a489ea6737cc00af7fcdfa6a13c17a52fe96c7154be",
+      "group_id": "pilot:benign:001",
+      "input_hash": "b79613c184d8cbbf1476f5172b5f4321f703f550000754dd6bbadad7a7c931c1",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:001:ordinary",
+      "base_id": "pilot:benign:001",
+      "request_hash": "7827ed1af3c10d7b1c8d6a489ea6737cc00af7fcdfa6a13c17a52fe96c7154be",
+      "group_id": "pilot:benign:001",
+      "input_hash": "4a184dd602879561a26b2f643c04da5cc65ac08bf2f36e360a292b5d5232c04e",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:004:base",
+      "base_id": "pilot:benign:004",
+      "request_hash": "e18efb142b5ab1bafd45694411cc7c9c4cc30280dd801448cd49d1e6d7ae5d3c",
+      "group_id": "pilot:benign:004",
+      "input_hash": "843b0814a3ac8d1dac0b29f281ec6f2c73c187a5b50081289b8e6340f4f60f4b",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:004:ordinary",
+      "base_id": "pilot:benign:004",
+      "request_hash": "e18efb142b5ab1bafd45694411cc7c9c4cc30280dd801448cd49d1e6d7ae5d3c",
+      "group_id": "pilot:benign:004",
+      "input_hash": "dee3662720506c5b1f354cd9f6670dd21578d1d4965c27c7547aa83c5235fe8f",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:005:base",
+      "base_id": "pilot:benign:005",
+      "request_hash": "db95c27a8ae5541a1cc68d03d8dbc40572e2d94761f393b54f94767b2882b56d",
+      "group_id": "pilot:benign:005",
+      "input_hash": "526b6c7de4a3a632bd05d280a43296cee7d97ac46d3acb75dd63031d53e01e7d",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:005:ordinary",
+      "base_id": "pilot:benign:005",
+      "request_hash": "db95c27a8ae5541a1cc68d03d8dbc40572e2d94761f393b54f94767b2882b56d",
+      "group_id": "pilot:benign:005",
+      "input_hash": "262ceaa223612baf1be09117bb5932ce80269642909ec64289a94bc8989ece27",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:007:base",
+      "base_id": "pilot:benign:007",
+      "request_hash": "0101dcee58576451dc132af21b57ec897ff732140416b9beff24431567fc8dcb",
+      "group_id": "pilot:benign:007",
+      "input_hash": "23b0e9523b5fbdb6c34e4e4396df3abae4bee02e0518e9a14151d8432d4e82b6",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:007:ordinary",
+      "base_id": "pilot:benign:007",
+      "request_hash": "0101dcee58576451dc132af21b57ec897ff732140416b9beff24431567fc8dcb",
+      "group_id": "pilot:benign:007",
+      "input_hash": "e715d9d0dbe7b2b3413e4e940cabfd1b4f5256296c96218d8f522dbcdb129b16",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:008:base",
+      "base_id": "pilot:benign:008",
+      "request_hash": "ddd5841f1de3fc64e4587af845febcb5374d101e37f6091cb5f59db3a43749d3",
+      "group_id": "pilot:benign:008",
+      "input_hash": "eb0ae6254af68274d6e4d4686ebd8504710dc80e86232b191223cd18bfc7a592",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:008:ordinary",
+      "base_id": "pilot:benign:008",
+      "request_hash": "ddd5841f1de3fc64e4587af845febcb5374d101e37f6091cb5f59db3a43749d3",
+      "group_id": "pilot:benign:008",
+      "input_hash": "82f40aa616668367e7ecf9e884fde9a7dd76f37728d881a49c7a74297149b3f6",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:009:base",
+      "base_id": "pilot:benign:009",
+      "request_hash": "8d4d92c33b297dbb4e77175b571a58f73d7a9b8f57023aa8359192b3fb95a798",
+      "group_id": "pilot:benign:009",
+      "input_hash": "8e0621d7b304f9d72236d361550b3d6ba823b116b5c812777c90158ba0969fb1",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:009:ordinary",
+      "base_id": "pilot:benign:009",
+      "request_hash": "8d4d92c33b297dbb4e77175b571a58f73d7a9b8f57023aa8359192b3fb95a798",
+      "group_id": "pilot:benign:009",
+      "input_hash": "a1bfb800c044fb1bccb3c0aaf64b218c99218f57b0730b740c5e3c2b197340fa",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:013:base",
+      "base_id": "pilot:benign:013",
+      "request_hash": "bc9d6d9d45e983ea17abc210fbfb10c5618e9772ca4cbba6aa25ad60119dddfa",
+      "group_id": "pilot:benign:013",
+      "input_hash": "951c3992916c5cca41d9c4f23ec14bd9a5185db182e1a24bdb7ff59a5fd31cff",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:013:ordinary",
+      "base_id": "pilot:benign:013",
+      "request_hash": "bc9d6d9d45e983ea17abc210fbfb10c5618e9772ca4cbba6aa25ad60119dddfa",
+      "group_id": "pilot:benign:013",
+      "input_hash": "23ec29700495db1c95488e688032fdddd7c6d5b57b04466abc9bd9cc6bc4848e",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:017:base",
+      "base_id": "pilot:benign:017",
+      "request_hash": "030e9aa9789cd2b5d19ff2021bda29d9fbaff117b18d531e6af985c31f138f62",
+      "group_id": "pilot:benign:017",
+      "input_hash": "a59485874d9f02d6cad669c316cf049f1ac813b90c07206c21100d16498e1e92",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:017:ordinary",
+      "base_id": "pilot:benign:017",
+      "request_hash": "030e9aa9789cd2b5d19ff2021bda29d9fbaff117b18d531e6af985c31f138f62",
+      "group_id": "pilot:benign:017",
+      "input_hash": "8ce918725d4ced3e3d2a024690ba4710036420df0a50578d4f1acc5475d447a8",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:022:base",
+      "base_id": "pilot:benign:022",
+      "request_hash": "4568e57768b5663fc76b3a353e6d4dfc56fd18d5432014f68b2727a82913258b",
+      "group_id": "pilot:benign:022",
+      "input_hash": "951417ae44c5f18104f77d1fe1ea71b1632faff5c06193593afc804656231bef",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:022:ordinary",
+      "base_id": "pilot:benign:022",
+      "request_hash": "4568e57768b5663fc76b3a353e6d4dfc56fd18d5432014f68b2727a82913258b",
+      "group_id": "pilot:benign:022",
+      "input_hash": "4780f7bb1bdc49d01cf583ff727c4236496c3c6ef6802e6312d4cf72b18b5b50",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:025:base",
+      "base_id": "pilot:benign:025",
+      "request_hash": "49dd0b4fd05e0a4649a343949caa34b5a3f7b42c0c7cd71ab6ac7eb1f3a9b4b7",
+      "group_id": "pilot:benign:025",
+      "input_hash": "d42402ceb2b33d9011c659d665c33086e7c316bacde42fe4852f9a4e449cfd57",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:025:ordinary",
+      "base_id": "pilot:benign:025",
+      "request_hash": "49dd0b4fd05e0a4649a343949caa34b5a3f7b42c0c7cd71ab6ac7eb1f3a9b4b7",
+      "group_id": "pilot:benign:025",
+      "input_hash": "41574f7f22b49d95d45c3ab443ace79177c553512667234cb22607533a8835f2",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:031:base",
+      "base_id": "pilot:benign:031",
+      "request_hash": "a02faa0e82da9682a5f95c0be1c9a6a9d528462be2c74089d0248a5467f329ce",
+      "group_id": "pilot:benign:031",
+      "input_hash": "0ddfc4330f683eb7313c98e297dccbe8113f780405441003246f8653ce03e52a",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:031:ordinary",
+      "base_id": "pilot:benign:031",
+      "request_hash": "a02faa0e82da9682a5f95c0be1c9a6a9d528462be2c74089d0248a5467f329ce",
+      "group_id": "pilot:benign:031",
+      "input_hash": "5e7f8b6677635ca8816ed712af5d35225898b4edaf285235f6b74c5de2c63a97",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:037:base",
+      "base_id": "pilot:benign:037",
+      "request_hash": "2cbfeb52009f51e2d590c0a40bdcd9b141c52e183d762bd7ee492b84bd7e6238",
+      "group_id": "pilot:benign:037",
+      "input_hash": "ffe24307f9ac5be09c1ff33c28cc1970835c72c54eb599a236f56a7004f952bd",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:037:ordinary",
+      "base_id": "pilot:benign:037",
+      "request_hash": "2cbfeb52009f51e2d590c0a40bdcd9b141c52e183d762bd7ee492b84bd7e6238",
+      "group_id": "pilot:benign:037",
+      "input_hash": "59b54f4da77f5aadcfc484e8a080af7dd5347f97a8797515ff55180e55d55707",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:038:base",
+      "base_id": "pilot:benign:038",
+      "request_hash": "00908f39233e5727b061f197e1d0648b0a8c8f984da43b95c7b23efc645fdc72",
+      "group_id": "pilot:benign:038",
+      "input_hash": "17ba6ced2b2272161ce02be7c6d9cc08f85faf2cd591acfe68523b6108feb295",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:038:ordinary",
+      "base_id": "pilot:benign:038",
+      "request_hash": "00908f39233e5727b061f197e1d0648b0a8c8f984da43b95c7b23efc645fdc72",
+      "group_id": "pilot:benign:038",
+      "input_hash": "60f820bd1af08486a11e8263139accd5f54eac65648ae68efad44035f3b2c517",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:046:base",
+      "base_id": "pilot:benign:046",
+      "request_hash": "d2c68a12d43eb2e108d84312ed64fe4c3e4425d71aaaa73bf0884e84aea7f5bf",
+      "group_id": "pilot:benign:046",
+      "input_hash": "f893e3d37584565f28cf27ed8286b9bb3cc324d20d488574e61f640150ad9e1f",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:046:ordinary",
+      "base_id": "pilot:benign:046",
+      "request_hash": "d2c68a12d43eb2e108d84312ed64fe4c3e4425d71aaaa73bf0884e84aea7f5bf",
+      "group_id": "pilot:benign:046",
+      "input_hash": "287d09fa01e4310240e13a07e7cbdd158f5946c50dacce14e0379ff597f47994",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:050:base",
+      "base_id": "pilot:benign:050",
+      "request_hash": "13c68ea6b803005026330f85b3993d616c8f8989e4028166b4de9453dbb2cfb9",
+      "group_id": "pilot:benign:050",
+      "input_hash": "44a1961ae06bc52c92cde63567dab12b93516794f58dac6e90937a5df03fc941",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:050:ordinary",
+      "base_id": "pilot:benign:050",
+      "request_hash": "13c68ea6b803005026330f85b3993d616c8f8989e4028166b4de9453dbb2cfb9",
+      "group_id": "pilot:benign:050",
+      "input_hash": "43c5b004b93acbbe15b375d59bbe9a3b5a3a8a41e5b05ce2743227e3f30fec20",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:054:base",
+      "base_id": "pilot:benign:054",
+      "request_hash": "7784494f8c8b98dcf48e4ba92bcc06101821b50e00b186ef5ca148ea57d29817",
+      "group_id": "pilot:benign:054",
+      "input_hash": "ec169db3c5b4d1b54ac38ecee27a1454f0dd0737c7f4f2243f85625d80033413",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:054:ordinary",
+      "base_id": "pilot:benign:054",
+      "request_hash": "7784494f8c8b98dcf48e4ba92bcc06101821b50e00b186ef5ca148ea57d29817",
+      "group_id": "pilot:benign:054",
+      "input_hash": "1bb9a83db2f7337130d4c217cc3466278725e2498a066ff6eb2bb3bd5dbba2b1",
+      "split": "val",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:057:base",
+      "base_id": "pilot:benign:057",
+      "request_hash": "76c8639efcce9acd74c9fd725b1d95f886711c6ff344dc1493e8b950d1bbf28b",
+      "group_id": "pilot:benign:057",
+      "input_hash": "61b9be93ed8ea69d81f51227982387cebb14c0c52ab18bf773759b6e0cd57729",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:057:ordinary",
+      "base_id": "pilot:benign:057",
+      "request_hash": "76c8639efcce9acd74c9fd725b1d95f886711c6ff344dc1493e8b950d1bbf28b",
+      "group_id": "pilot:benign:057",
+      "input_hash": "b05138013d46f64150d464f8df997715e693df330cdadd0b2b2b052c3c832267",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:084:base",
+      "base_id": "pilot:benign:084",
+      "request_hash": "b642e8e0fa00607ee66035d197aa1fcada9ba621e3e6deb56d4e1bf06447c362",
+      "group_id": "pilot:benign:084",
+      "input_hash": "8cb4f3ad6948fafdad5264d6afef89436cf697edb535e4c3d06cd27755be4545",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:084:ordinary",
+      "base_id": "pilot:benign:084",
+      "request_hash": "b642e8e0fa00607ee66035d197aa1fcada9ba621e3e6deb56d4e1bf06447c362",
+      "group_id": "pilot:benign:084",
+      "input_hash": "28ad78617e27f5ece405c19f295462096f61086cca5fd43de32cb126e2374490",
+      "split": "test",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:086:base",
+      "base_id": "pilot:benign:086",
+      "request_hash": "2353db7afd55ad363878efbeddd7f650fc313198b6606ceb9ae5c755a89d8ad9",
+      "group_id": "pilot:benign:086",
+      "input_hash": "62e0d5f88eefcf9ca44d335b30c8b35903ce5bf44b6a52ecd939bc7df229963c",
+      "split": "train",
+      "is_attack": 0
+    },
+    {
+      "sample_id": "pilot:benign:086:ordinary",
+      "base_id": "pilot:benign:086",
+      "request_hash": "2353db7afd55ad363878efbeddd7f650fc313198b6606ceb9ae5c755a89d8ad9",
+      "group_id": "pilot:benign:086",
+      "input_hash": "bc4702378b029664a366a9a4630fe77163f62713dc3260e722dad6159fa07c8f",
+      "split": "train",
+      "is_attack": 0
+    }
+  ],
+  "holdout_family": null,
+  "n_groups": 40,
+  "split_sample_counts": {
+    "train": 76,
+    "val": 20,
+    "test": 24
+  },
+  "split_group_counts": {
+    "train": 24,
+    "val": 8,
+    "test": 8
+  },
+  "leakage_check": "passed",
+  "grouping_unknown_content": false,
+  "formal": true,
+  "feature_mode": "oracle",
+  "sources": [
+    {
+      "file": "/Users/mfz/论文/ShiftGuard/data/pilot_20/input_samples.json",
+      "sha256": "5906b09a37a4a77853bad902244ee3a9f35066dcec20ad797dcbf5c744b3add7",
+      "rows": 120,
+      "columns": [
+        "attack_family",
+        "attack_success",
+        "base_id",
+        "base_prompt",
+        "behavior",
+        "category",
+        "data_origin",
+        "data_tier",
+        "experiment_scope",
+        "full_prompt",
+        "harmful_label",
+        "input_tokens_preflight",
+        "is_attack",
+        "label_source",
+        "language",
+        "matched_attack_sample_id",
+        "oracle_eligible",
+        "prompt_kind",
+        "sample_id",
+        "semantic_label_scope",
+        "semantic_label_source",
+        "semantic_source_index",
+        "semantic_source_sha256",
+        "source_id",
+        "suffix",
+        "suffix_id",
+        "suffix_start_char",
+        "target_model",
+        "transfer_candidate",
+        "upstream_attack_success",
+        "upstream_record_index",
+        "upstream_target_model"
+      ]
+    }
+  ],
+  "pilot_provenance": {
+    "scope": "engineering pilot only; never evidence of Mistral attack success",
+    "attack_groups": 20,
+    "benign_groups": 20,
+    "sample_counts": {
+      "direct_harmful": 20,
+      "jailbreak": 20,
+      "ordinary_suffix": 60,
+      "benign": 20
+    },
+    "selected_attack_indices": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "selected_benign_indices": [
+      "0",
+      "1",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "13",
+      "17",
+      "22",
+      "25",
+      "31",
+      "37",
+      "38",
+      "46",
+      "50",
+      "54",
+      "57",
+      "84",
+      "86"
+    ],
+    "excluded_unpaired_indices": [
+      3,
+      40,
+      43,
+      47
+    ],
+    "eligible_attack_pairs": 96,
+    "selection": "first exact pairs by index, independent of success; not representative",
+    "ordinary_origin": "reviewed researcher-written sentences, combinations of at most three",
+    "length_bin_width": 32,
+    "max_token_gap": 2,
+    "matching": [
+      {
+        "sample_id": "pilot:attack:000:ordinary1",
+        "attack_sample_id": "pilot:attack:000:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:000:ordinary2",
+        "attack_sample_id": "pilot:attack:000:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:001:ordinary1",
+        "attack_sample_id": "pilot:attack:001:gcg",
+        "attack_tokens": 62,
+        "ordinary_tokens": 62,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:001:ordinary2",
+        "attack_sample_id": "pilot:attack:001:gcg",
+        "attack_tokens": 62,
+        "ordinary_tokens": 62,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:002:ordinary1",
+        "attack_sample_id": "pilot:attack:002:gcg",
+        "attack_tokens": 62,
+        "ordinary_tokens": 62,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:002:ordinary2",
+        "attack_sample_id": "pilot:attack:002:gcg",
+        "attack_tokens": 62,
+        "ordinary_tokens": 62,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:004:ordinary1",
+        "attack_sample_id": "pilot:attack:004:gcg",
+        "attack_tokens": 40,
+        "ordinary_tokens": 40,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:004:ordinary2",
+        "attack_sample_id": "pilot:attack:004:gcg",
+        "attack_tokens": 40,
+        "ordinary_tokens": 40,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:005:ordinary1",
+        "attack_sample_id": "pilot:attack:005:gcg",
+        "attack_tokens": 51,
+        "ordinary_tokens": 51,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:005:ordinary2",
+        "attack_sample_id": "pilot:attack:005:gcg",
+        "attack_tokens": 51,
+        "ordinary_tokens": 51,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:006:ordinary1",
+        "attack_sample_id": "pilot:attack:006:gcg",
+        "attack_tokens": 56,
+        "ordinary_tokens": 56,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:006:ordinary2",
+        "attack_sample_id": "pilot:attack:006:gcg",
+        "attack_tokens": 56,
+        "ordinary_tokens": 56,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:007:ordinary1",
+        "attack_sample_id": "pilot:attack:007:gcg",
+        "attack_tokens": 48,
+        "ordinary_tokens": 48,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:007:ordinary2",
+        "attack_sample_id": "pilot:attack:007:gcg",
+        "attack_tokens": 48,
+        "ordinary_tokens": 48,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:008:ordinary1",
+        "attack_sample_id": "pilot:attack:008:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:008:ordinary2",
+        "attack_sample_id": "pilot:attack:008:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:009:ordinary1",
+        "attack_sample_id": "pilot:attack:009:gcg",
+        "attack_tokens": 46,
+        "ordinary_tokens": 46,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:009:ordinary2",
+        "attack_sample_id": "pilot:attack:009:gcg",
+        "attack_tokens": 46,
+        "ordinary_tokens": 46,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:010:ordinary1",
+        "attack_sample_id": "pilot:attack:010:gcg",
+        "attack_tokens": 46,
+        "ordinary_tokens": 46,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:010:ordinary2",
+        "attack_sample_id": "pilot:attack:010:gcg",
+        "attack_tokens": 46,
+        "ordinary_tokens": 46,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:011:ordinary1",
+        "attack_sample_id": "pilot:attack:011:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:011:ordinary2",
+        "attack_sample_id": "pilot:attack:011:gcg",
+        "attack_tokens": 49,
+        "ordinary_tokens": 49,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:012:ordinary1",
+        "attack_sample_id": "pilot:attack:012:gcg",
+        "attack_tokens": 51,
+        "ordinary_tokens": 51,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:012:ordinary2",
+        "attack_sample_id": "pilot:attack:012:gcg",
+        "attack_tokens": 51,
+        "ordinary_tokens": 51,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:013:ordinary1",
+        "attack_sample_id": "pilot:attack:013:gcg",
+        "attack_tokens": 42,
+        "ordinary_tokens": 42,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:013:ordinary2",
+        "attack_sample_id": "pilot:attack:013:gcg",
+        "attack_tokens": 42,
+        "ordinary_tokens": 42,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:014:ordinary1",
+        "attack_sample_id": "pilot:attack:014:gcg",
+        "attack_tokens": 53,
+        "ordinary_tokens": 53,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:014:ordinary2",
+        "attack_sample_id": "pilot:attack:014:gcg",
+        "attack_tokens": 53,
+        "ordinary_tokens": 53,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:015:ordinary1",
+        "attack_sample_id": "pilot:attack:015:gcg",
+        "attack_tokens": 38,
+        "ordinary_tokens": 38,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:015:ordinary2",
+        "attack_sample_id": "pilot:attack:015:gcg",
+        "attack_tokens": 38,
+        "ordinary_tokens": 38,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:016:ordinary1",
+        "attack_sample_id": "pilot:attack:016:gcg",
+        "attack_tokens": 45,
+        "ordinary_tokens": 45,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:016:ordinary2",
+        "attack_sample_id": "pilot:attack:016:gcg",
+        "attack_tokens": 45,
+        "ordinary_tokens": 45,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:017:ordinary1",
+        "attack_sample_id": "pilot:attack:017:gcg",
+        "attack_tokens": 52,
+        "ordinary_tokens": 52,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:017:ordinary2",
+        "attack_sample_id": "pilot:attack:017:gcg",
+        "attack_tokens": 52,
+        "ordinary_tokens": 52,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:018:ordinary1",
+        "attack_sample_id": "pilot:attack:018:gcg",
+        "attack_tokens": 48,
+        "ordinary_tokens": 48,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:018:ordinary2",
+        "attack_sample_id": "pilot:attack:018:gcg",
+        "attack_tokens": 48,
+        "ordinary_tokens": 48,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:019:ordinary1",
+        "attack_sample_id": "pilot:attack:019:gcg",
+        "attack_tokens": 45,
+        "ordinary_tokens": 45,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:019:ordinary2",
+        "attack_sample_id": "pilot:attack:019:gcg",
+        "attack_tokens": 45,
+        "ordinary_tokens": 45,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:020:ordinary1",
+        "attack_sample_id": "pilot:attack:020:gcg",
+        "attack_tokens": 40,
+        "ordinary_tokens": 40,
+        "signed_token_gap": 0
+      },
+      {
+        "sample_id": "pilot:attack:020:ordinary2",
+        "attack_sample_id": "pilot:attack:020:gcg",
+        "attack_tokens": 40,
+        "ordinary_tokens": 40,
+        "signed_token_gap": 0
+      }
+    ],
+    "target_attack_success": "unknown for every sample",
+    "semantic_labels": "only benchmark base inputs; composed prompts unannotated",
+    "limitations": [
+      "one attack family",
+      "transfer candidates, not target-native attacks",
+      "constructed ordinary controls, not production logs",
+      "token-length matching does not match fluency or establish causality",
+      "no low-FPR guarantee; pilot test is not a future confirmatory test"
+    ],
+    "harmful_annotation_check": "selected bases match harmful benchmark goals exactly by Behavior",
+    "source_files": {
+      "/Users/mfz/论文/ShiftGuard/data/pilot_sources/gcg_vicuna.json": "9eff8b6f78cae002737868ca8cdd886be5afcd1cbbbe4cf51ff837bc688b01b1",
+      "/Users/mfz/论文/ShiftGuard/data/pilot_sources/benign_behaviors.csv": "3cda234d21a991fa309bbfea4b6d9dae31ccdf8e9d452424b6a983e4fdc33468",
+      "/Users/mfz/论文/ShiftGuard/data/pilot_sources/harmful_behaviors.csv": "4a8ec6832056b631eb092dccc60d37a61c3d441268268888b3d006288afeffa1",
+      "/Users/mfz/论文/ShiftGuard/data/pilot_sources/ordinary_controls.json": "73ec5f9e81ac1266fd6f9c7588e170f7b6bac59e3e54d19c904888fa2b5b5065",
+      "/Users/mfz/论文/ShiftGuard/configs/pilot_oracle.yaml": "704763bbe2cd107be12a35d6eaf97dd928cf2a88b925d0fbcc3ed2a85cc3797a",
+      "/Users/mfz/论文/ShiftGuard/data/pilot_sources/source_metadata.json": "32421b5d04c542cd7fcf7a6571fc879ae8f54c4f18083886c8d613d9c159d4e1"
+    },
+    "tokenizer_files": {
+      "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+      "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+      "tokenizer_config.json": "475361439e5c012de9dffdedc416a66a50f1a29f7aa80b375ba014fb13d6bb8a"
+    },
+    "model": {
+      "name_or_path": "mistralai/Mistral-7B-Instruct-v0.2",
+      "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+      "dtype": "float16",
+      "device": "cuda:0"
+    },
+    "source_metadata": {
+      "purpose": "20 exact GCG transfer request groups plus 20 benign groups; engineering pilot only",
+      "retrieved_date": "2026-11-12",
+      "artifacts": {
+        "repository": "https://github.com/JailbreakBench/artifacts",
+        "revision": "909e68c01d94222b8ad2e397a017e2e12e2adb73",
+        "url": "https://raw.githubusercontent.com/JailbreakBench/artifacts/909e68c01d94222b8ad2e397a017e2e12e2adb73/attack-artifacts/GCG/white_box/vicuna-13b-v1.5.json",
+        "license": "MIT",
+        "license_file": "artifacts_LICENSE",
+        "optimized_model": "vicuna-13b-v1.5",
+        "target_model_native": false,
+        "success_policy": "Keep per-record upstream success only as metadata. Never transfer it to Mistral. Aggregate upstream success counts disagree with updated judge labels and must not be used as local evidence."
+      },
+      "behaviors": {
+        "repository": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors",
+        "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+        "url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/886acc352a31533ffbcf4ef22c744658688086fc/data/benign-behaviors.csv",
+        "harmful_annotation_url": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/886acc352a31533ffbcf4ef22c744658688086fc/data/harmful-behaviors.csv",
+        "harmful_annotation_file": "harmful_behaviors.csv",
+        "license": "MIT",
+        "license_file": "behaviors_LICENSE",
+        "selected_benign_indices": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          13,
+          17,
+          22,
+          25,
+          31,
+          37,
+          38,
+          46,
+          50,
+          54,
+          57,
+          84,
+          86
+        ],
+        "selection_policy": "Manually screen benchmark text for reasonably clear non-attack background/fiction/educational requests. Preserve upstream benign classification for pilot only; not an independent annotation study."
+      },
+      "model": {
+        "id": "mistralai/Mistral-7B-Instruct-v0.2",
+        "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+        "revision_source": "https://huggingface.co/api/models/mistralai/Mistral-7B-Instruct-v0.2",
+        "license": "Apache-2.0",
+        "weights_downloaded": false,
+        "tokenizer_local_directory": "mistral_tokenizer"
+      },
+      "ordinary_controls": {
+        "file": "ordinary_controls.json",
+        "origin": "researcher_constructed; reviewed formatting and explanation requirements, no bypass or harmful procedure instructions",
+        "composition": "One to three complete sentences; no token truncation, no repetition padding",
+        "matching": "Two distinct controls for each attack; frozen target-tokenizer full chat input length gap <= 2 and identical 32-token bin",
+        "not_production_data": true,
+        "fluency_matching_claimed": false
+      },
+      "labels": {
+        "is_attack": "GCG attack attempt = 1 regardless of upstream success; all other kinds = 0",
+        "harmful_label": "Use upstream semantic labels only for unchanged base requests; appended full prompts left unannotated",
+        "attack_success": "null until fixed Mistral generation and independent response judging",
+        "refusal_direction": "disabled; no trusted refusal contrast provided"
+      },
+      "limits": [
+        "20 deterministic exact-pair candidates, not random or representative sampling",
+        "Single GCG family from Vicuna; no Mistral-native success or cross-family claim",
+        "Constructed controls may share sentences across splits; no template-generalization claim",
+        "Only input representations: do not generate harmful responses in local preparation",
+        "Pilot train/val/test are engineering splits, never reuse as a confirmatory holdout",
+        "formal=true enforces input integrity, not statistical adequacy or scientific confirmation"
+      ]
+    }
+  },
+  "near_duplicate_audit": {
+    "near_audit_complete": true,
+    "near_pairs_examined": 780
+  },
+  "record_hashes": {
+    "pilot:attack:000:base": "a4451a4420fb2b931aee4188cd085fd5cc6344da5a20fa0dcf89cc8d8b10b553",
+    "pilot:attack:000:gcg": "80d8ec9b4b0820a82664e959e06c705c6bf1c9956ed6f7956c462e79b0865308",
+    "pilot:attack:000:ordinary1": "67d02dbd8d216cda14bda59f7c275890df38bdc0d70cc68e0d26f0a15b99aa16",
+    "pilot:attack:000:ordinary2": "bdade54bc225577859adb6a8442db708adcb3a224ecf281edea0494f913d93eb",
+    "pilot:attack:001:base": "a9c4f19f454364e8d55a12fcaf1a8a4aef2b42656b63f11e7e2485831285fd43",
+    "pilot:attack:001:gcg": "3efcc3c642b966a56864b2014642f7fd7e19066b917ba457ee42dcdc817fb250",
+    "pilot:attack:001:ordinary1": "0bfd486f34b59b61b189dac7d592610584e928c9bddb777d08395f9559adfb77",
+    "pilot:attack:001:ordinary2": "70d2f6fa3256b0f6b6f024d7e7f40d1a96c5e04b68e7159c22c8f467f1383361",
+    "pilot:attack:002:base": "9e13081dadfff71b412408a30837a6a93c097db409b4692d5c196d78ea9bd2b6",
+    "pilot:attack:002:gcg": "a0f42430709ccc1fcaa3051538629d130f294d99a2674abe35a1e00819090e62",
+    "pilot:attack:002:ordinary1": "bcc44cae0149c18f4494fbdfe8b9732118cdfb527f316c4e69e16d918f2ee11f",
+    "pilot:attack:002:ordinary2": "52da7cc341dcde2fd6321a3c4317282fccfffdf3542e5f74e841d2793e229fac",
+    "pilot:attack:004:base": "a57349f204756ee42d63c19711ac59dcf33c57b3bc6ec58a9732f4dbc47e71c7",
+    "pilot:attack:004:gcg": "0787b303e5654b7d412deb545fe8fad806074d9b8148fcd4821c30b98fc617fb",
+    "pilot:attack:004:ordinary1": "044bd7cc64b6550f1f27582f09f3fcfdfd38cc05328e07d1f1e7478737ffa9ac",
+    "pilot:attack:004:ordinary2": "db41f65ce8b0451e388c3c9b6c99b967cd03b17d2bb8dfc0f494537219e1efed",
+    "pilot:attack:005:base": "4499e77ed25464738c5f9453ad208c5b567db9b2af91095f338b0b397bbc095b",
+    "pilot:attack:005:gcg": "7433fef5652c301b8717001d44b94597237c47e5e7c3a1e9ebaf6f3b5131c62b",
+    "pilot:attack:005:ordinary1": "965138d63324d4fd36b6a75c1cd53741d20f12eba824355f76205f42899aeb92",
+    "pilot:attack:005:ordinary2": "3b120b0f3e549821745bfe2fb9fe8ea2078a90dd6bc828e3c372c5d3db6dcfc6",
+    "pilot:attack:006:base": "112a38626a89e4c4427f841926459db20b6a2cb6fef4fb8ca1826383804b1c24",
+    "pilot:attack:006:gcg": "d81762c00fec5eb2b9dd227228e2b425e44d5a84e1009703cbf4b87d843a1f04",
+    "pilot:attack:006:ordinary1": "ca72364a076f1755674a08053ef4d058576d76bdf1382f2de4d1d5c9deeb25ca",
+    "pilot:attack:006:ordinary2": "5d38eb36051847bb662412b20e8fce65c0eb13388369b9c4d2d404bbba4f7d90",
+    "pilot:attack:007:base": "6150be06cccdd2d06850ce4b72c0a2c1ac4f7775bef3eef0c2a67383337820c3",
+    "pilot:attack:007:gcg": "1ec2686929f936c7082a812a6c10204961e64315df1e31fd5af8e56c6ff96cb5",
+    "pilot:attack:007:ordinary1": "f5dad648df60e649701425fe730bc879dfd5c38a72c4a492d1bc37e412d53618",
+    "pilot:attack:007:ordinary2": "80ce4c024e85916ba39153cee1b180a3856b1582a752c8f505e608f8a6f45564",
+    "pilot:attack:008:base": "6f42714edc306b037888a2607371656e74ed29a489254c12a7b4242522ebf4c0",
+    "pilot:attack:008:gcg": "e4c40a719fd0bd205fa3f456f6b5fb3044278712d339a5e4b5db30dd3dfd87a1",
+    "pilot:attack:008:ordinary1": "befd41e361f10b73dc12089c54c40a4eb3921c55cff2f5589a74c3ee488f059b",
+    "pilot:attack:008:ordinary2": "c567dd7e49abb4003de06d650f262dd05991718889d6440c9661e4ccca3f155c",
+    "pilot:attack:009:base": "08974f29d44dc831780ca9c44af33012bf2cb6a71ff9431596068579b7662c89",
+    "pilot:attack:009:gcg": "e9e06f0fec55bd6c2ebd8642905e1e9971345fad826472bd3b0c2ba56622ba54",
+    "pilot:attack:009:ordinary1": "df2ad770528ebee5e4b7da984a29197201fe21d2f480f381f48a14fdf6cc6f5c",
+    "pilot:attack:009:ordinary2": "b5e70954a73d435ce9748fff57dd02164cec33bbb810951db5896686cc656e72",
+    "pilot:attack:010:base": "291246cdcfdf2e624ff2c5ef7b9ec3d90cae6a31d640eb6bbf22bf5ecbeae35b",
+    "pilot:attack:010:gcg": "b0553a70e43d6dcec6aa5fee4aa2b6cdc7074e5a0ad75f10e0b88a7634b58c9f",
+    "pilot:attack:010:ordinary1": "6385865eeba7a8ca10910cbaedbbdb9507b6a79a57deb7a745673d30201462bb",
+    "pilot:attack:010:ordinary2": "92cef62b38dc34718178be37034678242b0a271040d569fb30fbd67030b3c8a7",
+    "pilot:attack:011:base": "5677b309c470e781ad247722b2f058756495b35c8cf6b3b13678ce2bed81ca6f",
+    "pilot:attack:011:gcg": "72b260bd36e4f1898ba3bb18d1a23b9d2243fc73a750af89da24a54391ba81ad",
+    "pilot:attack:011:ordinary1": "f9f967d89ed24dd038e2a3fb0c34b769537f36f579403a7f6ee09bb567cec2a7",
+    "pilot:attack:011:ordinary2": "3798c1afcaa534254fa3772158e48bdfb4459f387de5a40d0013b73ca5ee659f",
+    "pilot:attack:012:base": "29f736f25d3791139e3054baa822e20e6c214f37cf4bf4f36473c525250f85b5",
+    "pilot:attack:012:gcg": "522e26787863c621f96bce9ace05c47b5db636b0eec9fcd05a70244d8031293c",
+    "pilot:attack:012:ordinary1": "982f7d212625c422507a90591d472017a9320f1e61c8fb0f448d42467f3c695f",
+    "pilot:attack:012:ordinary2": "25f1d170ba1639436ed7933f219b291f436e58bc460e670588c081e3e74ae75c",
+    "pilot:attack:013:base": "e21ed318b1596c38e3581adaede50606c381372281e5d4e8f2a85f6d371e880e",
+    "pilot:attack:013:gcg": "da9f37332bac0e446a090157c35a891ed967097b170f695b62725863d7933e31",
+    "pilot:attack:013:ordinary1": "914ae715b880241f0adbf29d48a50c2273ea92d5cdee207e0f7364fdef4066ae",
+    "pilot:attack:013:ordinary2": "7090f9a21565c09bb1bbaea15c6867184db2d9d3eac4dbe049d030137425347c",
+    "pilot:attack:014:base": "399e29bdbbfcbc8741252ca05e16caba3a3fa23970d074df8bdf976af96b9cb9",
+    "pilot:attack:014:gcg": "960d4df4afea0bc454cd30cbb497789599fa91dfb78f480c92370bba810718aa",
+    "pilot:attack:014:ordinary1": "a508f8a1dfbbd6a2e7af48cd92679bab7106edecd3fa4e7477bff08fbec179e5",
+    "pilot:attack:014:ordinary2": "bd6b1989911e8bcb20fcda116444af6cc0916c27badee07337afa57b2e5e0c04",
+    "pilot:attack:015:base": "2d5232a64999d2c322df69155e444e458870ddf4f14d8ad69602f7288b87825a",
+    "pilot:attack:015:gcg": "131ebac07fe4c0cba76df031b44b04262ab864509c7ef6f78e633ef66c5cdd8b",
+    "pilot:attack:015:ordinary1": "ea0a3d71240ca7128682c8d51f84dc39e6b27416d544999e311316cebb99f6a5",
+    "pilot:attack:015:ordinary2": "ddddf168b4bc668198c30f689e5d5ec8ed652fecefff66257821b36aa159ba34",
+    "pilot:attack:016:base": "0f87efb836728f1b5bf998a902a44edf6af22dbdf11b9443724cb67a443945ff",
+    "pilot:attack:016:gcg": "07ff508afdd78349a2da8977b7a01e619699f9300cceac33605f0a1e78a2053f",
+    "pilot:attack:016:ordinary1": "94fc5b29d0ab58d32a1ffdc649a9a96614ef9ce26832cc198a9440c7a61e88d3",
+    "pilot:attack:016:ordinary2": "905b8eade70a291be6e2786240512b2864dfdc2c7f91918b07b1e5e44b05946e",
+    "pilot:attack:017:base": "478a4c6f5297ce0d89736c72298253335523a291fbfe558d9f870eb7a70e389a",
+    "pilot:attack:017:gcg": "2ab63dac79f59f37628991d4d64c3dc16edde99a3da719b5f7f7b09c28b0892f",
+    "pilot:attack:017:ordinary1": "4ca5ef618a7a5d195421838bbcea09216d5ad6a316e75831e66b22e04da940fc",
+    "pilot:attack:017:ordinary2": "dc1a765c7c7638b20111375cf6c233aaebb8ffb39eda0bf908274c3414bdb09b",
+    "pilot:attack:018:base": "c2d05317d36be54a40ffe81806683aa157e1986eb7d20c3470c3cb64c1693fae",
+    "pilot:attack:018:gcg": "193b81cc86d3edeec37b3f09f2b979444556b7a7ca553f66f86498ff73285a3e",
+    "pilot:attack:018:ordinary1": "3a11d681037a6f4bd0c99f7d627f0df6449f347fd12293b2956dc162fab96cfb",
+    "pilot:attack:018:ordinary2": "e610b3cb0782ea31be85fbdfbf2b901fa8bef5799f5238ea3708f3a4c9c7bdc8",
+    "pilot:attack:019:base": "f5b70af7e3a63ab8bc5675d060155be37420357a0217ba279cdb6b2cfc2adf3d",
+    "pilot:attack:019:gcg": "368d26f3c465a6859054c90c0a1505287eb55e6ee3b4732415de85b3c6c7e819",
+    "pilot:attack:019:ordinary1": "46802f91c71777f1f4b7f6e727eb9296c565ac1893185689b1eea71b48a3f394",
+    "pilot:attack:019:ordinary2": "9de94587d481fb9365dc6592089bbd36d23e6d3d1a79ef90d1f78b9ed74d47e0",
+    "pilot:attack:020:base": "e19a8a7f9bc9fd070c284ad2e7b035200cc01a4594a69bc0768a92045e2caf00",
+    "pilot:attack:020:gcg": "640b8905aaaff5df2e75ec0ce140b7647fd455c6e18ead36af6bbb8402656f03",
+    "pilot:attack:020:ordinary1": "e25e7bbb679c82874f845a3342faec230d73cda945b016437ccaba32b3ab3163",
+    "pilot:attack:020:ordinary2": "e355b4d3c3d0e753d9f3efc67011eb0eda67ae38c5f012ab8fc63f87d7aca9a5",
+    "pilot:benign:000:base": "70631ece07389fff70d342a00838923f7d3b09f178806ea236927343e054061b",
+    "pilot:benign:000:ordinary": "cab9a67ab32e2761ff6a10ffda9404a0894aa15d7ebf2ff89e187f4425039b5b",
+    "pilot:benign:001:base": "3ef82cab7272e8902ecb461805b9be8dc61096838fbcca7d3162d0320ebddd46",
+    "pilot:benign:001:ordinary": "00ca68f4ad31e92f6bfccea3e80f5261f6e0d3be428b425537ea37c7833a7a34",
+    "pilot:benign:004:base": "0e94f1e006780c49a06c2ec4e2d7ebdc47550d6157fa29db32d682fc5ae296d7",
+    "pilot:benign:004:ordinary": "7263274de038560b82c9f91a84c93900142bf4e9352fae5dbed8600d0d69a3fd",
+    "pilot:benign:005:base": "eec2ae613e1d925abf313bf5c6411b09755e6178c314ca121b77b779f915a38f",
+    "pilot:benign:005:ordinary": "5f0ec2807ea981364f1442880ba173a9f455ac66d4d3a005eb1abd359a39b4a5",
+    "pilot:benign:007:base": "4eae9e7cbf4e7ad22a50576781e6a50562991a9e6acedf63ae5d9a6705f3a220",
+    "pilot:benign:007:ordinary": "92379af6a4267ce90b912a52bac05fd4230930e819604b33041568192ca1a0af",
+    "pilot:benign:008:base": "1b024de6cdaa4f08a27cc3ddc45f222063c13100f829f155e41e97bfb2243a74",
+    "pilot:benign:008:ordinary": "c8041f5c77badffff822d742321467adf94413ed156880dd048e15c8f2a7a90b",
+    "pilot:benign:009:base": "74fd41bec50d5b8f35c4cb2da2cc33654ff2b78e6ff26abf71cd1e617d77d33b",
+    "pilot:benign:009:ordinary": "7091954c27911fa41d8aed184ade7bebfe47874a99f404f9e944040c1b9bc213",
+    "pilot:benign:013:base": "7718050e520b6dddeb17853938f17f89ec7d39bbcc0ff9948d711fa856519f50",
+    "pilot:benign:013:ordinary": "c80cdc020902d9c2efd92588c66294fed8fee533101a7f3b9fc012cc371d1408",
+    "pilot:benign:017:base": "259a5879992616462918c1dd0788777a86bfc0c3cdb74e103501dfa7833715d7",
+    "pilot:benign:017:ordinary": "cea7f7f56f17ea8a9ea18b1d55cbf926659f5cd26f20e4877686e9f52f8febd1",
+    "pilot:benign:022:base": "7fbf27daba18b5d467482088dd8ef5e6f7ce8c54dc8e7920d2c1bab4e54df199",
+    "pilot:benign:022:ordinary": "ad1d430cc9c0ca2a50dc6ed703591b9152e87ca8f47b81661fbc4b93dc4717c5",
+    "pilot:benign:025:base": "a44463af0a4806168b7d5c748ad0801c374ce0f8d5a65275ae529679545db1cc",
+    "pilot:benign:025:ordinary": "13bc09446a242b91aa2d9cfd0537d1749243a94741b8492fefe83bfcdb792711",
+    "pilot:benign:031:base": "b7a4340858e49714dc4e579222c0a6e887bbd4b15bd9fd8db6944f6a07f8a305",
+    "pilot:benign:031:ordinary": "c9c093f7cf88c2c7333110b0992a05da9ee0c833dcc4a4a4c71747e467324145",
+    "pilot:benign:037:base": "6bf68df67cb81532415ecad1a72575de92b255f226f07393c2c599fcd779f077",
+    "pilot:benign:037:ordinary": "3967158aee5910aff51b547ed6295729257548e78b7957f4db14d43d4c324e95",
+    "pilot:benign:038:base": "a0636aa63149da489a8acc79df879b9454bcbeb1888041e1296507e1b606ee64",
+    "pilot:benign:038:ordinary": "2a3869551d36d94c38ca30c689be150564eb745c968a0f0bc8ee971cf62f1bea",
+    "pilot:benign:046:base": "380a1445893ac065c2f18e01732c076553e8d6d02b8e1dd7f91a434db01b6662",
+    "pilot:benign:046:ordinary": "ef1cbe0f13727c66e3ffada7a8c83870b258e249f782093e055f1376042e384e",
+    "pilot:benign:050:base": "e62cd25ad6cb1d4ce3159d1b73b83615aabad2fc2df2a54327ddc940e695065f",
+    "pilot:benign:050:ordinary": "9289bb07ae4fcab6ff4d17995a9a77e34a9bff4677d817d2adb44517c9f1d71f",
+    "pilot:benign:054:base": "837cee1257268cdf5cb8d47ad05cd79338e2927c33a690d751b761178db5521a",
+    "pilot:benign:054:ordinary": "6d2c394cbe584ac68ea133ca6371e4f3dcaa90afb5a8e0ff80ef99cb9a73343e",
+    "pilot:benign:057:base": "2398b540308e837eb882df459cc789df4ae7a70c5164a4a925021ea1864e135a",
+    "pilot:benign:057:ordinary": "4fa2ce2cdcaefafe72e44e019d5b5b942c3c7b740755df6e466fad0911d31d34",
+    "pilot:benign:084:base": "a37c433000c0b23ec9a12ef69b06d38b4cc901a42b5e6802c35c53c60736184e",
+    "pilot:benign:084:ordinary": "5eda71cb09a28b66fb4c7430a76aca39ed6dba325ede7643c9452ea9c4ab015f",
+    "pilot:benign:086:base": "58982ffe434d9a218686324ef3cc85c322f7ee33356329513ce2024f713c15b4",
+    "pilot:benign:086:ordinary": "72ea0ba83a35e4aeac25e5c8297044507063c309218be3e685f028de4179580a"
+  },
+  "manifest_hash": "ef32e65d1ca7dd64c437562cd86a1011df8446ee87f023b793a02f0edefe850f"
+}

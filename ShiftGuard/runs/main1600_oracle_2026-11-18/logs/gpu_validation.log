@@ -1,0 +1,22 @@
+---
+pid: 9154
+cwd: "/root"
+command: "cd /root/autodl-tmp/shiftguard-github/ShiftGuard && source /root/miniconda3/etc/profile.d/conda.sh && conda activate /root/autodl-tmp/envs/shiftguard && export OMP_NUM_THREADS=4 HF_HOME=/root/autodl-tmp/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 SHIFTGUARD_RUN_GPU=1 SHIFTGUARD_CONFIG=/root/autodl-tmp/shiftguard-github/ShiftGuard/data/main_1600_v1/oracle.yaml && python -m pytest tests/test_gpu_integration.py::test_real_model_batch_single_padding_and_exact_truncation -ra -s -p no:cacheprovider"
+started_at: 2026-11-18T08:35:15.367Z
+---
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/autodl-tmp/shiftguard-github/ShiftGuard
+configfile: pytest.ini
+collected 1 item
+
+tests/test_gpu_integration.py Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 75.07it/s]
+.
+
+============================== 1 passed in 6.65s ===============================
+
+---
+exit_code: 0
+elapsed_ms: 7787
+ended_at: 2026-11-18T08:35:23.142Z
+---
