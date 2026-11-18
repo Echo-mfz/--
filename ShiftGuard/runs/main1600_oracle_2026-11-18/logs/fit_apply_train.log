@@ -1,0 +1,15 @@
+---
+pid: 11001
+cwd: "/root"
+command: "cd /root/autodl-tmp/shiftguard-github/ShiftGuard && source /root/miniconda3/etc/profile.d/conda.sh && conda activate /root/autodl-tmp/envs/shiftguard && export OMP_NUM_THREADS=4 HF_HOME=/root/autodl-tmp/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 && RUN=/root/autodl-tmp/shiftguard-github/ShiftGuard/runs/main1600_oracle_2026-11-18 && python scripts/fit_concepts.py --features-dir "$RUN/geometry" --output-dir "$RUN/concepts" --config "$RUN/geometry/effective_config.yaml" --stability-repeats 100 && python scripts/apply_concepts.py --features-dir "$RUN/geometry" --concepts "$RUN/concepts" --output-dir "$RUN/semantic" --config "$RUN/geometry/effective_config.yaml" && python scripts/train_detector.py --features-dir "$RUN/semantic" --config "$RUN/semantic/effective_config.yaml" --features input_tokens mean_nll mean_entropy S_H S_J S_J_missing --C 1.0 --target-fpr 0.01 --seed 42"
+started_at: 2026-11-18T08:49:41.731Z
+---
+INFO src.classifier: 检测器训练完成: n=960, features=['input_tokens', 'mean_nll', 'mean_entropy', 'S_H', 'S_J', 'S_J_missing']
+INFO src.classifier: 检测器已保存: /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/main1600_oracle_2026-11-18/semantic/classifier.joblib
+n=320, auroc=0.9951923076923077, f1=0.9572649572649573, precision=0.9824561403508771, recall=0.9333333333333333, fpr=0.0038461538461538464
+
+---
+exit_code: 0
+elapsed_ms: 26407
+ended_at: 2026-11-18T08:50:08.127Z
+---

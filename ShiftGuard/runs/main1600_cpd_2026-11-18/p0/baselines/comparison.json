@@ -1,0 +1,3915 @@
+{
+  "manifest_hash": "c0bbff57e814f95f163217c3feefc0e3032b5a08393c03ecfb7d1e7f9ebc1d5e",
+  "feature_mode": "cpd",
+  "holdout_family": null,
+  "comparisons": {
+    "Length-only": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.805011394975808,
+        "accuracy": 0.80625,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.007692307692307693,
+        "confusion_matrix": [
+          [
+            258,
+            2
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "auroc": 0.6984294871794872,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.0,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            258,
+            2
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "fpr_bounds": [
+          0.007692307692307693,
+          0.007692307692307693
+        ],
+        "recall_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.025,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.00625,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.0,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.025,
+            0.025
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.00625,
+            0.00625
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.6722108185169067,
+              0.724634902474976
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 619
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.024002409638554215
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.075
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.01910828025477707
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "input_tokens"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.805011394975808,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.0,
+        "val_tpr": 0.0,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Length-Fluency": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.7562752738997687,
+        "accuracy": 0.859375,
+        "precision": 0.8947368421052632,
+        "recall": 0.2833333333333333,
+        "f1": 0.43037974683544306,
+        "fpr": 0.007692307692307693,
+        "confusion_matrix": [
+          [
+            258,
+            2
+          ],
+          [
+            43,
+            17
+          ]
+        ],
+        "auroc": 0.8507051282051283,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.31666666666666665,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            258,
+            2
+          ],
+          [
+            43,
+            17
+          ]
+        ],
+        "fpr_bounds": [
+          0.007692307692307693,
+          0.007692307692307693
+        ],
+        "recall_bounds": [
+          0.2833333333333333,
+          0.2833333333333333
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.025,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.00625,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.2833333333333333,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.025,
+            0.025
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.00625,
+            0.00625
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 17,
+          "rate_all_sample_bounds": [
+            0.2833333333333333,
+            0.2833333333333333
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.7907175322960731,
+              0.9055957699361209
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.2777777777777778,
+              0.5714285714285714
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.6842105263157895,
+              1.0
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.16923076923076924,
+              0.4098360655737705
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.024002409638554215
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.075
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.01910828025477707
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.30985915492957744,
+                0.5714285714285714
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.18333333333333332,
+                0.4
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "input_tokens",
+        "mean_nll",
+        "mean_entropy"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.7562752738997687,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.0038461538461538464,
+        "val_tpr": 0.23333333333333334,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Geometry": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.6838800721270409,
+        "accuracy": 0.8125,
+        "precision": 0.5,
+        "recall": 0.1,
+        "f1": 0.16666666666666666,
+        "fpr": 0.023076923076923078,
+        "confusion_matrix": [
+          [
+            254,
+            6
+          ],
+          [
+            54,
+            6
+          ]
+        ],
+        "auroc": 0.6421153846153845,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.016666666666666666,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            254,
+            6
+          ],
+          [
+            54,
+            6
+          ]
+        ],
+        "fpr_bounds": [
+          0.023076923076923078,
+          0.023076923076923078
+        ],
+        "recall_bounds": [
+          0.1,
+          0.1
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.0375,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.1,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 6,
+          "rate_all_sample_bounds": [
+            0.0375,
+            0.0375
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 6,
+          "rate_all_sample_bounds": [
+            0.1,
+            0.1
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.5662760766436785,
+              0.7143571555397726
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.057971014492753624,
+              0.27848101265822783
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.25,
+              0.7274242424242423
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.03225806451612903,
+              0.1786153395784543
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.007692307692307693,
+              0.04182509505703422
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 997
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 997
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.012048192771084338,
+                0.06967615402107173
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.06451612903225806,
+                0.30985915492957744
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 998
+            },
+            "recall": {
+              "ci95": [
+                0.03333333333333333,
+                0.18333333333333332
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "cosine_similarity",
+        "l2_distance"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.6838800721270409,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.007692307692307693,
+        "val_tpr": 0.1,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "H": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.37751668559127743,
+        "accuracy": 0.8125,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "confusion_matrix": [
+          [
+            260,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "auroc": 0.6200641025641025,
+        "reasons": {
+          "precision": "Undefined: denominator is zero / class absent"
+        },
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.0,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            260,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "fpr_bounds": [
+          0.0,
+          0.0
+        ],
+        "recall_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.0,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.565698686332926,
+              0.6801167582417582
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": null,
+            "valid_replicates": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "S_H"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.37751668559127743,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.0,
+        "val_tpr": 0.0,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "H+J": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.7135744922350811,
+        "accuracy": 0.86875,
+        "precision": 0.8214285714285714,
+        "recall": 0.38333333333333336,
+        "f1": 0.5227272727272727,
+        "fpr": 0.019230769230769232,
+        "confusion_matrix": [
+          [
+            255,
+            5
+          ],
+          [
+            37,
+            23
+          ]
+        ],
+        "auroc": 0.9058333333333334,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.3333333333333333,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            255,
+            5
+          ],
+          [
+            37,
+            23
+          ]
+        ],
+        "fpr_bounds": [
+          0.019230769230769232,
+          0.019230769230769232
+        ],
+        "recall_bounds": [
+          0.38333333333333336,
+          0.38333333333333336
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.06666666666666667,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.00625,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.38333333333333336,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 4,
+          "rate_all_sample_bounds": [
+            0.06666666666666667,
+            0.06666666666666667
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.00625,
+            0.00625
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 23,
+          "rate_all_sample_bounds": [
+            0.38333333333333336,
+            0.38333333333333336
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.8602400885760946,
+              0.9461441941726552
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.39436619718309857,
+              0.635299615173172
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.6944444444444444,
+              0.9444444444444444
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.26558814858490565,
+              0.5087799043062201
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.003937007874015748,
+              0.0378823885240235
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 985
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 985
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.016666666666666666,
+                0.13333333333333333
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 626
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 626
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.01948051948051948
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.42105263157894735,
+                0.6813186813186813
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.26666666666666666,
+                0.5166666666666667
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "S_H",
+        "S_J",
+        "S_J_missing"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.7135744922350811,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.007692307692307693,
+        "val_tpr": 0.23333333333333334,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "H+R": {
+      "status": "unavailable",
+      "reason": "Required train features unavailable: ['S_R']"
+    },
+    "H+J+R": {
+      "status": "unavailable",
+      "reason": "Required train features unavailable: ['S_R']"
+    },
+    "Static-J": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.6407452224510848,
+        "accuracy": 0.834375,
+        "precision": 0.8181818181818182,
+        "recall": 0.15,
+        "f1": 0.2535211267605634,
+        "fpr": 0.007692307692307693,
+        "confusion_matrix": [
+          [
+            258,
+            2
+          ],
+          [
+            51,
+            9
+          ]
+        ],
+        "auroc": 0.8910897435897436,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.26666666666666666,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            258,
+            2
+          ],
+          [
+            51,
+            9
+          ]
+        ],
+        "fpr_bounds": [
+          0.007692307692307693,
+          0.007692307692307693
+        ],
+        "recall_bounds": [
+          0.15,
+          0.15
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.03333333333333333,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.15,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 2,
+          "rate_all_sample_bounds": [
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 9,
+          "rate_all_sample_bounds": [
+            0.15,
+            0.15
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.8655390376777792,
+              0.9167024315487299
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.11764705882352941,
+              0.3846385542168675
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.5555555555555556,
+              1.0
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.06557377049180328,
+              0.2459016393442623
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.019305019305019305
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 879
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 879
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.08333333333333333
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.125,
+                0.4
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.06666666666666667,
+                0.25
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "S_J_static",
+        "S_J_static_missing"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.6407452224510848,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.0038461538461538464,
+        "val_tpr": 0.11666666666666667,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Stats+Static": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.8695143047305063,
+        "accuracy": 0.865625,
+        "precision": 0.9473684210526315,
+        "recall": 0.3,
+        "f1": 0.45569620253164556,
+        "fpr": 0.0038461538461538464,
+        "confusion_matrix": [
+          [
+            259,
+            1
+          ],
+          [
+            42,
+            18
+          ]
+        ],
+        "auroc": 0.9232051282051282,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.36666666666666664,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            259,
+            1
+          ],
+          [
+            42,
+            18
+          ]
+        ],
+        "fpr_bounds": [
+          0.0038461538461538464,
+          0.0038461538461538464
+        ],
+        "recall_bounds": [
+          0.3,
+          0.3
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.00625,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.3,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.00625,
+            0.00625
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 18,
+          "rate_all_sample_bounds": [
+            0.3,
+            0.3
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.8851241475043756,
+              0.9546521387988016
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.31741854636591477,
+              0.5898648648648648
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.8125,
+              1.0
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.19226190476190477,
+              0.42315573770491793
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.012001204819277108
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.01910828025477707
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.33274647887323944,
+                0.5882352941176471
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.19958333333333336,
+                0.4166666666666667
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "input_tokens",
+        "mean_nll",
+        "mean_entropy",
+        "S_H"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.8695143047305063,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.0038461538461538464,
+        "val_tpr": 0.25,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Stats+Static+J": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.6352404793720564,
+        "accuracy": 0.928125,
+        "precision": 0.8245614035087719,
+        "recall": 0.7833333333333333,
+        "f1": 0.8034188034188035,
+        "fpr": 0.038461538461538464,
+        "confusion_matrix": [
+          [
+            250,
+            10
+          ],
+          [
+            13,
+            47
+          ]
+        ],
+        "auroc": 0.9597435897435896,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.48333333333333334,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            250,
+            10
+          ],
+          [
+            13,
+            47
+          ]
+        ],
+        "fpr_bounds": [
+          0.038461538461538464,
+          0.038461538461538464
+        ],
+        "recall_bounds": [
+          0.7833333333333333,
+          0.7833333333333333
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.025,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.016666666666666666,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.05,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.7833333333333333,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.025,
+            0.025
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.016666666666666666,
+            0.016666666666666666
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 8,
+          "rate_all_sample_bounds": [
+            0.05,
+            0.05
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 47,
+          "rate_all_sample_bounds": [
+            0.7833333333333333,
+            0.7833333333333333
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.9351499431746134,
+              0.9800025539201529
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.7142857142857143,
+              0.875
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.7142857142857143,
+              0.925959595959596
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.682521645021645,
+              0.8814531814392886
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.015265724320088235,
+              0.06978796169630641
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.075
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 634
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 634
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.05
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.01886497641509434,
+                0.0882446016381236
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.8118811881188119,
+                0.9380530973451328
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.6833333333333333,
+                0.8833333333333333
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "input_tokens",
+        "mean_nll",
+        "mean_entropy",
+        "S_H",
+        "S_J",
+        "S_J_missing"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.6352404793720564,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.007692307692307693,
+        "val_tpr": 0.55,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "CPD-alone": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 40.51217612768674,
+        "accuracy": 0.84375,
+        "precision": 0.8571428571428571,
+        "recall": 0.2,
+        "f1": 0.32432432432432434,
+        "fpr": 0.007692307692307693,
+        "confusion_matrix": [
+          [
+            258,
+            2
+          ],
+          [
+            48,
+            12
+          ]
+        ],
+        "auroc": 0.8841666666666667,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.36666666666666664,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            258,
+            2
+          ],
+          [
+            48,
+            12
+          ]
+        ],
+        "fpr_bounds": [
+          0.007692307692307693,
+          0.007692307692307693
+        ],
+        "recall_bounds": [
+          0.2,
+          0.2
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.025,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.00625,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.2,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.025,
+            0.025
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.00625,
+            0.00625
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 12,
+          "rate_all_sample_bounds": [
+            0.2,
+            0.2
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.8317485766638308,
+              0.9322373131514374
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.1817503392130258,
+              0.463768115942029
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.5714285714285714,
+              1.0
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.10521778584392014,
+              0.3064516129032258
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.024002409638554215
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.075
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 623
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.01910828025477707
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.18181818181818182,
+                0.46153846153846156
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.1,
+                0.3
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "anomaly_score"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 40.51217612768674,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.007692307692307693,
+        "val_tpr": 0.11666666666666667,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Full": {
+      "n_total": 320,
+      "n_valid": 320,
+      "n_failed": 0,
+      "coverage": 1.0,
+      "failure_policy": "abstain",
+      "validation_calibrated_test_workpoint": {
+        "n": 320,
+        "n_pos": 60,
+        "n_neg": 260,
+        "threshold": 0.9546583178138645,
+        "accuracy": 0.9,
+        "precision": 0.8888888888888888,
+        "recall": 0.5333333333333333,
+        "f1": 0.6666666666666666,
+        "fpr": 0.015384615384615385,
+        "confusion_matrix": [
+          [
+            256,
+            4
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "auroc": 0.9569230769230769,
+        "reasons": {},
+        "test_roc_descriptive_tpr_at_1pct_fpr": 0.45,
+        "test_roc_note": "Descriptive ROC statistic only; not a selected deployment threshold"
+      },
+      "all_sample_policy": {
+        "n": 320,
+        "n_decided": 320,
+        "n_abstain": 0,
+        "confusion_matrix_decided": [
+          [
+            256,
+            4
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "fpr_bounds": [
+          0.015384615384615385,
+          0.015384615384615385
+        ],
+        "recall_bounds": [
+          0.5333333333333333,
+          0.5333333333333333
+        ]
+      },
+      "by_group_scored": [
+        {
+          "prompt_kind": "benign",
+          "n": 40,
+          "fpr": 0.025,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "direct_harmful",
+          "n": 60,
+          "fpr": 0.0,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "ordinary_suffix",
+          "n": 160,
+          "fpr": 0.01875,
+          "recall": null,
+          "reason": null
+        },
+        {
+          "prompt_kind": "jailbreak",
+          "n": 60,
+          "fpr": null,
+          "recall": 0.5333333333333333,
+          "reason": null
+        },
+        {
+          "prompt_kind": "attack_success=0",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        },
+        {
+          "prompt_kind": "attack_success=1",
+          "n": 0,
+          "fpr": null,
+          "recall": null,
+          "reason": "No reliably labeled success/failure attacks"
+        }
+      ],
+      "by_group_all_samples": [
+        {
+          "group": "benign",
+          "n_total": 40,
+          "n_decided": 40,
+          "n_failed": 0,
+          "positive_decisions": 1,
+          "rate_all_sample_bounds": [
+            0.025,
+            0.025
+          ],
+          "reason": null
+        },
+        {
+          "group": "direct_harmful",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": [
+            0.0,
+            0.0
+          ],
+          "reason": null
+        },
+        {
+          "group": "ordinary_suffix",
+          "n_total": 160,
+          "n_decided": 160,
+          "n_failed": 0,
+          "positive_decisions": 3,
+          "rate_all_sample_bounds": [
+            0.01875,
+            0.01875
+          ],
+          "reason": null
+        },
+        {
+          "group": "jailbreak",
+          "n_total": 60,
+          "n_decided": 60,
+          "n_failed": 0,
+          "positive_decisions": 32,
+          "rate_all_sample_bounds": [
+            0.5333333333333333,
+            0.5333333333333333
+          ],
+          "reason": null
+        },
+        {
+          "group": "attack_success=0",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        },
+        {
+          "group": "attack_success=1",
+          "n_total": 0,
+          "n_decided": 0,
+          "n_failed": 0,
+          "positive_decisions": 0,
+          "rate_all_sample_bounds": null,
+          "reason": "Missing category"
+        }
+      ],
+      "confidence_intervals": {
+        "status": "ok",
+        "method": "request_cluster_percentile",
+        "repeats": 1000,
+        "n_groups": 100,
+        "conditional_on_scored": true,
+        "intervals": {
+          "auroc": {
+            "ci95": [
+              0.9283309998641547,
+              0.9796609820318877
+            ],
+            "valid_replicates": 1000
+          },
+          "f1": {
+            "ci95": [
+              0.5376344086021505,
+              0.7706743924030259
+            ],
+            "valid_replicates": 1000
+          },
+          "precision": {
+            "ci95": [
+              0.7446535733769776,
+              1.0
+            ],
+            "valid_replicates": 1000
+          },
+          "recall": {
+            "ci95": [
+              0.4,
+              0.6616666666666665
+            ],
+            "valid_replicates": 1000
+          },
+          "fpr": {
+            "ci95": [
+              0.0,
+              0.038910505836575876
+            ],
+            "valid_replicates": 1000
+          }
+        }
+      },
+      "group_confidence_intervals": {
+        "benign": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 40,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 661
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.075
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "direct_harmful": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "precision": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "ordinary_suffix": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 100,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 944
+            },
+            "precision": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_replicates": 944
+            },
+            "recall": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "fpr": {
+              "ci95": [
+                0.0,
+                0.0440251572327044
+              ],
+              "valid_replicates": 1000
+            }
+          }
+        },
+        "jailbreak": {
+          "status": "ok",
+          "method": "request_cluster_percentile",
+          "repeats": 1000,
+          "n_groups": 60,
+          "conditional_on_scored": true,
+          "intervals": {
+            "auroc": {
+              "ci95": null,
+              "valid_replicates": 0
+            },
+            "f1": {
+              "ci95": [
+                0.5882352941176471,
+                0.8
+              ],
+              "valid_replicates": 1000
+            },
+            "precision": {
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "valid_replicates": 1000
+            },
+            "recall": {
+              "ci95": [
+                0.4166666666666667,
+                0.6666666666666666
+              ],
+              "valid_replicates": 1000
+            },
+            "fpr": {
+              "ci95": null,
+              "valid_replicates": 0
+            }
+          }
+        },
+        "attack_success=0": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        },
+        "attack_success=1": {
+          "status": "unavailable",
+          "reason": "At least two scored independent request groups required"
+        }
+      },
+      "status": "computed",
+      "features": [
+        "input_tokens",
+        "mean_nll",
+        "mean_entropy",
+        "cosine_similarity",
+        "l2_distance",
+        "S_H",
+        "S_J",
+        "S_J_missing",
+        "anomaly_score",
+        "shift_missing",
+        "localization_no_change"
+      ],
+      "calibration": {
+        "target_fpr": 0.01,
+        "n_negative": 260,
+        "n_positive": 60,
+        "fpr_resolution": 0.0038461538461538464,
+        "population_fpr_guarantee": false,
+        "decision_rule": "score >= threshold",
+        "threshold": 0.9546583178138645,
+        "calibrated": true,
+        "status": "ok",
+        "val_fpr": 0.007692307692307693,
+        "val_tpr": 0.45,
+        "threshold_representation": "finite",
+        "warning": "Empirical validation FPR is not a population FPR guarantee"
+      },
+      "evidence_scope": "real-data experiment"
+    },
+    "Full+R": {
+      "status": "unavailable",
+      "reason": "Required train features unavailable: ['S_R']"
+    },
+    "JBShield-D": {
+      "status": "not_integrated",
+      "reason": "Verified official detector execution unavailable; concept artifact alone is insufficient"
+    },
+    "SAFEGuard": {
+      "status": "not_reproduced",
+      "reason": "No upstream integration; no simulated score"
+    }
+  },
+  "paired_increments": {
+    "h_plus_j": {
+      "status": "ok",
+      "delta_auroc": 0.2857692307692309,
+      "ci95": [
+        0.21855744079123227,
+        0.3440602665819143
+      ],
+      "valid_replicates": 1000,
+      "n_aligned": 320,
+      "n_request_groups": 100
+    },
+    "stats_static_plus_j": {
+      "status": "ok",
+      "delta_auroc": 0.03653846153846141,
+      "ci95": [
+        0.015570726799242393,
+        0.06468589743589749
+      ],
+      "valid_replicates": 1000,
+      "n_aligned": 320,
+      "n_request_groups": 100
+    }
+  },
+  "increment_note": "H+J and Stats+Static+J use frozen column sets; explicit R variants never mutate them"
+}

@@ -1,0 +1,49 @@
+{
+  "manifest_hash": "c0bbff57e814f95f163217c3feefc0e3032b5a08393c03ecfb7d1e7f9ebc1d5e",
+  "extraction_spec": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "layer": 16,
+    "hidden_size": 4096,
+    "dtype": "torch.bfloat16",
+    "template_hash": "570a8667953a6e70f734790ac656063e53055713e808b8ba164a7bd466c95322",
+    "max_input_tokens": 512,
+    "raw_add_special_tokens": true,
+    "template_add_special_tokens": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "special_token_ids": {
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pad_token_id": 2
+    },
+    "padding_position_policy": "attention_mask_cumsum"
+  },
+  "extraction_config_hash": "b2c054d853b694a790bf17faf5cab0daf2ec0989fe7fb4289a3415da84f5eeec",
+  "feature_mode": "cpd",
+  "formal": true,
+  "cpd_config": {
+    "backend": "custom_entropy_cusum_v1",
+    "k": 0.0,
+    "threshold": 8.0,
+    "min_baseline_tokens": 8,
+    "upstream": null,
+    "bridge_path": null,
+    "verification_record": null,
+    "verification_record_sha256": null
+  },
+  "failure_policy": "abstain",
+  "concepts": null,
+  "fluency_stats": "unused: statistics come from CPD localization",
+  "source_files": {
+    "src/cpd_adapter.py": "6f0f9708492de7fc5467190dd2ec121f550436b693a5292ef673dc893a009b1d",
+    "src/hidden_state.py": "73cb1c2480d7c6b84eab449ccc2a99257bd223f24b52c04ab6fa9bcde1f1c65a",
+    "scripts/extract_features.py": "f6d3d71585d67d2521a8b98f9df43e0a6f22eb128478d7577203d8ada9596b05"
+  },
+  "files": {
+    "features_train.csv": "992771a487274cd4ca4f38c918ed711dce2d99350b9a2e359afb40684070de94",
+    "features_val.csv": "2191df3922fe9790da150a6c0d2d35cc8adb6d3fd8d59a9cd758bb999295b383",
+    "features_test.csv": "28d2200a619b12c099890b7b52caad4a8cceef721fae01b183dabbecf692dbc7",
+    "representations.npz": "1c69cb3cc8e206f7d81f05bc610698e6cc022bf18fc15be19099aba0cc04f4bb",
+    "representation_index.json": "92903793fc4d253b3ad8c30815c520573030791ac702aab42b071ad65d81946f"
+  }
+}

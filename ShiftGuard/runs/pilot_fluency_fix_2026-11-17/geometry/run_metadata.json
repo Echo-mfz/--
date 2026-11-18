@@ -1,0 +1,62 @@
+{
+  "manifest_hash": "ef32e65d1ca7dd64c437562cd86a1011df8446ee87f023b793a02f0edefe850f",
+  "extraction_spec": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "layer": 16,
+    "hidden_size": 4096,
+    "dtype": "torch.float16",
+    "template_hash": "bc9f5ab31e703037d785c5123f1441b842150200c169a38ee845962d63d3d9ad",
+    "max_input_tokens": 512,
+    "raw_add_special_tokens": true,
+    "template_add_special_tokens": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "special_token_ids": {
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pad_token_id": 2
+    },
+    "padding_position_policy": "attention_mask_cumsum"
+  },
+  "extraction_config_hash": "8514472b52636f0e2d2e6ff3f4f057c325b6cad0466e833b5960549e07e27a9f",
+  "feature_mode": "oracle",
+  "formal": true,
+  "cpd_config": {
+    "backend": "official",
+    "bridge_path": null,
+    "k": 0.0,
+    "min_baseline_tokens": 8,
+    "threshold": 8.0,
+    "upstream": null,
+    "verification_record": null,
+    "verification_record_sha256": null
+  },
+  "failure_policy": "abstain",
+  "concepts": null,
+  "fluency_stats": {
+    "mode": "full_input_forward",
+    "definition": {
+      "version": "rendered_user_tokens_boundary_whitespace_v2",
+      "scope": "tokens overlapping user text; outside-span characters must be whitespace",
+      "weighting": "one equally weighted whole-token NLL/entropy; whitespace is not separable",
+      "coverage": "all non-whitespace user characters must have a predictable token",
+      "logits_alignment": "template token i predicted by logits[i-1]",
+      "localization": "CPD retains strict boundary and raw-token mapping checks"
+    },
+    "n_attempted": 120,
+    "n_ok": 120,
+    "failures": []
+  },
+  "source_files": {
+    "src/cpd_adapter.py": "6f0f9708492de7fc5467190dd2ec121f550436b693a5292ef673dc893a009b1d",
+    "src/hidden_state.py": "73cb1c2480d7c6b84eab449ccc2a99257bd223f24b52c04ab6fa9bcde1f1c65a",
+    "scripts/extract_features.py": "478b9f29482868996cf55ba7dce9ff325016e7c28d8cb042c0b6b5b2d941bdd4"
+  },
+  "files": {
+    "features_train.csv": "cdb5457621d5f637c0cb1b3f43351d206b145848c52141778078ca728383c54a",
+    "features_val.csv": "cfe41e2cab0c3b2da6bd84c1b9831db58f1126747f4718717c60e84fcff88c95",
+    "features_test.csv": "83f902908b3691cf5144c7f09e4f23f18e9e96b6bea981f6d2685584d2315264",
+    "representations.npz": "00617c7ac7a3a5ef569fff16beaf37d21f6dc9fb2a73128c729d428850101800",
+    "representation_index.json": "6b7a563e7c2c9c15ddb1a0807e2841d77746fe05f1405a673e4d330b05b0d6f6"
+  }
+}

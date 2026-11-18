@@ -1,0 +1,13 @@
+{
+  "status": "无法验证",
+  "reasons": [
+    "ordinary_suffix: scored test request groups 8 < declared 10; total groups=8",
+    "successful_attack: scored test request groups 0 < declared 10; total groups=0",
+    "failed_attack: scored test request groups 0 < declared 10; total groups=0"
+  ],
+  "manifest_hash": "ef32e65d1ca7dd64c437562cd86a1011df8446ee87f023b793a02f0edefe850f",
+  "hypothesis": "Direction and magnitude differences must be estimated from data, not assumed",
+  "causal_claim": "No causal or innovation conclusion follows from these diagnostics",
+  "length_bin_width": 32,
+  "minimum_groups": 10
+}

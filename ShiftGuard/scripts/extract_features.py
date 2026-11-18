@@ -86,7 +86,8 @@ def main() -> int:
     from src.provenance import digest, fresh_directory
     from src.experiment import extraction_config, file_hash, freeze_samples, load_frozen
     from src.safety_shift import save_features, save_representation_cache
-    from src.cpd_adapter import CPDAdapter, full_input_fluency_stats, verify_official_bridge
+    from src.cpd_adapter import (CPDAdapter, FLUENCY_STATS_DEFINITION,
+                                 full_input_fluency_stats, verify_official_bridge)
     from src.detector import extract_auto_features
     from src.concepts import load_concepts, compute_semantic_features
     import pandas as pd
@@ -160,7 +161,8 @@ def main() -> int:
     analyzer = SafetyShiftAnalyzer(extractor, layer_index)
     failures = []
     fluency_stats = ("unused: statistics come from CPD localization" if mode == "cpd" else
-                     {"mode": "full_input_forward", "n_attempted": 0, "n_ok": 0, "failures": []})
+                     {"mode": "full_input_forward", "definition": FLUENCY_STATS_DEFINITION,
+                      "n_attempted": 0, "n_ok": 0, "failures": []})
     if mode == "oracle":
         df, deltas, failures = analyzer.analyze_samples(valid)
         full_prompts = {s["sample_id"]: s["full_prompt"] for s in valid}
@@ -183,7 +185,9 @@ def main() -> int:
                 df.at[i, "mean_entropy"] = stats["mean_entropy"]
                 fluency_stats["n_ok"] += 1
                 analyzer.extraction_metadata[sid]["fluency"] = {"status": "ok",
-                                                                "user_tokens": stats["fluency_tokens"]}
+                                                                "user_tokens": stats["fluency_tokens"],
+                                                                "user_char_span": stats["user_char_span"],
+                                                                "boundary_whitespace_tokens": stats["boundary_whitespace_tokens"]}
             except ValueError as exc:
                 fluency_stats["failures"].append({"sample_id": sid, "error": str(exc)})
                 analyzer.extraction_metadata[sid]["fluency"] = {"status": "error", "reason": str(exc)}
@@ -213,6 +217,9 @@ def main() -> int:
                       "failure_policy": cfg["experiment"]["failure_policy"],
                       "concepts": concepts.metadata if concepts else None,
                       "fluency_stats": fluency_stats,
+                      "source_files": {name: file_hash(Path(__file__).resolve().parents[1] / name)
+                                       for name in ("src/cpd_adapter.py", "src/hidden_state.py",
+                                                    "scripts/extract_features.py")},
                       "files": {name: file_hash(out_dir / name) for name in files}}, out_dir / "run_metadata.json")
     print(f"Saved {len(df)} status rows, {len(failures)} failures to {out_dir}")
     return 0 if len(failures) < len(valid) else 2

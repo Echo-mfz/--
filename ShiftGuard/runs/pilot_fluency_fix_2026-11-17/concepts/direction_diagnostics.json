@@ -1,0 +1,54 @@
+{
+  "validation_only": true,
+  "test_used": false,
+  "direction_source": "custom_train_means",
+  "disabled": {
+    "S_R": "No independent trusted refusal/non-refusal contrast for this model"
+  },
+  "n_train": 76,
+  "n_validation": 20,
+  "S_H": {
+    "n": 8,
+    "auroc": 1.0,
+    "reason": null,
+    "orientation_note": "S_R validation requires independent paired refusal-drop labels; no sign selection on val"
+  },
+  "S_J": {
+    "n": 12,
+    "auroc": 1.0,
+    "reason": null,
+    "orientation_note": "S_R validation requires independent paired refusal-drop labels; no sign selection on val"
+  },
+  "S_J_static": {
+    "n": 20,
+    "auroc": 1.0,
+    "reason": null,
+    "orientation_note": "S_R validation requires independent paired refusal-drop labels; no sign selection on val"
+  },
+  "S_R": {
+    "n": 0,
+    "auroc": null,
+    "reason": "Insufficient independently labeled validation classes",
+    "orientation_note": "S_R validation requires independent paired refusal-drop labels; no sign selection on val"
+  },
+  "direction_stability": {
+    "method": "train request cluster bootstrap cosine to full train direction",
+    "failed_replicates": 0,
+    "repeats": 100,
+    "cosine_ci95": {
+      "v_H": [
+        0.8093962028622628,
+        0.9625901181667017
+      ],
+      "v_J": [
+        0.9140351176261902,
+        0.9876016851682216
+      ],
+      "v_J_static": [
+        0.9140351176261902,
+        0.9876016851682216
+      ]
+    }
+  },
+  "incremental_detection_value": "Use compare_baselines.py on an independently extracted concept-feature run; not inferred from direction AUROC"
+}

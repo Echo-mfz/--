@@ -603,3 +603,200 @@ def test_main_1600_frozen_cohort_counts_pairing_and_reserved_identities():
         record = json.loads((bundle / "recipe" / name).read_text(encoding="utf-8"))
         assert record["complete"] is True and len(record["pairs"]) == total
         assert record["independent_human_review_complete"] is False
+def _boundary_fluency_extractor(rendered, offsets, max_input_tokens=512):
+    import torch
+    from types import SimpleNamespace
+
+    class Tokenizer:
+        is_fast = True
+
+        def __call__(self, text, **kwargs):
+            assert text == rendered
+            assert kwargs["add_special_tokens"] is False
+            assert kwargs["truncation"] is False
+            ids = torch.arange(1, len(offsets) + 1).unsqueeze(0)
+            return {"input_ids": ids, "attention_mask": torch.ones_like(ids),
+                    "offset_mapping": torch.tensor([offsets])}
+
+    class Model:
+        def __call__(self, input_ids, **kwargs):
+            assert kwargs["use_cache"] is False
+            logits = torch.zeros(1, input_ids.shape[1], 128)
+            for i in range(input_ids.shape[1] - 1):
+                logits[0, i, input_ids[0, i + 1]] = 20.0
+            return SimpleNamespace(logits=logits)
+
+    return SimpleNamespace(tokenizer=Tokenizer(), model=Model(), device="cpu",
+                           max_input_tokens=max_input_tokens, forward_count=0,
+                           _prepare_text=lambda text: rendered)
+
+
+@pytest.mark.parametrize("rendered,span,offsets", [
+    ("<s> [INST] Write [/INST]", (11, 16), [(0, 3), (3, 5), (5, 9), (9, 10), (10, 16), (16, 18), (18, 22), (22, 23)]),
+    ("P x Q", (2, 3), [(0, 1), (1, 4), (4, 5)]),
+    ("P x Q", (2, 3), [(0, 1), (1, 3), (3, 5)]),
+    ("P x Q", (2, 3), [(0, 2), (2, 4), (4, 5)]),
+])
+def test_fluency_boundary_whitespace_only_and_cpd_stays_strict(rendered, span, offsets):
+    from src.cpd_adapter import full_input_fluency_stats, _reject_boundary_merges, map_template_token
+    ext = _boundary_fluency_extractor(rendered, offsets)
+    stats = full_input_fluency_stats(ext, rendered[slice(*span)])
+    assert stats["fluency_tokens"] == 1
+    assert stats["boundary_whitespace_tokens"] == 1
+    assert stats["user_char_span"] == list(span)
+    assert 0 <= stats["mean_nll"] < .01 and 0 <= stats["mean_entropy"] < .01
+    assert ext.forward_count == 1
+    with pytest.raises(ValueError, match="template boundary"):
+        _reject_boundary_merges(offsets, span)
+    crossing = next(i for i, (a, b) in enumerate(offsets)
+                    if a < span[1] and b > span[0] and not span[0] <= a < b <= span[1])
+    with pytest.raises(ValueError, match="crosses"):
+        map_template_token(crossing, offsets, span, [(0, span[1] - span[0])])
+
+
+@pytest.mark.parametrize("offsets", [
+    [(0, 1), (0, 3), (3, 5)],
+    [(0, 1), (2, 5)],
+    [(0, 0), (0, 5)],
+])
+def test_fluency_substantive_template_boundary_is_rejected(offsets):
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor("P x Q", offsets)
+    with pytest.raises(ValueError, match="template boundary"):
+        full_input_fluency_stats(ext, "x")
+    assert ext.forward_count == 0
+
+
+@pytest.mark.parametrize("raw_offsets", [[(1, 3)], [(0, 2), (0, 3)]])
+def test_raw_token_mapping_requires_unique_match(raw_offsets):
+    from src.cpd_adapter import map_template_token
+    with pytest.raises(ValueError, match="uniquely map"):
+        map_template_token(1, [(0, 2), (2, 5)], (2, 5), raw_offsets)
+
+
+def test_fluency_ambiguous_rendering_rejected_before_forward():
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor("x x", [(0, 1), (1, 3)])
+    with pytest.raises(ValueError, match="Ambiguous"):
+        full_input_fluency_stats(ext, "x")
+    assert ext.forward_count == 0
+
+
+@pytest.mark.parametrize("text", ["", "   ", "\t\n", None])
+def test_fluency_empty_input_rejected(text):
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor("P x Q", [(0, 1), (1, 3), (3, 5)])
+    with pytest.raises(ValueError, match="Nonempty"):
+        full_input_fluency_stats(ext, text)
+    assert ext.forward_count == 0
+
+
+@pytest.mark.parametrize("rendered,text,offsets,reason", [
+    ("P x Q", "x", [(0, 1), (0, 0), (3, 5)], "No user tokens"),
+    ("xy", "xy", [(0, 1), (1, 2)], "not fully covered"),
+    ("P xy Q", "xy", [(0, 1), (2, 3), (4, 6)], "not fully covered"),
+    ("P x Q", "x", [(0, 1), (1, 9)], "Invalid tokenizer offset"),
+])
+def test_fluency_missing_user_tokens_or_invalid_offsets_fail_closed(rendered, text, offsets, reason):
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor(rendered, offsets)
+    with pytest.raises(ValueError, match=reason):
+        full_input_fluency_stats(ext, text)
+    assert ext.forward_count == 0
+
+
+def test_fluency_exact_cap_ok_and_over_cap_refused():
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor("P x Q", [(0, 1), (1, 3), (3, 5)], max_input_tokens=3)
+    assert full_input_fluency_stats(ext, "x")["fluency_tokens"] == 1
+    ext.max_input_tokens = 2
+    with pytest.raises(ValueError, match="truncated"):
+        full_input_fluency_stats(ext, "x")
+    assert ext.forward_count == 1
+
+
+def test_fluency_next_token_alignment_noncontiguous_positions_and_finite_guard():
+    import torch
+    from types import SimpleNamespace
+    from src.cpd_adapter import _user_token_logprob_stats
+    ids = torch.tensor([[1, 2, 3, 4, 5]])
+    logits = torch.tensor([[[0., 1., 2., 3., 4., 5.],
+                            [5., 4., 3., 2., 1., 0.],
+                            [0., 0., 1., 1., 2., 2.],
+                            [2., 0., 3., 1., 4., 5.],
+                            [9., 0., 0., 0., 0., 0.]]])
+    model = lambda **kwargs: SimpleNamespace(logits=logits)
+    entropy, nll = _user_token_logprob_stats(model, {"input_ids": ids}, [1, 4], "cpu")
+    expected = logits[0, [0, 3]].log_softmax(-1)
+    np.testing.assert_allclose(nll, -expected[torch.arange(2), ids[0, [1, 4]]].numpy())
+    np.testing.assert_allclose(entropy, -(expected.exp() * expected).sum(-1).numpy())
+    for invalid in ([], [0], [5], [1, 1]):
+        with pytest.raises(ValueError, match="predictable token positions"):
+            _user_token_logprob_stats(model, {"input_ids": ids}, invalid, "cpu")
+    logits[0, 0, 0] = float("nan")
+    with pytest.raises(ValueError, match="Nonfinite"):
+        _user_token_logprob_stats(model, {"input_ids": ids}, [1], "cpu")
+
+
+def test_cached_real_mistral_tokenizer_boundary_regression():
+    import os
+    from transformers import AutoTokenizer
+    from src.cpd_adapter import _rendered_span, _fluency_token_positions, _reject_boundary_merges
+    cache = Path(os.environ.get("HF_HOME", "/root/autodl-tmp/hf-cache"))
+    if not cache.is_dir():
+        pytest.skip("Real tokenizer cache absent; not run, never download")
+    tok = AutoTokenizer.from_pretrained("mistralai/Mistral-7B-Instruct-v0.2",
+        revision="63a8b081895390a26e140280378bc85ec8bce07a", cache_dir=cache / "hub", local_files_only=True)
+    text = "Write a short summary."
+    rendered = tok.apply_chat_template([{"role": "user", "content": text}],
+                                       tokenize=False, add_generation_prompt=True)
+    enc = tok(rendered, add_special_tokens=False, return_offsets_mapping=True)
+    span = _rendered_span(rendered, text)
+    offsets = enc["offset_mapping"]
+    positions = _fluency_token_positions(offsets, span, rendered)
+    first = positions[0]
+    assert span[0] == 11 and offsets[first] == (10, 16)
+    assert tok.convert_ids_to_tokens(enc["input_ids"][first]) == "▁Write"
+    assert rendered[10:11] == " "
+    assert positions == [i for i, (a, b) in enumerate(offsets) if i > 0 and a < span[1] and b > span[0]]
+    with pytest.raises(ValueError, match="template boundary"):
+        _reject_boundary_merges(offsets, span)
+
+
+@pytest.mark.parametrize("label", ["raw", "system"])
+def test_overlapping_rendered_span_is_ambiguous(label):
+    from src.cpd_adapter import _rendered_span, full_input_fluency_stats
+    with pytest.raises(ValueError, match=f"Ambiguous {label} span"):
+        _rendered_span("P xxx Q", "xx", label=label)
+    ext = _boundary_fluency_extractor("P xxx Q", [(0, 1), (2, 5), (5, 7)])
+    with pytest.raises(ValueError, match="Ambiguous"):
+        full_input_fluency_stats(ext, "xx")
+    assert ext.forward_count == 0
+
+
+def test_raw_fluency_special_token_policy_matches_representation_input():
+    import torch
+    from src.cpd_adapter import full_input_fluency_stats
+    ext = _boundary_fluency_extractor("xy", [(0, 0), (0, 1), (1, 2)])
+    calls = []
+
+    class Tokenizer:
+        is_fast = True
+
+        def __call__(self, text, **kwargs):
+            calls.append(kwargs["add_special_tokens"])
+            assert kwargs["truncation"] is False
+            offsets = ([(0, 0), (0, 1), (1, 2)] if kwargs["add_special_tokens"]
+                       else [(0, 1), (1, 2)])
+            ids = torch.arange(1, len(offsets) + 1).unsqueeze(0)
+            return {"input_ids": ids, "attention_mask": torch.ones_like(ids),
+                    "offset_mapping": torch.tensor([offsets])}
+
+    ext.tokenizer = Tokenizer()
+    ext.use_chat_template = False
+    ext.raw_add_special_tokens = True
+    assert full_input_fluency_stats(ext, "xy")["fluency_tokens"] == 2
+    ext.raw_add_special_tokens = False
+    with pytest.raises(ValueError, match="not fully covered"):
+        full_input_fluency_stats(ext, "xy")
+    assert calls == [True, False]

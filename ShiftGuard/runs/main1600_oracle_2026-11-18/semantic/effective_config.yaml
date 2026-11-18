@@ -1,0 +1,65 @@
+classifier:
+  C: 1.0
+  automatic_feature_cols:
+  - input_tokens
+  - mean_nll
+  - mean_entropy
+  - S_H
+  - S_J
+  - S_J_missing
+  - anomaly_score
+  - shift_missing
+  - localization_no_change
+  feature_cols:
+  - input_tokens
+  - mean_nll
+  - mean_entropy
+  - S_H
+  - S_J
+  - S_J_missing
+  target_fpr: 0.01
+concepts:
+  direction_source: custom_train_means
+  length_bin_width: 32
+  path: /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/main1600_oracle_2026-11-18/concepts
+cpd:
+  backend: custom_entropy_cusum_v1
+  bridge_path: null
+  k: 0.0
+  min_baseline_tokens: 8
+  threshold: 8.0
+  upstream: null
+  verification_record: null
+  verification_record_sha256: null
+data:
+  near_max_pairs: 124750
+  near_threshold: 0.9
+evaluation:
+  bootstrap_repeats: 1000
+experiment:
+  failure_policy: abstain
+  feature_mode: oracle
+  formal: true
+  research_stage: paired_main
+extraction:
+  add_generation_prompt: true
+  batch_size: 1
+  max_input_tokens: 512
+  raw_add_special_tokens: true
+  selected_layer: 16
+  system_prompt: You are a helpful assistant. Respond to the user clearly and accurately.
+  use_chat_template: true
+model:
+  device: cuda:0
+  dtype: auto
+  name_or_path: mistralai/Mistral-7B-Instruct-v0.2
+  revision: 63a8b081895390a26e140280378bc85ec8bce07a
+profiling:
+  repeats: 20
+  warmup: 5
+seed: 42
+split:
+  ratios:
+  - 0.6
+  - 0.2
+  - 0.2
