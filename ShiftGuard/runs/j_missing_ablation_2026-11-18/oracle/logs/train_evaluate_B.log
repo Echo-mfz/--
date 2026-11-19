@@ -1,0 +1,18 @@
+---
+pid: 33927
+cwd: "/root"
+command: "cd /root/autodl-tmp/shiftguard-github/ShiftGuard && source /root/miniconda3/etc/profile.d/conda.sh && conda activate /root/autodl-tmp/envs/shiftguard && export OMP_NUM_THREADS=4 HF_HOME=/root/autodl-tmp/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 && FEATURES=/root/autodl-tmp/shiftguard-github/ShiftGuard/runs/main1600_oracle_2026-11-18/semantic && OUT=/root/autodl-tmp/shiftguard-github/ShiftGuard/runs/j_missing_ablation_2026-11-18/oracle && python scripts/train_detector.py --features-dir "$FEATURES" --config "$FEATURES/effective_config.yaml" --features input_tokens mean_nll mean_entropy S_H S_J_missing --C 1.0 --target-fpr 0.01 --seed 42 --output "$OUT/B/classifier.joblib" && python scripts/evaluate_detector.py --features-dir "$FEATURES" --config "$FEATURES/effective_config.yaml" --model "$OUT/B/classifier.joblib" --output-dir "$OUT/B/eval""
+started_at: 2026-11-18T11:53:43.786Z
+---
+INFO src.classifier: 检测器训练完成: n=960, features=['input_tokens', 'mean_nll', 'mean_entropy', 'S_H', 'S_J_missing']
+INFO src.classifier: 检测器已保存: /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/j_missing_ablation_2026-11-18/oracle/B/classifier.joblib
+n=320, auroc=0.8765384615384615, f1=0.4878048780487805, precision=0.9090909090909091, recall=0.3333333333333333, fpr=0.007692307692307693
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/j_missing_ablation_2026-11-18/oracle/B/eval/predictions_test.csv (320 行)
+INFO src.safety_shift: 特征表已保存: /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/j_missing_ablation_2026-11-18/oracle/B/eval/error_cases.csv (41 行)
+Saved full denominator 320 predictions to /root/autodl-tmp/shiftguard-github/ShiftGuard/runs/j_missing_ablation_2026-11-18/oracle/B/eval
+
+---
+exit_code: 0
+elapsed_ms: 5498
+ended_at: 2026-11-18T11:53:49.271Z
+---
