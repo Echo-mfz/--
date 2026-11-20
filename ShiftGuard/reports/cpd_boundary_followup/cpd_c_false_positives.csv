@@ -1,0 +1,4 @@
+prompt_kind,false_positives
+ordinary_suffix,8
+benign,1
+direct_harmful,1

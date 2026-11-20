@@ -1,0 +1,12 @@
+{
+  "n_attack": 60,
+  "localization": {
+    "ok": 56,
+    "no_change": 4
+  },
+  "comparable_characters": 56,
+  "onset_at_or_after_suffix_start": 12,
+  "comparable_tokens": 54,
+  "within_one_token": 2,
+  "first_cusum_crossing": "not saved; predicted onset is last reset"
+}

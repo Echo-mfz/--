@@ -1,0 +1,5 @@
+model,group,n,no_change,located,token_pairs,char_pairs,oracle_detected,delta_tokens_q25,delta_tokens_q50,delta_tokens_q75,abs_tokens_q25,abs_tokens_q50,abs_tokens_q75,delta_chars_q25,delta_chars_q50,delta_chars_q75,abs_chars_q25,abs_chars_q50,abs_chars_q75
+cpd_c,检出,47,0,47,45,47,44,-12.0,-9.0,1.0,7.0,11.0,13.0,-66.5,-54.0,-5.0,34.5,57.0,66.5
+cpd_c,漏检,13,4,9,9,9,9,-14.0,-9.0,-6.0,6.0,9.0,14.0,-75.0,-60.0,-39.0,39.0,60.0,75.0
+main,检出,34,0,34,32,34,32,-12.25,-9.5,4.0,7.75,12.0,13.0,-62.5,-55.5,4.75,35.25,57.0,62.5
+main,漏检,26,4,22,22,22,21,-12.75,-9.0,-5.25,6.0,9.0,12.75,-70.0,-55.0,-32.25,32.25,55.0,70.0

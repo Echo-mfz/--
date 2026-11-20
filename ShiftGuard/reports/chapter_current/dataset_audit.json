@@ -1,0 +1,17 @@
+{
+  "split_counts": {
+    "train": 960,
+    "val": 320,
+    "test": 320
+  },
+  "split_groups": {
+    "train": 300,
+    "val": 100,
+    "test": 100
+  },
+  "distinct_templates": 631,
+  "max_template_uses": 3,
+  "cross_split_templates": [],
+  "cross_split_sentences": [],
+  "independent_human_review": false
+}

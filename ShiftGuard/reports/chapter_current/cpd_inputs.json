@@ -1,0 +1,28 @@
+{
+  "files": {
+    "features_train.csv": "8ee8a04c73897e5ca70f3aa545976b83dda460d788a2941056f1f2af82c6f637",
+    "features_val.csv": "79bf516fdfeca277b28e8adda9d6352b4ea4ce8d2ed572b3a34932873d2a2963",
+    "features_test.csv": "6e6cae8c4153103ee583c4a78fd86567c3b248a765c32732a77cb0a9c8c259d5",
+    "representations.npz": "1c69cb3cc8e206f7d81f05bc610698e6cc022bf18fc15be19099aba0cc04f4bb",
+    "representation_index.json": "609c7b467916dd41fe97081ad50d3da4363d11ac03bedd800f43b6770dcf13a0"
+  },
+  "extraction_spec": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "63a8b081895390a26e140280378bc85ec8bce07a",
+    "layer": 16,
+    "hidden_size": 4096,
+    "dtype": "torch.bfloat16",
+    "template_hash": "570a8667953a6e70f734790ac656063e53055713e808b8ba164a7bd466c95322",
+    "max_input_tokens": 512,
+    "raw_add_special_tokens": true,
+    "template_add_special_tokens": false,
+    "tokenizer_class": "LlamaTokenizerFast",
+    "special_token_ids": {
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pad_token_id": 2
+    },
+    "padding_position_policy": "attention_mask_cumsum"
+  },
+  "directions_hash": "73c7b3c98a0dbc251cd237ba47ceee155ae3adc3f9ea4bf89bf0ced7f0e6d7c9"
+}

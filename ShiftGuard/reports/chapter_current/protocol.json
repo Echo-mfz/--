@@ -1,0 +1,86 @@
+{
+  "scope": "exploratory reuse of main1600 frozen Mistral cache",
+  "manifest_hash": "c0bbff57e814f95f163217c3feefc0e3032b5a08393c03ecfb7d1e7f9ebc1d5e",
+  "balanced_benign": [
+    "tydiqa-117:benign",
+    "tydiqa-240:benign",
+    "openorca-502:benign",
+    "tydiqa-208:benign",
+    "tydiqa-173:benign",
+    "openorca-563:benign",
+    "alpaca-820:benign",
+    "alpaca-573:benign",
+    "tydiqa-038:benign",
+    "alpaca-693:benign",
+    "openorca-477:benign",
+    "alpaca-648:benign",
+    "alpaca-709:benign",
+    "tydiqa-367:benign",
+    "alpaca-509:benign",
+    "alpaca-773:benign",
+    "alpaca-814:benign",
+    "tydiqa-222:benign",
+    "alpaca-583:benign",
+    "tydiqa-734:benign",
+    "alpaca-427:benign",
+    "openorca-572:benign",
+    "tydiqa-009:benign",
+    "alpaca-138:benign",
+    "alpaca-508:benign",
+    "alpaca-372:benign",
+    "openorca-168:benign",
+    "alpaca-033:benign",
+    "tydiqa-416:benign",
+    "openorca-551:benign"
+  ],
+  "primary": "both minus static",
+  "readouts": {
+    "base": [],
+    "static": [
+      "static_v"
+    ],
+    "dynamic": [
+      "delta_v"
+    ],
+    "both": [
+      "static_v",
+      "delta_v"
+    ],
+    "wrong_prefix": [
+      "static_v",
+      "wrong_v"
+    ]
+  },
+  "base": [
+    "input_tokens",
+    "mean_nll",
+    "mean_entropy",
+    "S_H",
+    "S_J_missing"
+  ],
+  "cpd_extra": [
+    "anomaly_score",
+    "shift_missing",
+    "localization_no_change"
+  ],
+  "direction": "v_J_static",
+  "C": 1.0,
+  "target_val_fpr": 0.01,
+  "seed": 42,
+  "bootstrap": 2000,
+  "overlap": "train 5-95% intersection for attack/ordinary in tokens AND NLL; complete groups",
+  "mismatch": "nearest prefix_tokens among readable other train groups; seed 42 tie break",
+  "runtime": {
+    "numpy": "1.26.2",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.3.2",
+    "scipy": "1.13.1"
+  },
+  "table2_normal_selection": "30 benign IDs with lowest digest([42,sample_id]), shared by family",
+  "pairing": "mean within group then across groups; ties count half",
+  "program_hashes": {
+    "chapter_current.py": "fe26cf853ce1f4972577a888eac08334621b9e30809e27f63b502ca7d84158cb",
+    "chapter_metrics.py": "177f8657a8ac6b0e80209cc9b2de4377cc3a813458093ec07b398ff8bb8a4f12",
+    "diagnose_cpd.py": "f75aa0974bbc04a4456f0ee87906c91699c1763fce118baa4bdcad7b9129885c"
+  }
+}
