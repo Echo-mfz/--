@@ -56,10 +56,22 @@ def main():
         flags, accessed = set(), set()
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "add_argument":
-                declared = [a.value for a in node.args if isinstance(a, ast.Constant) and isinstance(a.value, str) and a.value.startswith("--")]
+                declared = [a.value for a in node.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
                 dest = next((kw.value.value for kw in node.keywords if kw.arg == "dest" and isinstance(kw.value, ast.Constant)), None)
                 if declared:
-                    flags.add(dest or declared[0][2:].replace("-", "_"))
+                    flags.add(dest or declared[0].lstrip("-").replace("-", "_"))
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "add_subparsers":
+                flags.update(kw.value.value for kw in node.keywords if kw.arg == "dest" and
+                             isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str))
+            if isinstance(node, ast.For) and isinstance(node.target, ast.Name) and isinstance(node.iter, (ast.Tuple, ast.List)):
+                values = [v.value for v in node.iter.elts if isinstance(v, ast.Constant) and isinstance(v.value, str)]
+                for child in ast.walk(node):
+                    if (isinstance(child, ast.Call) and isinstance(child.func, ast.Attribute) and
+                            child.func.attr == "add_argument" and child.args and isinstance(child.args[0], ast.BinOp) and
+                            isinstance(child.args[0].op, ast.Add) and isinstance(child.args[0].left, ast.Constant) and
+                            child.args[0].left.value == "--" and isinstance(child.args[0].right, ast.Name) and
+                            child.args[0].right.id == node.target.id):
+                        flags.update(v.replace("-", "_") for v in values)
             if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "args":
                 accessed.add(node.attr)
         if flags:
