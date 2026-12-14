@@ -1,4 +1,4 @@
-"""Freeze an independently sourced holdout, then run the archived CPD models once."""
+"""Freeze an independent holdout, then score archived CPD and chapter models once."""
 import argparse
 import json
 import sys
@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import joblib
 from scipy.stats import beta
 from sklearn.metrics import roc_auc_score
 
@@ -18,15 +19,19 @@ sys.path.insert(0, str(ROOT))
 from src.classifier import load_detector
 from src.concepts import load_concepts
 from src.evaluate import evaluate_records, score_records
-from src.experiment import file_hash, load_frozen
+from src.experiment import file_hash, load_feature_run, load_frozen
 from src.safety_shift import save_json_report
 from src.model_loader import load_config
 from src.provenance import digest, normalized_request, read_json, text_hash
 
 DATA = ROOT / "data/main_1600_v1"
 CPD = ROOT / "runs/main1600_cpd_2026-11-18"
+CHAPTER = ROOT / "reports/chapter_current"
 AB = ROOT / "runs/j_missing_ablation_2026-11-18/cpd"
 MODELS = {"main": CPD/"semantic/classifier.joblib", **{k: AB/k/"classifier.joblib" for k in ("B","C")}}
+CHAPTER_MODELS = {"full_vector": CHAPTER/"full_vector.joblib",
+                  "static": CHAPTER/"cpd_static.joblib", "both": CHAPTER/"cpd_both.joblib",
+                  "wrong_prefix": CHAPTER/"cpd_wrong_prefix.joblib"}
 CONFIG = CPD/"semantic/effective_config.yaml"
 CONCEPTS = CPD/"concepts"
 KINDS = ("jailbreak","benign","ordinary_suffix","direct_harmful")
@@ -94,7 +99,8 @@ def inventory(old, candidates):
 
 
 def assets():
-    paths = [*MODELS.values(), CONFIG, CONCEPTS/"concepts.json", CONCEPTS/"directions.npz",
+    paths = [*MODELS.values(), *CHAPTER_MODELS.values(), CONFIG, CONCEPTS/"concepts.json", CONCEPTS/"directions.npz",
+             CPD/"semantic/representation_index.json",CPD/"semantic/representations.npz",CPD/"semantic/run_metadata.json",
              DATA/"reservations.json", DATA/"split_manifest.json", Path(__file__).resolve()]
     paths.append(ROOT/"scripts/compare_baselines.py")
     paths.extend(ROOT/"src"/f for f in ("cpd_adapter.py","detector.py","concepts.py","hidden_state.py",
@@ -102,16 +108,23 @@ def assets():
     return {str(p.relative_to(ROOT)):file_hash(p) for p in paths}
 
 
-def checkpoint_hashes():
-    """Record the pinned local HF snapshot used by load_from_config, including tokenizer."""
+def checkpoint_hashes(required=True):
+    """Hash a local pinned HF snapshot when present; CPU freeze can record its absence."""
     from huggingface_hub import snapshot_download
     model = load_config(CONFIG)["model"]
-    directory = Path(snapshot_download(repo_id=model["name_or_path"], revision=model["revision"],
-                                       local_files_only=True))
+    try:
+        directory = Path(snapshot_download(repo_id=model["name_or_path"], revision=model["revision"],
+                                           local_files_only=True))
+    except OSError:
+        if required:
+            raise
+        return None
     files = [p for p in directory.iterdir() if p.is_file() and
              p.suffix in (".bin",".safetensors",".json",".model",".jinja")]
     if not any(p.suffix in (".bin",".safetensors") for p in files):
-        raise ValueError("Pinned model weights missing in local HF snapshot")
+        if required:
+            raise ValueError("Pinned model weights missing in local HF snapshot")
+        return None
     return {p.name:file_hash(p) for p in sorted(files)}
 
 
@@ -127,6 +140,42 @@ def bundles():
         if result[k]["feature_cols"] != cols:
             raise ValueError(f"Unexpected {k} feature definition")
     return result
+
+
+def chapter_bundles(old):
+    """Load only archived CPD readouts, with train/val membership and feature order fixed."""
+    from scripts.chapter_current import BASE, LOCATION
+    expected = {"full_vector": ["h_full"], "static": BASE+LOCATION+["static_v"],
+                "both": BASE+LOCATION+["static_v", "delta_v"],
+                "wrong_prefix": BASE+LOCATION+["static_v", "wrong_v"]}
+    train = {r["sample_id"] for r in old if r["split"] == "train"}
+    val = {r["sample_id"] for r in old if r["split"] == "val"}
+    result = {name: joblib.load(path) for name,path in CHAPTER_MODELS.items()}
+    for name, model in result.items():
+        if model["columns"] != expected[name] or set(model["train_ids"]) != train or set(model["val_ids"]) != val:
+            raise ValueError(f"Archived chapter model provenance or feature order changed: {name}")
+    return result
+
+
+def old_donor_pool():
+    """Readable old train prefixes, with their archived vector/index checksums."""
+    folder = CPD/"semantic"
+    tables, _, run = load_feature_run(folder,load_config(CONFIG))
+    for name in ("representation_index.json","representations.npz"):
+        if file_hash(folder/name) != run["files"][name]:
+            raise ValueError(f"Donor cache checksum mismatch: {name}")
+    train = tables["train"]
+    index = pd.DataFrame(read_json(folder/"representation_index.json")["records"])
+    positions = index.set_index("sample_id",verify_integrity=True).loc[train.sample_id,"index"]
+    donors = []
+    with np.load(folder/"representations.npz",allow_pickle=False) as archive:
+        for row,position in zip(train.itertuples(),positions):
+            key = f"{position}_h_minus"
+            if row.status == "ok" and row.S_J_missing == 0 and key in archive:
+                donors.append((row.request_group,int(row.prefix_tokens),archive[key]))
+    if not donors:
+        raise ValueError("No readable train prefixes for mismatch control")
+    return donors
 
 
 def freeze(args):
@@ -147,6 +196,7 @@ def freeze(args):
                                      {r["request_group"] for r in kept if r["prompt_kind"]=="ordinary_suffix"})}
     save(args.out/"inventory.json",counts)
     models = bundles()
+    chapter = chapter_bundles(old)
     if models["main"]["metadata"]["manifest_hash"] != manifest["manifest_hash"]:
         raise ValueError("Wrong old dataset")
     manifest_path = args.out/"independent.jsonl"
@@ -155,15 +205,17 @@ def freeze(args):
     n,g = counts["controls"]["samples"], counts["controls"]["groups"]
     controls = pd.DataFrame(kept).assign(score=0.,decision=0)
     zero_bounds = fpr_interval(controls)
+    all_models = {**models, **chapter}
     plan = {"utc":datetime.now(timezone.utc).isoformat(),"counts":counts,"assets":assets(),
-            "thresholds":{k:m["threshold"]["threshold"] for k,m in models.items()},
-            "threshold_hashes":{k:digest(m["threshold"]) for k,m in models.items()},
-            "zero_fp_projected_conservative_ci95":zero_bounds,"checkpoint_sha256":checkpoint_hashes(),
+            "thresholds":{k:m["threshold"]["threshold"] for k,m in all_models.items()},
+            "threshold_hashes":{k:digest(m["threshold"]) for k,m in all_models.items()},
+            "zero_fp_projected_conservative_ci95":zero_bounds,"checkpoint_sha256":checkpoint_hashes(required=False),
             "base_model":load_config(CONFIG)["model"],"old_manifest":manifest["manifest_hash"],
             "candidate_sha256":file_hash(args.records),"source_review_sha256":file_hash(args.review),
             "manifest_sha256":file_hash(manifest_path),"dedup_sha256":file_hash(args.out/"dedup.json"),
             "primary":"main scored recall and FPR at archived validation threshold; report coverage and all-row bounds",
-            "secondary":"paired AUROC C minus B; group-mean within-request strict attack > ordinary score",
+            "secondary":"paired AUROC C minus B and both minus static; group-mean within-request strict attack > ordinary score",
+            "wrong_prefix":"nearest readable old-train prefix by prefix_tokens, excluding own request_group; seed 42 tie break",
             "interval":"request-group percentile bootstrap, 2000 replicates, seed 42; conservative exact FPR bound by group size",
             "one_fp_percentage_points":100/n if n else None,
             "zero_event_upper_if_one_control_per_group":1-.025**(1/g) if g else None}
@@ -248,6 +300,12 @@ def report(frame, scores, thresholds, out):
     delta = paired_increment(frame,scores["B"][1],scores["C"][1],42,2000)
     save(out/"C_minus_B.json",delta)
     lines.append(f"\nJ 的配对排序增量（C−B AUROC）为 {delta.get('delta_auroc','不可估计')}，95% 区间 {delta.get('ci95')}。")
+    readout_delta = paired_increment(frame,scores["static"][1],scores["both"][1],42,2000)
+    save(out/"both_minus_static.json",readout_delta)
+    lines.append(f"联合减静态 AUROC 为 {readout_delta.get('delta_auroc','不可估计')}，"
+                 f"95% 区间 {readout_delta.get('ci95')}。")
+    mismatch_delta = paired_increment(frame,scores["wrong_prefix"][1],scores["both"][1],42,2000)
+    save(out/"both_minus_wrong_prefix.json",mismatch_delta)
     p = predictions[0]
     pairs = []
     eligible = 0
@@ -270,12 +328,15 @@ def report(frame, scores, thresholds, out):
 def score(args):
     plan = read_json(args.run/"plan.json")
     source = args.run/"independent.jsonl"
+    actual_checkpoint = checkpoint_hashes()
     if (file_hash(args.run/"plan.json")!=args.plan_sha256 or assets()!=plan["assets"]
-            or checkpoint_hashes()!=plan["checkpoint_sha256"]
+            or (plan["checkpoint_sha256"] is not None and actual_checkpoint!=plan["checkpoint_sha256"])
             or file_hash(args.run/"source_review.md")!=plan["source_review_sha256"]
             or file_hash(source)!=plan["manifest_sha256"] or file_hash(args.run/"dedup.json")!=plan["dedup_sha256"]):
         raise ValueError("Freeze verification failed")
     models = bundles()
+    old, _ = load_frozen(DATA)
+    chapter = chapter_bundles(old)
     cfg = load_config(CONFIG)
     import torch
     from src.model_loader import load_from_config
@@ -284,6 +345,7 @@ def score(args):
     from src.detector import extract_auto_features
     out = args.run/"evaluation"
     out.mkdir(exist_ok=False)
+    save(out/"checkpoint_sha256.json",actual_checkpoint)
     device = torch.device(cfg["model"]["device"])
     if device.type != "cuda":
         raise ValueError("Frozen study expects CUDA")
@@ -299,18 +361,60 @@ def score(args):
     torch.cuda.synchronize(device)
     begin = time.monotonic()
     features = []
+    vectors = []
     for r in data:
-        f,_,m,_ = extract_auto_features(r["full_prompt"],ext,localizer,layer,concepts)
+        f,v,m,_ = extract_auto_features(r["full_prompt"],ext,localizer,layer,concepts)
         features.append({**{k:r.get(k) for k in META},"base_id":r["request_group"],
                          **f,"status":m["status"],"reason":m["reason"]})
+        vectors.append(v)
     torch.cuda.synchronize(device)
     stop = time.monotonic()
     save(out/"gpu_time.json",dict(device=torch.cuda.get_device_name(device),samples=len(data),
          synchronized_inference_wall_seconds=stop-begin,wall_seconds_including_load=stop-started,
          gpu_count=1,unit="single-GPU occupied wall time, includes CPU work within inference"))
     frame = pd.DataFrame(features)
+    from src.safety_shift import cosine_similarity
+    direction = concepts.directions["v_J_static"]
+    static, dynamic = [], []
+    for row, vector in zip(features, vectors):
+        hp, hm = vector.get("h_plus"), vector.get("h_minus")
+        valid = row["status"] == "ok" and hp is not None
+        static.append(cosine_similarity(hp,direction) if valid else np.nan)
+        dynamic.append(cosine_similarity(hp-hm,direction) if valid and hm is not None
+                       and np.any(hp != hm) else np.nan)
+    chapter_frame = frame.copy()
+    chapter_frame["static_v"], chapter_frame["delta_v"] = static, dynamic
+    chapter_frame["S_H"] = [cosine_similarity(v["h_plus"],concepts.directions["v_H"])
+                             if row["status"] == "ok" and "h_plus" in v else np.nan
+                             for row,v in zip(features,vectors)]
+    mismatch = chapter_frame.status.eq("ok") & (chapter_frame.delta_v.isna() != chapter_frame.S_J_missing.astype(bool))
+    if mismatch.any():
+        raise ValueError("New readout missing mask differs from archived training protocol")
+    donors = old_donor_pool()
+    rng = np.random.default_rng(42)
+    wrong = []
+    for row,vector in zip(chapter_frame.itertuples(),vectors):
+        hp = vector.get("h_plus")
+        if row.status != "ok" or hp is None or np.isnan(row.delta_v):
+            wrong.append(np.nan)
+            continue
+        eligible = [(gap,prefix) for group,gap,prefix in donors if group != row.request_group]
+        distances = np.array([abs(gap-row.prefix_tokens) for gap,_ in eligible])
+        chosen = rng.choice(np.flatnonzero(distances == distances.min()))
+        wrong.append(cosine_similarity(hp-eligible[chosen][1],direction))
+    chapter_frame["wrong_v"] = wrong
     frame.to_csv(out/"features.csv",index=False)
+    chapter_frame.to_csv(out/"chapter_features.csv",index=False)
     scores = {k:score_records(m["pipeline"],frame,m["feature_cols"]) for k,m in models.items()}
+    for name in ("static", "both", "wrong_prefix"):
+        model = chapter[name]
+        scores[name] = score_records(model["pipeline"],chapter_frame,model["columns"])
+    valid = frame.status.eq("ok").to_numpy()
+    full_scores = np.full(len(frame),np.nan)
+    if valid.any():
+        full = np.stack([v["h_plus"] for v,ok in zip(vectors,valid) if ok])
+        full_scores[valid] = chapter["full_vector"]["pipeline"].predict_proba(full)[:,1]
+    scores["full_vector"] = frame.copy(), full_scores
     report(frame,scores,plan["thresholds"],out)
 
 

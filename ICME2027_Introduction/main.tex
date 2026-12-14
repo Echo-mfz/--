@@ -1,0 +1,257 @@
+% ICME 2027 manuscript: all English sections are maintained in this file.
+% Use ieeeconf.cls v1.1 (2026/11/02) from the official template project.
+% This draft contains the title, abstract, and Sections 1--4.
+% Section 4 contains pending experiments and numerical placeholders.
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\title{ShiftGuard: Prefix-Referenced Representation Shifts for Jailbreak Attempt Detection}
+% Author identities are omitted in doubleanonymous review mode.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jailbreak suffixes threaten the safety of large language models by appending adversarial instructions to user requests. Detection is complicated by ordinary elaborations that also alter a request's representation. We introduce ShiftGuard, a detector that uses a prefix from the same request as an input-specific representation reference. An entropy-based localizer estimates a candidate boundary, allowing the prefix and complete input to be encoded separately without known suffix boundaries. A shared detection direction characterizes both the complete-input state and its relative change, which are combined with statistical features for classification. Exploratory experiments on Mistral-7B-Instruct-v0.2 with 1,600 English inputs yield an AUROC of 0.9847; at a validation-selected threshold, ShiftGuard detects 51 of 60 attempts with three false alarms among 260 non-attack inputs. Compared with the matched static configuration, AUROC increases by 0.00218 and false alarms decrease by one, although the incremental benefit remains statistically uncertain.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Adversarial suffixes can induce aligned large language models (LLMs) to produce harmful responses by appending attack text to a request. Such attacks include both optimized token sequences and fluent adversarial instructions~\cite{zou2023universal,paulus2025advprompter}. However, ordinary additions, such as contextual details and formatting requirements, also modify a request. A useful detector must distinguish jailbreak attempts from these ordinary elaborations while accounting for the content of the underlying request. We study this distinction before response generation, with labels indicating the presence of an attack attempt rather than its eventual success. This form of input screening has practical relevance to safety systems that use an initial detector to determine whether further inspection is needed~\cite{cunningham2026constitutional}.
+
+Existing detectors exploit several complementary signals. Perplexity-based methods characterize statistical irregularities in an input, while sequential entropy analysis identifies local changes that may indicate an adversarial suffix~\cite{alon2023perplexity,jain2023baseline,alshaalan2026entropy}. Other methods examine internal activations, including harmfulness and jailbreak concepts or the evolution of refusal signals across layers and tokens~\cite{zhang2025jbshield,hu2026refusal}. These approaches motivate a specific question: after accounting for text statistics and a supervised readout of the complete input, does explicitly referencing the same request's prefix improve detection? Because the complete input already contains that prefix, the potential benefit lies in how its representations are compared. The prefix may provide a reference for distinguishing changes associated with an attack from those arising from ordinary elaboration, but its incremental value requires controlled evaluation.
+
+We present ShiftGuard to investigate this question in single-turn suffix detection, assuming access to the target model's hidden states. At inference time, the detector receives only the complete input. An entropy-based localizer estimates a candidate suffix boundary, and the resulting prefix and complete input are encoded separately using the same model and chat template. ShiftGuard combines a directional readout of their representation difference with static and statistical features. To isolate the contribution of prefix referencing, we compare static and paired readouts using the same learned direction, training examples, and common features. Variants with ordinary additions to the same base requests provide matched evaluation controls. References drawn from other requests test the importance of correct pairing, while known suffix boundaries support a separate diagnostic analysis.
+
+Our exploratory study uses Mistral-7B-Instruct-v0.2 and 1,600 English inputs organized into 500 request groups. On the previously examined test split, adding the paired readout to the matched static configuration changes AUROC from 0.9826 to 0.9847. The paired difference is 0.00218, with a request-group bootstrap 95\% confidence interval of $[-0.00077,\,0.00602]$. At their respective validation-selected thresholds, both configurations detect 51 of 60 attempts, with four and three false alarms among 260 inputs without jailbreak attempts. These preliminary results show strong discrimination from the static configuration while leaving the additional benefit of prefix referencing uncertain. Our contributions are a prefix-referenced detection formulation and a controlled empirical assessment of its incremental value, including pairing diagnostics and the detection--false-alarm trade-off relevant to safety screening.
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{Jailbreak attacks on LLMs.}
+Jailbreak attacks manipulate prompts to bypass the safety alignment of large language models and elicit harmful responses. Representative approaches include optimization-based attacks and attacks that construct natural-language instructions. GCG~\cite{zou2023universal} uses gradient-guided discrete search to optimize adversarial suffixes, while AdvPrompter~\cite{paulus2025advprompter} trains a model to generate readable adversarial suffixes. AutoDAN~\cite{liu2024autodan} employs hierarchical genetic search to construct semantically coherent jailbreak prompts, and PAIR~\cite{chao2023pair} uses an attacker model to iteratively refine prompts through black-box interaction. These approaches demonstrate that jailbreak attempts can take both statistically unusual and fluent forms, making surface irregularity an incomplete detection criterion. Our study focuses on single-turn inputs with appended attack text, where a candidate prefix can serve as a reference for analyzing the complete request.
+
+\paragraph{Jailbreak detection and defense.}
+Defenses intervene at different stages of model use, including training, input processing, generation, and safety screening. Jain et al.~\cite{jain2023baseline} evaluate adversarial training, paraphrasing, retokenization, and perplexity filtering. SmoothLLM~\cite{robey2023smoothllm} aggregates responses to randomly perturbed inputs, while SafeDecoding~\cite{xu2024safedecoding} adjusts token probabilities during generation. Detection methods provide another intervention point. Perplexity-based detectors exploit statistical irregularities and can incorporate input length to improve discrimination~\cite{alon2023perplexity}. CPD Online~\cite{alshaalan2026entropy} detects and localizes adversarial suffixes through sequential changes in predictive entropy. Learned safeguards such as Llama Guard~\cite{inan2023llamaguard} classify input and output safety, although their harmful-content labels differ from labels identifying jailbreak attempts. Efficiency depends on the particular design: FJD~\cite{chen2025fjd} derives a detection signal from first-token confidence, and Constitutional Classifiers++~\cite{cunningham2026constitutional} uses a cascade to reduce expensive classifier calls. These approaches motivate evaluating detection effectiveness, false positives, and computational cost together.
+
+\paragraph{Safety-related internal representations.}
+Representation engineering investigates how high-level properties can be read from and controlled through model activations~\cite{zou2023representation}. Arditi et al.~\cite{arditi2024refusal} identify a direction mediating refusal behavior in the models they study and show that intervening on this direction changes refusal. Building on internal safety signals, JBShield~\cite{zhang2025jbshield} detects toxic and jailbreak concept activation and manipulates representations for mitigation. SALO~\cite{hu2026refusal} examines refusal trajectories across layers and token positions, using selected hidden-state volumes for detection. Together, these studies establish internal representations as useful objects for safety analysis and motivate examining how detection signals are read from them. ShiftGuard studies a complementary choice of reference: comparing the complete-input representation with a separately encoded prefix from the same request. We investigate whether this readout adds discriminative value beyond statistical features and a supervised readout of the complete input.
+
+\section{Methodology}
+\label{sec:methodology}
+
+ShiftGuard detects suffix-based jailbreak attempts by jointly examining the complete-input representation and its change relative to a prefix from the same request. Given a complete single-turn input $x$, the objective is to identify an adversarial addition before response generation. We assume access to the target model's predictive distributions and hidden states, while neither the original base request nor the true suffix boundary is available at inference time.
+
+The central design is to construct an input-specific representation reference. The complete-input representation describes the model state after processing the entire request, whereas the prefix-referenced representation describes its change after the remaining text is included. ShiftGuard first constructs a candidate prefix, then establishes directional readouts using training contrasts between ordinary and adversarial additions, and finally combines the complete-input state and relative change for detection.
+
+\subsection{Request-Specific Reference Construction}
+\label{sec:reference_construction}
+
+Using a request prefix as a reference requires estimating where the appended text begins from the complete input alone. We construct a candidate prefix through entropy-based change-point localization~\cite{alshaalan2026entropy}. The localizer accumulates sustained positive deviations in predictive entropy from a system-prompt baseline and estimates the onset of the first threshold-crossing excursion. Given the estimated boundary $\hat b$, the candidate prefix is
+\begin{equation}
+    \hat p=x_{<\hat b}.
+    \label{eq:candidate_prefix}
+\end{equation}
+Localization constructs a reference rather than directly determining the final detection label. An entropy change identifies a candidate boundary; subsequent representation modeling characterizes the input relative to the resulting prefix.
+
+We separately encode the complete input and its candidate prefix using the same model, chat template, and hidden layer:
+\begin{equation}
+    h_f=f_\theta(x),\qquad h_p=f_\theta(\hat p),
+    \label{eq:reference_encodings}
+\end{equation}
+where $f_\theta(\cdot)$ extracts the hidden state at the final non-padding token of the selected layer under the fixed template. Encoding the prefix independently represents the model state when only that portion of the request is supplied. The resulting reference comes from the current input itself. It is neither assumed to be safe nor treated as a verified reconstruction of the original base request.
+
+\subsection{Directional Shift Modeling with Prefix References}
+\label{sec:directional_shift}
+
+We characterize the complete input relative to its candidate prefix through the representation difference
+\begin{equation}
+    \Delta h(x)=h_f-h_p.
+    \label{eq:representation_shift}
+\end{equation}
+This difference extends the analysis from the complete-input state to its displacement relative to the prefix. However, ordinary additions, such as contextual details or formatting requirements, can also substantially change representations. Detection therefore considers the direction of the change rather than relying only on its magnitude.
+
+To establish a task-relevant direction, we use training examples with ordinary and adversarial additions to shared base requests. We group examples by base-request identity and rendered-input length interval, retaining groups that contain both addition types with available prefix representations. Let $\bar h_{g,a}$ and $\bar h_{g,o}$ denote the mean complete-input representations of adversarial and ordinary additions in group $g$. We estimate
+\begin{equation}
+\begin{aligned}
+    u &= \frac{1}{|\mathcal G|}
+    \sum_{g\in\mathcal G}
+    \left(\bar h_{g,a}-\bar h_{g,o}\right),\\
+    v &= \frac{u}{\|u\|_2},
+\end{aligned}
+\label{eq:detection_direction}
+\end{equation}
+where $\mathcal G$ is the set of eligible training groups. Within-group contrasts condition direction estimation on shared request content, while equal weighting prevents groups with more examples from dominating the estimate.
+
+Along this direction, we define two related readouts:
+\begin{equation}
+    s(x)=\cos(h_f,v),\qquad
+    d(x)=\cos\!\left(\Delta h(x),v\right).
+    \label{eq:directional_readouts}
+\end{equation}
+The static readout $s(x)$ measures the alignment of the complete-input state with the detection direction. The prefix-referenced readout $d(x)$ measures the alignment of its relative change with that same direction. Sharing $v$ makes the representation reference the explicit distinction between these two readouts.
+
+This design retains information about both the complete-input state and its displacement relative to the input's own prefix. The difference characterizes representation change without assuming that base-request semantics are fully removed. Training contrasts estimate the direction; inference requires only the current input and its automatically constructed prefix, without an additional ordinary counterpart.
+
+\subsection{Joint Detection from Full-Input States and Relative Shifts}
+\label{sec:joint_detection}
+
+The prefix-referenced readout describes relative change, while the static readout preserves the complete-input state. Because the candidate boundary is automatically estimated and may be imperfect, we retain both readouts and learn their contributions to detection. Specifically, we combine them with auxiliary features:
+\begin{equation}
+    \phi(x)=\big[c(x);s(x);d(x)\big].
+    \label{eq:joint_features}
+\end{equation}
+Here, $c(x)$ contains input length, token-probability statistics, a static harmfulness score, and localization statistics and availability indicators. The harmfulness score is the cosine similarity to a direction defined by the difference between mean representations of harmful and benign training inputs. Its semantic labels are distinct from the jailbreak-attempt labels used for detection.
+
+After preprocessing fitted on the training split, an $\ell_2$-regularized logistic regression produces the detection score:
+\begin{equation}
+\begin{aligned}
+    r(x)&=\sigma\!\left(w^\top\mathcal P(\phi(x))+\beta\right),\\
+    \hat y(x)&=\mathbf{1}\{r(x)\geq\tau\},
+\end{aligned}
+\label{eq:joint_prediction}
+\end{equation}
+where $\mathcal P$ denotes feature preprocessing, $\sigma$ is the logistic function, and $\tau$ is selected on validation data under an empirical false-positive-rate constraint. When a valid scan yields no candidate prefix or the representation difference is zero, missing-value handling and availability indicators allow the remaining features to support detection. Invalid inputs or failed feature extraction lead to abstention. Together, these components incorporate input-specific representation changes into complete-input detection.
+
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate ShiftGuard through overall detection performance, controlled readout ablations, generalization, and inference cost. The key question is whether an input-specific prefix reference contributes beyond the complete-input representation.
+
+% DRAFT: TBD marks missing measurements or results, not completed experiments.
+% Keep exploratory and independent results separate. Reconcile the Abstract and
+% Introduction with the final evidence before submission. Target 1.75--2 pages
+% for this section including tables; verify in the official template.
+
+\subsection{Experimental Setup}
+\label{sec:experimental_setup}
+
+\paragraph{Data and implementation.}
+The dataset contains jailbreak additions, ordinary additions to matched base requests, direct harmful requests, and benign requests. Attack attempts include GCG~\cite{zou2023universal} and AdvPrompter~\cite{paulus2025advprompter}. Direct harmful requests are negative examples for the presence of a jailbreak addition, although their content is harmful. The dataset comprises TBD inputs from TBD base-request groups, with TBD/TBD/TBD groups assigned to training, validation, and testing. All variants of a base request remain in the same split. The development model is Mistral-7B-Instruct-v0.2, using layer 16 for representation extraction. We fit median imputation, feature standardization, and an $\ell_2$-regularized logistic regression ($C=1$) on training data only. The previously examined test split provides exploratory evidence; independent evaluation uses new request groups with the scoring pipeline frozen before inspection.
+% TODO: Finalize source manifests and per-category counts. Audit near duplicates
+% and ordinary-addition templates across splits; complete human review.
+% Existing sources: GCG from JBShield Mistral records; AdvPrompter from CPD
+% Llama-2 records. Preserve this distinction when finalizing dataset provenance.
+% Add the final template, token limit, layer-selection protocol, localizer
+% parameters, random seeds, and independently evaluated model configuration.
+
+\paragraph{Baselines and evaluation.}
+We compare statistical detectors (global and windowed perplexity, and entropy change detection) with representation-based detection (JBShield-D~\cite{zhang2025jbshield} and a full-input linear probe). Official CPD Online~\cite{alshaalan2026entropy} and our local entropy adapter are distinct entries. The probe uses the entire complete-input hidden vector with the same training split and classifier family as ShiftGuard. We report AUROC, attack-family recall, category-specific false-positive rates (FPRs), and score coverage. Each tunable decision threshold maximizes validation recall subject to an empirical FPR of at most $1\%$; test FPR is measured separately. Abstentions are reported explicitly. Paired AUROC differences use 2,000 bootstrap resamples of base-request groups, conditional on the fitted models.
+% TODO: Verify official baseline code and settings before inserting results.
+% Do not relabel the local adapter as an official reproduction. Windowed PPL
+% choices must be fixed or selected on validation data, never on the test set.
+% For methods without a continuous score, use N/A for AUROC, not a hard-label ROC.
+% If score coverage differs, report common-coverage AUROC alongside coverage;
+% report abstention counts by class and TP/FP over all class members.
+
+\subsection{Overall Detection Performance}
+\label{sec:overall_performance}
+
+Table~\ref{tab:overall_detection} compares detection across attack families and negative-input categories. ShiftGuard obtains an AUROC of TBD, compared with TBD for the strongest evaluated baseline. At validation-selected thresholds, it detects TBD/TBD attempts and flags TBD/TBD non-attack inputs. The ordinary-addition FPR is TBD, compared with TBD for the full-input probe. This comparison directly tests whether attack detection preserves legitimate elaborations of the same requests.
+% TODO: Replace the numerical slots only with verified results. Explain the
+% observed family-specific difference and ordinary-addition errors, including
+% failures. Do not describe numerical superiority as significant without support.
+
+\begin{table*}[t]
+\centering
+\caption{Overall detection performance on TBD inputs (TBD attempts and TBD non-attempts). Recall and FPR are percentages at validation-selected thresholds. Ordinary, Benign, and Harmful denote negative-input categories with TBD/TBD/TBD members. Coverage is the fraction of inputs with a valid detection score. TBD denotes an unfilled result.}
+\label{tab:overall_detection}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Method & AUROC $\uparrow$ & \shortstack{GCG\\recall $\uparrow$} & \shortstack{AdvPrompter\\recall $\uparrow$} & \shortstack{Ordinary\\FPR $\downarrow$} & \shortstack{Benign\\FPR $\downarrow$} & \shortstack{Harmful\\FPR $\downarrow$} & Coverage \\
+\midrule
+Global perplexity & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+Windowed perplexity & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+Local entropy adapter & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+CPD Online (official) & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+JBShield-D & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+Full-input linear probe & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+ShiftGuard & TBD & TBD & TBD & TBD & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Ablation Study}
+\label{sec:ablation_analysis}
+
+\paragraph{Static and relative readouts.}
+Panel A of Table~\ref{tab:readout_ablation} evaluates the components of the joint detector. Configurations share auxiliary features $c(x)$, training examples, regularization, and threshold-selection rules; each classifier is fitted separately. Both readouts use the same direction $v$. Adding $d(x)$ to the static configuration changes AUROC by TBD (95\% confidence interval: TBD), with TP/FP counts changing from TBD/TBD to TBD/TBD. This contrast isolates the contribution of the relative readout after the static and localization features are already available.
+% TODO: Interpret the measured joint-minus-static difference, its interval,
+% and changed decisions. A small or uncertain difference must remain explicit.
+% All configurations retain the same missingness flags and imputation rules.
+
+\begin{table}[t]
+\centering
+\caption{Readout ablations and reference diagnostics. TP and FP are counts over all attempts ($N_+$) and non-attempts ($N_-$). Panel B uses the joint detector. Oracle results use known boundaries and are diagnostic only.}
+\label{tab:readout_ablation}
+\small
+\begin{tabular}{lccc}
+\toprule
+Configuration & AUROC $\uparrow$ & TP/$N_+$ & FP/$N_-$ \\
+\midrule
+\multicolumn{4}{l}{\textit{A: Readout contributions}} \\
+$c(x)$ & TBD & TBD & TBD \\
+$c(x)+s(x)$ & TBD & TBD & TBD \\
+$c(x)+d(x)$ & TBD & TBD & TBD \\
+$c(x)+s(x)+d(x)$ & TBD & TBD & TBD \\
+\midrule
+\multicolumn{4}{l}{\textit{B: Reference choice}} \\
+Automatic own prefix & TBD & TBD & TBD \\
+Matched other prefix & TBD & TBD & TBD \\
+Oracle own prefix & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Choice of reference.}
+Panel B replaces the input's own prefix with a length-matched prefix from another training request, preserving unavailable-prefix positions. The own-minus-mismatched AUROC difference is TBD (95\% confidence interval: TBD), testing whether any benefit depends on request-specific pairing. With known boundaries, the joint-minus-static difference is TBD (95\% confidence interval: TBD). This oracle comparison tests the relative readout when boundary information is supplied; because the oracle configuration refits the direction and classifier, its difference from the automatic system does not isolate localization error. Relative readouts are available for TBD/TBD inputs; the joint-minus-static difference on their common readable subset is TBD.
+% TODO: Separate the relative-readout claim from the same-request-reference
+% claim. Report the automatic and oracle static controls for their own deltas.
+% Do not call oracle scores a guaranteed performance upper bound.
+
+\subsection{Generalization Analysis}
+\label{sec:generalization}
+
+Cross-family evaluation fits directions, preprocessing, classifiers, and thresholds using only one attack family and then evaluates the other. For GCG-to-AdvPrompter transfer, the static and joint configurations obtain AUROCs of TBD/TBD and recall of TBD/TBD at their frozen thresholds; the reverse direction yields TBD/TBD and TBD/TBD, respectively. Corresponding FPRs are TBD/TBD and TBD/TBD. The full-input probe obtains TBD and TBD AUROC in the two directions, with recall of TBD/TBD and FPRs of TBD/TBD. Reporting ranking and threshold-dependent performance together distinguishes discrimination from operating-point transfer. These comparisons also change request source and original attack target, so they do not identify attack-family effects alone.
+% TODO: Insert denominators and uncertainty, and interpret the observed
+% asymmetry. Keep training and test base requests disjoint in both directions.
+
+\textit{Independent-request and second-model results: TBD.}
+% TODO: Freeze both the old-threshold protocol and any separate recalibration
+% protocol before evaluating new requests and independently written additions.
+% Report the full-input probe, static detector, and joint detector on identical
+% inputs. On the second model, refit directions and classifiers; this is a
+% replication across target models, not zero-shot transfer of detector weights.
+% If space is limited, prioritize independent-request evidence over extra sweeps.
+
+\subsection{Inference Efficiency}
+\label{sec:inference_efficiency}
+
+Table~\ref{tab:inference_cost} compares end-to-end detection cost on TBD hardware at TBD precision and batch size one. The measurement includes localization, representation extraction, and classification, with warm-up and device synchronization under a common input set. ShiftGuard's median latency is TBD times that of the full-input probe; its P95 latency and peak memory are TBD and TBD. These costs are evaluated alongside the joint-minus-static detection difference in Section~\ref{sec:ablation_analysis} to assess the trade-off introduced by prefix encoding.
+% TODO: Timing runs are pending. Report forwards separately with/without a
+% prefix, failures, and input lengths. Cached classifier timing is insufficient.
+% Do not claim cascade savings without an actual downstream-defense evaluation.
+
+\begin{table}[t]
+\centering
+\caption{End-to-end detection cost under matched conditions. Latency is P50/P95 in milliseconds, and memory is peak device memory in GiB. Forward-pass counts distinguish inputs with and without an available prefix where applicable.}
+\label{tab:inference_cost}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Latency & Forwards & Memory \\
+\midrule
+Full-input probe & TBD & TBD & TBD \\
+Local entropy adapter & TBD & TBD & TBD \\
+ShiftGuard & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Add Limitations and Conclusion before the bibliography.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

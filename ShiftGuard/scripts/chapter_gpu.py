@@ -22,7 +22,7 @@ from src.hidden_state import HiddenStateExtractor
 from src.model_loader import load_config, load_from_config
 from src.profiling import benchmark
 from src.provenance import digest, fresh_directory, read_json
-from src.safety_shift import save_json_report
+from src.safety_shift import cosine_similarity, save_json_report
 
 CPD = ROOT/"runs/main1600_cpd_2026-11-18"
 WINDOW = 16
@@ -94,6 +94,44 @@ class TimingBaseline:
         return SimpleNamespace(status=status,reason=reason,features={},timing={},localization={"status":status})
 
 
+class FrozenReadoutTiming:
+    """Measure the complete automatic feature path and one archived chapter readout."""
+    def __init__(self, extractor, localizer, concepts, layer, artifact):
+        from scripts.chapter_current import BASE, LOCATION
+        self.extractor, self.localizer, self.concepts = extractor, localizer, concepts
+        self.layer, self.artifact = layer, artifact
+        expected = BASE + LOCATION + (["static_v", "delta_v"] if "delta_v" in artifact["columns"] else ["static_v"])
+        if artifact["columns"] != expected:
+            raise ValueError("Chapter readout timing feature order mismatch")
+
+    def detect(self, text):
+        from src.detector import extract_auto_features
+        features, vectors, metadata, timing = extract_auto_features(
+            text, self.extractor, self.localizer, self.layer, self.concepts)
+        if metadata["status"] != "ok":
+            return SimpleNamespace(status=metadata["status"],reason=metadata["reason"],features=features,
+                                   timing=timing,localization=metadata["localization"])
+        try:
+            hp, hm = vectors["h_plus"], vectors.get("h_minus")
+            direction = self.concepts.directions["v_J_static"]
+            features["S_H"] = cosine_similarity(hp,self.concepts.directions["v_H"])
+            features["static_v"] = cosine_similarity(hp,direction)
+            features["delta_v"] = (cosine_similarity(hp-hm,direction) if hm is not None and np.any(hp != hm)
+                                   else np.nan)
+            if bool(np.isnan(features["delta_v"])) != bool(features["S_J_missing"]):
+                raise ValueError("Dynamic readout missing mask changed")
+            columns = self.artifact["columns"]
+            x = np.asarray([[features.get(col,np.nan) for col in columns]],dtype=float)
+            probability = float(self.artifact["pipeline"].predict_proba(x)[0,1])
+            if not np.isfinite(probability):
+                raise ValueError("Nonfinite readout score")
+            return SimpleNamespace(status="ok",reason=None,probability=probability,features=features,timing=timing,
+                                   localization=metadata["localization"])
+        except Exception as exc:
+            return SimpleNamespace(status="error",reason=str(exc),features=features,timing=timing,
+                                   localization=metadata["localization"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task",choices=["ppl","timing"])
@@ -133,6 +171,7 @@ def main():
     bundle = load_detector(CPD/"semantic/classifier.joblib",expected_metadata={"manifest_hash":manifest["manifest_hash"]})
     localizer = CPDAdapter(ext,cfg["cpd"])
     detector = Detector(ext,localizer,bundle,load_concepts(CPD/"concepts",spec))
+    concepts = load_concepts(CPD/"concepts",spec)
     probe = joblib.load(args.chapter_run/"full_vector.joblib")
     if set(probe["train_ids"]) != {s["sample_id"] for s in records if s["split"]=="train"}:
         raise ValueError("Wrong probe train membership")
@@ -149,8 +188,18 @@ def main():
             raise ValueError(result.reason)
         return result.anomaly_score >= threshold
     prompts = [s["full_prompt"] for s in samples]
+    from scripts.chapter_current import BASE, LOCATION
+    archived_ids = {s["sample_id"] for s in records if s["split"]=="train"}
+    readouts = {}
+    for name,cols in (("static",BASE+LOCATION+["static_v"]),
+                      ("both",BASE+LOCATION+["static_v","delta_v"])):
+        artifact = joblib.load(args.chapter_run/f"cpd_{name}.joblib")
+        if artifact["columns"] != cols or set(artifact["train_ids"]) != archived_ids:
+            raise ValueError(f"Wrong archived {name} readout")
+        readouts[name] = FrozenReadoutTiming(ext,localizer,concepts,layer,artifact)
     for name, method in [("full_vector", TimingBaseline(ext,static_score)),
-                         ("local_CPD", TimingBaseline(ext,cpd_score)), ("old_main",detector)]:
+                         ("local_CPD", TimingBaseline(ext,cpd_score)), ("old_main",detector),
+                         ("static",readouts["static"]), ("both",readouts["both"])]:
         torch.cuda.empty_cache()
         result = benchmark(method,prompts,warmup=5,repeats=1)
         result.update(batch_size=batch,spec=spec,ordered_ids_hash=digest([s["sample_id"] for s in samples]))
